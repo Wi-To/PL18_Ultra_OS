@@ -1,0 +1,7 @@
+__pycache__/
+dist/
+previews/
+pkg/SCRIPTS/PL18/img/
+pkg/SCRIPTS/PL18/cfg/*.txt
+voice/
+*.pyc

@@ -1,0 +1,4574 @@
+{
+"   (off)": [
+"   (wył.)",
+"   (aus)"
+],
+"   (total flights: ": [
+"   (wszystkie loty: ",
+"   (Flüge gesamt: "
+],
+"   RX alarm: ": [
+"   Alarm RX: ",
+"   RX-Alarm: "
+],
+"   active in": [
+"   aktywna w",
+"   aktiv in"
+],
+"  (protocol ": [
+"  (protokół ",
+"  (Protokoll "
+],
+"  SERVICE!": [
+"  SERWIS!",
+"  WARTUNG!"
+],
+" (down)": [
+" (dół)",
+" (unten)"
+],
+" (full size)": [
+" (pełna skala)",
+" (Original)"
+],
+" (up)": [
+" (góra)",
+" (oben)"
+],
+" ACTIVE": [
+" AKTYWNY",
+" AKTIV"
+],
+" Channel route": [
+" Kanały",
+" Kanalweg"
+],
+" Curve": [
+" Krzywa",
+" Kurve"
+],
+" Func assign": [
+" Funkcje",
+" Funktionen"
+],
+" Trim": [
+" Trym",
+" Trimm"
+],
+" active": [
+" aktywne",
+" aktiv"
+],
+" adjusts": [
+" reguluje",
+" stellt"
+],
+" applied - ": [
+" zastosowano - ",
+" angewendet - "
+],
+" channel": [
+" kanał",
+" Kanal"
+],
+" channels": [
+" kanałów",
+" Kanäle"
+],
+" cloned from CH": [
+" sklonowany z CH",
+" geklont von CH"
+],
+" cond.": [
+" war.",
+" Ph."
+],
+" created": [
+" utworzono",
+" erstellt"
+],
+" created - set its switch": [
+" utworzono - ustaw przełącznik",
+" erstellt - Schalter wählen"
+],
+" delay": [
+" opóźn.",
+" Verz."
+],
+" down": [
+" dół",
+" ab"
+],
+" errors, ": [
+" błędów, ",
+" Fehler, "
+],
+" files": [
+" plików",
+" Dateien"
+],
+" functions": [
+" funkcji",
+" Funktionen"
+],
+" has no output channel - Setup": [
+" nie ma kanału wyjścia - Ustawienia",
+" hat keinen Ausgang - Setup"
+],
+" high": [
+" duże",
+" groß"
+],
+" kB free": [
+" kB wolne",
+" kB frei"
+],
+" lines": [
+" linii",
+" Zeilen"
+],
+" low": [
+" małe",
+" klein"
+],
+" mix ": [
+" mikser ",
+" Mischer "
+],
+" of 64 used": [
+" z 64 użytych",
+" von 64 belegt"
+],
+" of 9": [
+" z 9",
+" von 9"
+],
+" on": [
+" wł.",
+" ein"
+],
+" on - pick the switch": [
+" wł. - wybierz przełącznik",
+" ein - Schalter wählen"
+],
+" per condition (C1 = default)": [
+" na warunek (C1 = domyślny)",
+" je Phase (C1 = Standard)"
+],
+" points": [
+" punktów",
+" Punkte"
+],
+" position": [
+" pozycja",
+" Position"
+],
+" position:": [
+" pozycja:",
+" Position:"
+],
+" rate": [
+" wychylenie",
+" Rate"
+],
+" reset": [
+" zerowanie",
+" Reset"
+],
+" source": [
+" źródło",
+" Quelle"
+],
+" speed": [
+" prędkość",
+" Geschw."
+],
+" switch": [
+" przełącznik",
+" Schalter"
+],
+" switch:": [
+" przełącznik:",
+" Schalter:"
+],
+" threshold:": [
+" próg:",
+" Schwelle:"
+],
+" to ": [
+" do ",
+" zu "
+],
+" up": [
+" góra",
+" auf"
+],
+" values": [
+" wartości",
+" Werte"
+],
+" warnings - tap a line to fix it": [
+" ostrzeżeń - dotknij wiersza, aby naprawić",
+" Warnungen - Zeile antippen zum Beheben"
+],
+"% on ": [
+"% na ",
+"% auf "
+],
+"(Off)": [
+"(Wył.)",
+"(Aus)"
+],
+"+ Add DR": [
+"+ Dodaj D/R",
+"+ D/R hinzufügen"
+],
+"+ Add alert": [
+"+ Dodaj alert",
+"+ Ansage hinzufügen"
+],
+"+ Add function": [
+"+ Dodaj funkcję",
+"+ Funktion hinzufügen"
+],
+"+ Add mix": [
+"+ Dodaj mikser",
+"+ Mischer hinzufügen"
+],
+"+ Voice": [
+"+ Głos",
+"+ Stimme"
+],
+"- slows the left motor, + the right one (curves CV10 / CV11)": [
+"- zwalnia lewy silnik, + prawy (krzywe CV10 / CV11)",
+"- bremst den linken Motor, + den rechten (Kurven CV10 / CV11)"
+],
+"-- add --": [
+"-- dodaj --",
+"-- hinzufügen --"
+],
+"0 % = stop (bidirectional ESC); cuts out when you drive faster": [
+"0 % = stop (ESC dwukierunkowy); wyłącza się przy większej prędkości",
+"0 % = Stopp (Fahrtregler vor/zurück); schaltet bei schneller Fahrt ab"
+],
+"0 = off. Keeps cyclic inside a circle": [
+"0 = wył. Trzyma cyklik w okręgu",
+"0 = aus. Hält das Zyklische im Kreis"
+],
+"1  Butterfly (crow)": [
+"1  Butterfly (motyl)",
+"1  Butterfly (Krähe)"
+],
+"1  MDL > Setup > Internal RF > Failsafe": [
+"1  MDL > Ustawienia > Moduł wewn. > Failsafe",
+"1  MDL > Setup > Internes HF > Failsafe"
+],
+"1 Aile": [
+"1 lotka",
+"1 Querruder"
+],
+"1 long": [
+"1 długi",
+"1 lang"
+],
+"1 short": [
+"1 krótki",
+"1 kurz"
+],
+"10 Sail winch + 4 courses": [
+"10 Winda żaglowa + 4 kursy",
+"10 Segelwinde + 4 Kurse"
+],
+"100 % / expo 15 %, low 80 %": [
+"100 % / expo 15 %, małe 80 %",
+"100 % / Expo 15 %, klein 80 %"
+],
+"100 % / expo 25 %, low 70 %": [
+"100 % / expo 25 %, małe 70 %",
+"100 % / Expo 25 %, klein 70 %"
+],
+"100 % / expo 45 %, low 60 %": [
+"100 % / expo 45 %, małe 60 %",
+"100 % / Expo 45 %, klein 60 %"
+],
+"11 Bow thruster": [
+"11 Ster strumieniowy",
+"11 Bugstrahlruder"
+],
+"12 Crane / turret 2D": [
+"12 Dźwig / wieżyczka 2D",
+"12 Kran / Turm 2D"
+],
+"13 Throttle / pitch presets": [
+"13 Presety gaz / skok",
+"13 Gas / Pitch Vorgaben"
+],
+"2  Combi (aileron > rudder)": [
+"2  Combi (lotki > kierunek)",
+"2  Kombi (Querruder > Seite)"
+],
+"2  Custom: move sticks to the safe position": [
+"2  Własny: ustaw drążki w bezpiecznej pozycji",
+"2  Eigene: Knüppel in sichere Position"
+],
+"2 Aile": [
+"2 lotki",
+"2 Querruder"
+],
+"2 Aile + 1 Flap": [
+"2 lotki + 1 klapa",
+"2 Querruder + 1 Klappe"
+],
+"2 Aile + 2 Flap": [
+"2 lotki + 2 klapy",
+"2 Querruder + 2 Klappen"
+],
+"2 ailerons + 2 flaps": [
+"2 lotki + 2 klapy",
+"2 Querruder + 2 Klappen"
+],
+"2 ailerons, big throws": [
+"2 lotki, duże wychylenia",
+"2 Querruder, große Ausschläge"
+],
+"2 ailerons, no motor": [
+"2 lotki, bez silnika",
+"2 Querruder, ohne Motor"
+],
+"2 short": [
+"2 krótkie",
+"2 kurz"
+],
+"2 x ESC balance": [
+"Balans 2 x ESC",
+"2 x Regler Abgleich"
+],
+"3  Throttle: motor OFF (boats: neutral)": [
+"3  Gaz: silnik WYŁ. (łodzie: neutrum)",
+"3  Gas: Motor AUS (Boote: Neutral)"
+],
+"3 short": [
+"3 krótkie",
+"3 kurz"
+],
+"32 used": [
+"32 użyte",
+"32 belegt"
+],
+"3D / extreme": [
+"3D / ekstremalny",
+"3D / extrem"
+],
+"4  Delta / flying wing": [
+"4  Delta / latające skrzydło",
+"4  Delta / Nurflügel"
+],
+"4  Set > save, then test: switch the radio off": [
+"4  Ustaw > zapisz, potem test: wyłącz radio",
+"4  Setzen > speichern, dann testen: Sender aus"
+],
+"4 courses": [
+"4 kursy",
+"4 Kurse"
+],
+"5  Snap-flap (elevator > flap)": [
+"5  Snap-flap (wysokość > klapy)",
+"5  Snap-Flap (Höhe > Klappe)"
+],
+"6  Twin motor": [
+"6  Dwa silniki",
+"6  Zweimotorig"
+],
+"6-position switch": [
+"Przełącznik 6-pozycyjny",
+"6-Stufen-Schalter"
+],
+"6POS needs no logical switches; two switches use one per position": [
+"6POS nie zużywa przeł. logicznych; dwa przełączniki - po jednym na pozycję",
+"6POS braucht keine Logikschalter; zwei Schalter je einen pro Position"
+],
+"7  Aileron differential": [
+"7  Różnicowanie lotek",
+"7  Querruderdifferenzierung"
+],
+"8  Clone channel": [
+"8  Klon kanału",
+"8  Kanal klonen"
+],
+"9  Zero-turn (2 motors)": [
+"9  Zero-turn (2 silniki)",
+"9  Zero-Turn (2 Motoren)"
+],
+": not set": [
+": nie ustawiony",
+": nicht gesetzt"
+],
+"< Back": [
+"< Wstecz",
+"< Zurück"
+],
+"?\\nThe model setup\\nwill be replaced.": [
+"?\nUstawienia modelu\nzostaną zastąpione.",
+"?\nDas Modell-Setup\nwird ersetzt."
+],
+"A flight is recorded while the telemetry link is up (min. 30 s)": [
+"Lot zapisuje się przy aktywnej telemetrii (min. 30 s)",
+"Ein Flug wird bei aktiver Telemetrie aufgezeichnet (min. 30 s)"
+],
+"ABS on": [
+"ABS wł.",
+"ABS ein"
+],
+"ALL OFF": [
+"WSZYSTKO WYŁ.",
+"ALLE AUS"
+],
+"AND switch": [
+"Przełącznik AND",
+"UND-Schalter"
+],
+"About": [
+"O systemie",
+"Über"
+],
+"Above (>)": [
+"Powyżej (>)",
+"Über (>)"
+],
+"Action": [
+"Akcja",
+"Aktion"
+],
+"Active": [
+"Aktywny",
+"Aktiv"
+],
+"Active switches are shown in mint": [
+"Aktywne przełączniki są miętowe",
+"Aktive Schalter sind mintgrün"
+],
+"Add": [
+"Dodaj",
+"Neu"
+],
+"Add a DR first": [
+"Najpierw dodaj D/R",
+"Zuerst ein D/R anlegen"
+],
+"Adds throttle when cyclic is moved": [
+"Dodaje gaz przy ruchu cykliku",
+"Gibt Gas bei Taumelscheibenausschlag"
+],
+"Adjust GV": [
+"Ustaw GV",
+"GV einstellen"
+],
+"Adjust knob": [
+"Pokrętło regulacji",
+"Einstellgeber"
+],
+"Adjust with": [
+"Regulacja",
+"Einstellen mit"
+],
+"Aerobatic 3D": [
+"Akrobat 3D",
+"Kunstflug 3D"
+],
+"Aile. to elev.": [
+"Lotki do wys.",
+"Quer zu Höhe"
+],
+"Aile. to rudd.": [
+"Lotki do kier.",
+"Quer zu Seite"
+],
+"Aileron": [
+"Lotki",
+"Querruder"
+],
+"Aileron RIGHT: swash tilts RIGHT (else Swashplate menu)": [
+"Lotki W PRAWO: tarcza w PRAWO (inaczej menu tarczy)",
+"Querruder RECHTS: Taumelscheibe RECHTS (sonst Menü Taumelscheibe)"
+],
+"Aileron brake flap": [
+"Lotki jako hamulec",
+"Querruder als Bremse"
+],
+"Aileron camber flap": [
+"Lotki jako klapy",
+"Querruder als Wölbklappe"
+],
+"Aileron differential": [
+"Różnicowanie lotek",
+"Querruderdifferenzierung"
+],
+"Aileron rate": [
+"Wychylenie lotek",
+"Querruder-Rate"
+],
+"Aileron stick RIGHT: right aileron UP": [
+"Drążek lotek W PRAWO: prawa lotka W GÓRĘ",
+"Querknüppel RECHTS: rechtes Querruder HOCH"
+],
+"Aileron to elevator": [
+"Lotki do wysokości",
+"Querruder zu Höhe"
+],
+"Aileron to rudder": [
+"Lotki do kierunku",
+"Querruder zu Seite"
+],
+"Ailerons droop with the flap control": [
+"Lotki opadają z klapami",
+"Querruder senken sich mit den Klappen"
+],
+"Ailerons rise with the brake control": [
+"Lotki unoszą się z hamulcem",
+"Querruder heben sich mit der Bremse"
+],
+"Ailerons up + flaps down + elevator trim on switch": [
+"Lotki w górę + klapy w dół + trym wysokości na przełączniku",
+"Querruder hoch + Klappen runter + Höhentrimm per Schalter"
+],
+"Ailvator": [
+"Lotkostery",
+"Elevons"
+],
+"Airbrake": [
+"Hamulec",
+"Bremse"
+],
+"Airfoil flap to ELE": [
+"Klapy do WYS",
+"Wölbklappe zu Höhe"
+],
+"Airfoil to elevator": [
+"Klapy do wysokości",
+"Wölbklappe zu Höhe"
+],
+"Airplane": [
+"Samolot",
+"Flugzeug"
+],
+"Alarm": [
+"Alarm",
+"Alarm"
+],
+"Alarm active": [
+"Alarm aktywny",
+"Alarm aktiv"
+],
+"Alarm clock": [
+"Budzik",
+"Wecker"
+],
+"Alarm on (L": [
+"Alarm wł. (L",
+"Alarm ein (L"
+],
+"Alarm set - discover sensors to link RxBt": [
+"Alarm ustawiony - wykryj czujniki, aby powiązać RxBt",
+"Alarm gesetzt - Sensoren suchen für RxBt"
+],
+"Alert": [
+"Sygnał",
+"Signal"
+],
+"All": [
+"Wszystkie",
+"Alle"
+],
+"All 64 are used": [
+"Wszystkie 64 zajęte",
+"Alle 64 belegt"
+],
+"All 9 conditions used": [
+"Wszystkie 9 warunków zajęte",
+"Alle 9 Phasen belegt"
+],
+"All CH": [
+"Wszystkie CH",
+"Alle CH"
+],
+"All conditions": [
+"Wszystkie warunki",
+"Alle Phasen"
+],
+"All off": [
+"Wszystko wył.",
+"Alles aus"
+],
+"All sensors reset": [
+"Wszystkie czujniki wyzerowane",
+"Alle Sensoren zurückgesetzt"
+],
+"Already announced": [
+"Już zapowiadane",
+"Schon angesagt"
+],
+"Already at default": [
+"Już domyślna",
+"Bereits Standard"
+],
+"Altitude": [
+"Wysokość",
+"Höhe"
+],
+"Altitude call-out": [
+"Komunikaty wysokości",
+"Höhenansage"
+],
+"Altitude sensor": [
+"Czujnik wysokości",
+"Höhensensor"
+],
+"Animations": [
+"Animacje",
+"Animationen"
+],
+"Apply": [
+"Zastosuj",
+"Anwenden"
+],
+"Apply (model data reset)": [
+"Zastosuj (reset danych modelu)",
+"Anwenden (Modelldaten-Reset)"
+],
+"Apply preset\\n": [
+"Zastosować preset\n",
+"Vorgabe anwenden\n"
+],
+"Are you sure?": [
+"Na pewno?",
+"Sind Sie sicher?"
+],
+"Ask PIN for the menus": [
+"Pytaj o PIN przy menu",
+"PIN für die Menüs abfragen"
+],
+"Assign map": [
+"Mapa przypisań",
+"Zuordnung"
+],
+"Assignment map": [
+"Mapa przypisań",
+"Zuordnungskarte"
+],
+"Asym.": [
+"Asym.",
+"Asym."
+],
+"Attitude": [
+"Położenie",
+"Fluglage"
+],
+"Audio vario ON": [
+"Wario dźwiękowe WŁ.",
+"Akustisches Vario EIN"
+],
+"Audio vario: toggle on the right": [
+"Wario dźwiękowe: przełącznik po prawej",
+"Akustisches Vario: Schalter rechts"
+],
+"Auditor": [
+"Audytor",
+"Prüfer"
+],
+"Auto": [
+"Auto",
+"Auto"
+],
+"Auto (battery / RxBt)": [
+"Auto (pakiet / RxBt)",
+"Auto (Akku / RxBt)"
+],
+"Auto voice for new functions": [
+"Automatyczny głos dla nowych funkcji",
+"Automatische Ansage für neue Funktionen"
+],
+"Avg current": [
+"Średni prąd",
+"Mittlerer Strom"
+],
+"Backlight": [
+"Podświetlenie",
+"Beleuchtung"
+],
+"Backlight / dim / timeout": [
+"Podświetlenie / ściemnianie / czas",
+"Beleuchtung / Dimmen / Zeit"
+],
+"Backup": [
+"Kopia zapasowa",
+"Sicherung"
+],
+"Balance forward": [
+"Balans naprzód",
+"Abgleich vorwärts"
+],
+"Balance reverse": [
+"Balans wstecz",
+"Abgleich rückwärts"
+],
+"Ballast": [
+"Balast",
+"Ballast"
+],
+"Ballast keel fixed": [
+"Balast kilu zamocowany",
+"Kielballast fest"
+],
+"Basic": [
+"Podstawowe",
+"Basis"
+],
+"Basic > Model wizard": [
+"Podstawowe > Kreator modelu",
+"Basis > Modellassistent"
+],
+"Battery": [
+"Akumulator",
+"Akku"
+],
+"Battery alarm": [
+"Alarm baterii",
+"Akku-Alarm"
+],
+"Battery charged": [
+"Pakiet naładowany",
+"Akku geladen"
+],
+"Battery pack": [
+"Pakiet",
+"Antriebsakku"
+],
+"Battery range": [
+"Zakres baterii",
+"Akkubereich"
+],
+"Battery warning": [
+"Ostrzeżenie baterii",
+"Akkuwarnung"
+],
+"Beam reach": [
+"Półwiatr",
+"Halbwind"
+],
+"Bearing": [
+"Azymut",
+"Peilung"
+],
+"Beeps": [
+"Sygnały",
+"Pieptöne"
+],
+"Beginner": [
+"Początkujący",
+"Anfänger"
+],
+"Bellcrank free": [
+"Dźwignia wolna",
+"Umlenkhebel frei"
+],
+"Below (<)": [
+"Poniżej (<)",
+"Unter (<)"
+],
+"Bilge plug in": [
+"Korek zęzowy",
+"Bilgestopfen drin"
+],
+"Bind": [
+"Bind",
+"Binden"
+],
+"Bind / protocol / failsafe: MDL > Setup > Internal or External RF": [
+"Bind / protokół / failsafe: MDL > Ustawienia > moduł wewn./zewn.",
+"Binden / Protokoll / Failsafe: MDL > Setup > Internes/Externes HF"
+],
+"Boat": [
+"Łódź",
+"Boot"
+],
+"Boat 2 motors": [
+"Łódź 2 silniki",
+"Boot 2 Motoren"
+],
+"Boat NS / NSS": [
+"Łódź NS / NSS",
+"Boot NS / NSS"
+],
+"Boats / special": [
+"Łodzie / specjalne",
+"Boote / Spezial"
+],
+"Both": [
+"Oba",
+"Beide"
+],
+"Bow thruster": [
+"Ster strumieniowy",
+"Bugstrahlruder"
+],
+"Brake control": [
+"Sterowanie hamulcem",
+"Bremsgeber"
+],
+"Brake control: ailerons up, flaps down, elevator comp.": [
+"Hamulec: lotki w górę, klapy w dół, kompensacja wysokości",
+"Bremse: Querruder hoch, Klappen runter, Höhenausgleich"
+],
+"Brake flap to ELE": [
+"Klapy hamujące do WYS",
+"Bremsklappe zu Höhe"
+],
+"Brake flap to elevator": [
+"Klapy hamujące do wysokości",
+"Bremsklappe zu Höhe"
+],
+"Brake point": [
+"Punkt hamowania",
+"Bremspunkt"
+],
+"Brake speed": [
+"Prędkość hamulca",
+"Bremsgeschw."
+],
+"Brake to airfoil": [
+"Hamulec do klap",
+"Bremse zu Wölbklappe"
+],
+"Brightness control": [
+"Sterowanie jasnością",
+"Helligkeitsregler"
+],
+"Brightness on knob": [
+"Jasność pokrętłem",
+"Helligkeit per Drehgeber"
+],
+"Broad reach": [
+"Baksztag",
+"Raumwind"
+],
+"Build": [
+"Zbuduj",
+"Erstellen"
+],
+"Build ": [
+"Zbuduj ",
+"Erstellen "
+],
+"Built: ": [
+"Zbudowano: ",
+"Erstellt: "
+],
+"Butterfly": [
+"Butterfly",
+"Butterfly"
+],
+"CCPM 120, hold, idle up": [
+"CCPM 120, hold, idle up",
+"CCPM 120, Hold, Idle-Up"
+],
+"CG checked": [
+"Środek ciężkości OK",
+"Schwerpunkt geprüft"
+],
+"CHANNEL TEST ": [
+"TEST KANAŁÓW ",
+"KANALTEST "
+],
+"CRITICAL": [
+"KRYTYCZNY",
+"KRITISCH"
+],
+"Calibration: SYS > Hardware > Calibration": [
+"Kalibracja: SYS > Sprzęt > Kalibracja",
+"Kalibrierung: SYS > Hardware > Kalibrierung"
+],
+"Cannot open log": [
+"Nie można otworzyć logu",
+"Log kann nicht geöffnet werden"
+],
+"Cannot write the SD card": [
+"Nie można zapisać karty SD",
+"SD-Karte nicht beschreibbar"
+],
+"Capacity": [
+"Pojemność",
+"Kapazität"
+],
+"Capture": [
+"Pobierz",
+"Übernehmen"
+],
+"Car": [
+"Auto",
+"Auto"
+],
+"Car / crawler": [
+"Auto / crawler",
+"Auto / Crawler"
+],
+"Cascade running...": [
+"Kaskada w toku...",
+"Kaskade läuft..."
+],
+"Cascade step": [
+"Krok kaskady",
+"Kaskadenschritt"
+],
+"Cells": [
+"Ogniwa",
+"Zellen"
+],
+"Centre (boats)": [
+"Środek (łodzie)",
+"Mitte (Boote)"
+],
+"Ch. offset": [
+"Przes. kanału",
+"Kanalversatz"
+],
+"Channel": [
+"Kanał",
+"Kanal"
+],
+"Channel A (doors / first)": [
+"Kanał A (drzwi / pierwszy)",
+"Kanal A (Klappen / zuerst)"
+],
+"Channel B (gear / second)": [
+"Kanał B (podwozie / drugi)",
+"Kanal B (Fahrwerk / danach)"
+],
+"Channel conflicts": [
+"Konflikty kanałów",
+"Kanalkonflikte"
+],
+"Channel has no mix": [
+"Kanał nie ma miksera",
+"Kanal hat keinen Mischer"
+],
+"Channel has no stick input - trim n/a": [
+"Kanał bez drążka - trym niedostępny",
+"Kanal ohne Knüppel - kein Trimm"
+],
+"Channel offset": [
+"Przesunięcie kanału",
+"Kanalversatz"
+],
+"Channel route": [
+"Droga kanału",
+"Kanalweg"
+],
+"Channel test": [
+"Test kanałów",
+"Kanaltest"
+],
+"Channel test - ": [
+"Test kanałów - ",
+"Kanaltest - "
+],
+"Channel test unavailable: ": [
+"Test kanałów niedostępny: ",
+"Kanaltest nicht verfügbar: "
+],
+"Channels: ": [
+"Kanały: ",
+"Kanäle: "
+],
+"Check after power-on": [
+"Sprawdzaj po włączeniu",
+"Nach dem Einschalten prüfen"
+],
+"Checklist": [
+"Checklista",
+"Checkliste"
+],
+"Checklist template": [
+"Szablon checklisty",
+"Checklisten-Vorlage"
+],
+"Chemistry": [
+"Chemia",
+"Chemie"
+],
+"Clear": [
+"Wyczyść",
+"Löschen"
+],
+"Clear flight history?": [
+"Wyczyścić historię lotów?",
+"Flughistorie löschen?"
+],
+"Clone": [
+"Klon",
+"Klon"
+],
+"Clone channel": [
+"Klon kanału",
+"Kanal klonen"
+],
+"Close-hauled": [
+"Bajdewind",
+"Am Wind"
+],
+"Coded (1 channel)": [
+"Kodowany (1 kanał)",
+"Codiert (1 Kanal)"
+],
+"Coded channel": [
+"Kanał kodowany",
+"Codierter Kanal"
+],
+"Column": [
+"Kolumna",
+"Spalte"
+],
+"Condition": [
+"Warunek",
+"Flugphase"
+],
+"Condition ": [
+"Warunek ",
+"Flugphase "
+],
+"Condition speed": [
+"Prędkość warunku",
+"Phasen-Übergang"
+],
+"Condition switch": [
+"Przełącznik warunku",
+"Phasenschalter"
+],
+"Conditions": [
+"Warunki",
+"Flugphasen"
+],
+"Connected": [
+"Połączony",
+"Verbunden"
+],
+"Control": [
+"Sterowanie",
+"Geber"
+],
+"Control directions": [
+"Kierunki wychyleń",
+"Ruderrichtungen"
+],
+"Control line": [
+"Model na uwięzi",
+"Fesselflug"
+],
+"Control switch": [
+"Przełącznik sterujący",
+"Steuerschalter"
+],
+"Copy end points / subtrim / curve": [
+"Kopiuj krańce / subtrim / krzywą",
+"Endpunkte / Subtrim / Kurve kopieren"
+],
+"Copy of the mixes": [
+"Kopia mikserów",
+"Kopie der Mischer"
+],
+"Correct": [
+"Poprawnie",
+"Richtig"
+],
+"Count up": [
+"Liczy w górę",
+"Vorwärts zählen"
+],
+"Count-down alarm": [
+"Alarm odliczania",
+"Countdown-Alarm"
+],
+"Crane": [
+"Dźwig",
+"Kran"
+],
+"Crane / turret 2D": [
+"Dźwig / wieżyczka 2D",
+"Kran / Turm 2D"
+],
+"Create": [
+"Utwórz",
+"Erstellen"
+],
+"Create the clone": [
+"Utwórz klon",
+"Klon erstellen"
+],
+"Cruise": [
+"Tempomat",
+"Tempomat"
+],
+"Cruise ": [
+"Tempomat ",
+"Tempomat "
+],
+"Cruise control": [
+"Tempomat",
+"Tempomat"
+],
+"Cruise throttle": [
+"Gaz tempomatu",
+"Tempomat-Gas"
+],
+"Current": [
+"Prąd",
+"Strom"
+],
+"Curve": [
+"Krzywa",
+"Kurve"
+],
+"Curve ": [
+"Krzywa ",
+"Kurve "
+],
+"Curve error ": [
+"Błąd krzywej ",
+"Kurvenfehler "
+],
+"Curve mix ": [
+"Mikser krzywej ",
+"Kurvenmischer "
+],
+"Curve type": [
+"Typ krzywej",
+"Kurventyp"
+],
+"Curve value": [
+"Wartość krzywej",
+"Kurvenwert"
+],
+"Curve: EXP": [
+"Krzywa: EXP",
+"Kurve: EXP"
+],
+"Curves": [
+"Krzywe",
+"Kurven"
+],
+"Custom": [
+"Własny",
+"Eigene"
+],
+"Custom ...": [
+"Własne ...",
+"Eigene ..."
+],
+"Custom alarm 1": [
+"Własny alarm 1",
+"Eigener Alarm 1"
+],
+"Custom alarm 2": [
+"Własny alarm 2",
+"Eigener Alarm 2"
+],
+"Custom alarm 3": [
+"Własny alarm 3",
+"Eigener Alarm 3"
+],
+"Custom menu": [
+"Menu własne",
+"Eigenes Menü"
+],
+"Custom preparation": [
+"Własne przygotowanie",
+"Eigene Vorbereitung"
+],
+"Custom run": [
+"Własny bieg",
+"Eigener Lauf"
+],
+"Cut": [
+"Odcięcie",
+"Abschalten"
+],
+"DIGI knobs": [
+"Pokrętła DIGI",
+"DIGI-Geber"
+],
+"DIGI knobs (S1 / S2 / LS / RS)": [
+"Pokrętła DIGI (S1 / S2 / LS / RS)",
+"DIGI-Geber (S1 / S2 / LS / RS)"
+],
+"DR added - set its switch": [
+"D/R dodane - ustaw przełącznik",
+"D/R hinzugefügt - Schalter wählen"
+],
+"DR function": [
+"Funkcja D/R",
+"D/R-Funktion"
+],
+"DR order": [
+"Kolejność D/R",
+"D/R-Reihenfolge"
+],
+"DR setting": [
+"Ustawienia D/R",
+"D/R-Einstellung"
+],
+"DR setup": [
+"Ustawienia D/R",
+"D/R-Setup"
+],
+"DR switch": [
+"Przełącznik D/R",
+"D/R-Schalter"
+],
+"DW End": [
+"Koniec dół",
+"Ende unten"
+],
+"Data record": [
+"Zapis danych",
+"Datenaufzeichnung"
+],
+"Data reset": [
+"Reset danych",
+"Daten-Reset"
+],
+"Date": [
+"Data",
+"Datum"
+],
+"Day": [
+"Dzień",
+"Tag"
+],
+"Dead-band left": [
+"Martwa strefa lewa",
+"Totzone links"
+],
+"Dead-band right": [
+"Martwa strefa prawa",
+"Totzone rechts"
+],
+"Deck seal closed": [
+"Uszczelka pokładu",
+"Deckdichtung zu"
+],
+"Default": [
+"Domyślnie",
+"Standard"
+],
+"Delay": [
+"Opóźnienie",
+"Verzögerung"
+],
+"Delay between A and B": [
+"Opóźnienie między A i B",
+"Verzögerung zwischen A und B"
+],
+"Delay down": [
+"Opóźnienie w dół",
+"Verzögerung ab"
+],
+"Delay up": [
+"Opóźnienie w górę",
+"Verzögerung auf"
+],
+"Delete": [
+"Usuń",
+"Löschen"
+],
+"Delete Mix ": [
+"Usuń mikser ",
+"Mischer löschen "
+],
+"Delete SF": [
+"Usuń SF",
+"SF löschen"
+],
+"Delete alert": [
+"Usuń alert",
+"Ansage löschen"
+],
+"Delete condition\\n": [
+"Usunąć warunek\n",
+"Flugphase löschen\n"
+],
+"Delete mix line": [
+"Usuń linię miksera",
+"Mischerzeile löschen"
+],
+"Delete point ": [
+"Usuń punkt ",
+"Punkt löschen "
+],
+"Delete sensor": [
+"Usuń czujnik",
+"Sensor löschen"
+],
+"Delete this voice alert?": [
+"Usunąć ten alert głosowy?",
+"Diese Ansage löschen?"
+],
+"Diff": [
+"Różn.",
+"Diff."
+],
+"Differential": [
+"Różnicowanie",
+"Differenzierung"
+],
+"Differential thrust": [
+"Różnica ciągu",
+"Schubdifferenz"
+],
+"Digital Trims": [
+"Trymery cyfrowe",
+"Digitale Trimmung"
+],
+"Digital trims": [
+"Trymery cyfrowe",
+"Digitale Trimmung"
+],
+"Direct (1 CH per function)": [
+"Bezpośrednie (1 CH na funkcję)",
+"Direkt (1 CH pro Funktion)"
+],
+"Directions": [
+"Kierunki",
+"Richtungen"
+],
+"Directions are set in the flight controller.": [
+"Kierunki ustawia kontroler lotu.",
+"Richtungen stellt der Flugcontroller ein."
+],
+"Disable ": [
+"Wyłączyć ",
+"Ausschalten: "
+],
+"Disable Idle up?": [
+"Wyłączyć Idle up?",
+"Idle-Up ausschalten?"
+],
+"Disp servos": [
+"Podgląd serw",
+"Servoanzeige"
+],
+"Display": [
+"Wyświetlacz",
+"Anzeige"
+],
+"Display unit": [
+"Jednostka wyświetlania",
+"Anzeige-Einheit"
+],
+"Distance": [
+"Odległość",
+"Entfernung"
+],
+"Distress (Morse)": [
+"Wzywanie pomocy (Morse)",
+"Notruf (Morse)"
+],
+"Done": [
+"Gotowe",
+"Fertig"
+],
+"Down": [
+"Dół",
+"Ab"
+],
+"Down side rate": [
+"Wychylenie w dół",
+"Rate unten"
+],
+"Drive PRO": [
+"Napęd PRO",
+"Antrieb PRO"
+],
+"Drive struct": [
+"Układ napędu",
+"Antriebsart"
+],
+"Drive:": [
+"Napęd:",
+"Antrieb:"
+],
+"Dual engine": [
+"Dwa silniki",
+"Zweimotorig"
+],
+"Dual engine mix": [
+"Mikser dwóch silników",
+"Zweimotoren-Mischer"
+],
+"Duration": [
+"Czas trwania",
+"Dauer"
+],
+"ELRS: failsafe is set in the receiver": [
+"ELRS: failsafe ustawia się w odbiorniku",
+"ELRS: Failsafe wird im Empfänger gesetzt"
+],
+"ENGAGED": [
+"WŁĄCZONY",
+"AKTIV"
+],
+"Edit scene": [
+"Edytuj scenę",
+"Szene bearbeiten"
+],
+"Elev aileron": [
+"Wysokość do lotek",
+"Höhe zu Quer"
+],
+"Elev linkage": [
+"Sprzężenie wysokości",
+"Höhenkopplung"
+],
+"Elev to airfoil flap": [
+"Wysokość do klap",
+"Höhe zu Wölbklappe"
+],
+"Elev to brake flap": [
+"Wysokość do hamulca",
+"Höhe zu Bremsklappe"
+],
+"Elevator": [
+"Ster wysokości",
+"Höhenruder"
+],
+"Elevator BACK: swash tilts BACK (else Swashplate menu)": [
+"Wysokość DO SIEBIE: tarcza DO TYŁU (inaczej menu tarczy)",
+"Höhe ZIEHEN: Taumelscheibe NACH HINTEN (sonst Menü Taumelscheibe)"
+],
+"Elevator compensation for brakes": [
+"Kompensacja wysokości dla hamulca",
+"Höhenausgleich für Bremse"
+],
+"Elevator compensation for flaps": [
+"Kompensacja wysokości dla klap",
+"Höhenausgleich für Klappen"
+],
+"Elevator delay": [
+"Opóźnienie wysokości",
+"Höhen-Verzögerung"
+],
+"Elevator in rud servo": [
+"Wysokość w serwie kierunku",
+"Höhe im Seitenservo"
+],
+"Elevator rate": [
+"Wychylenie wysokości",
+"Höhen-Rate"
+],
+"Elevator stick BACK: both elevons UP": [
+"Drążek wysokości DO SIEBIE: obie lotkostery W GÓRĘ",
+"Höhenknüppel ZIEHEN: beide Elevons HOCH"
+],
+"Elevator stick BACK: elevator UP": [
+"Drążek wysokości DO SIEBIE: ster W GÓRĘ",
+"Höhenknüppel ZIEHEN: Höhenruder HOCH"
+],
+"Elevons (tailless)": [
+"Lotkostery (bez usterzenia)",
+"Elevons (Nurflügel)"
+],
+"Enable logging: Basic > Data record (or SF Logs)": [
+"Włącz zapis: Podstawowe > Zapis danych (lub SF Logi)",
+"Aufzeichnung: Basis > Datenaufzeichnung (oder SF Logs)"
+],
+"Enable switch": [
+"Przełącznik włączenia",
+"Freigabeschalter"
+],
+"Enable the function first": [
+"Najpierw włącz funkcję",
+"Zuerst die Funktion einschalten"
+],
+"Enabled": [
+"Włączona",
+"Aktiv"
+],
+"End points are fixed": [
+"Krańce są stałe",
+"Endpunkte sind fest"
+],
+"Engage switch": [
+"Przełącznik załączenia",
+"Einschaltschalter"
+],
+"Engine ": [
+"Silnik ",
+"Motor "
+],
+"Engine counts when": [
+"Silnik liczy, gdy",
+"Motor zählt wenn"
+],
+"Engine hours": [
+"Motogodziny",
+"Betriebsstunden"
+],
+"Engine lock": [
+"Blokada silnika",
+"Motorsperre"
+],
+"Engine timer": [
+"Timer silnika",
+"Motortimer"
+],
+"Engine timer runs while the throttle is open (mode Throttle)": [
+"Timer silnika liczy przy otwartym gazie (tryb Gaz)",
+"Motortimer läuft bei offenem Gas (Modus Gas)"
+],
+"Engines astern": [
+"Maszyny wstecz",
+"Maschinen rückwärts"
+],
+"Enter": [
+"Enter",
+"Enter"
+],
+"Enter PIN": [
+"Podaj PIN",
+"PIN eingeben"
+],
+"Every": [
+"Co",
+"Alle"
+],
+"Every 10 s": [
+"Co 10 s",
+"Alle 10 s"
+],
+"Every 30 s": [
+"Co 30 s",
+"Alle 30 s"
+],
+"Every 5 s": [
+"Co 5 s",
+"Alle 5 s"
+],
+"Every 60 s": [
+"Co 60 s",
+"Alle 60 s"
+],
+"Export": [
+"Eksport",
+"Export"
+],
+"Export -> SD (backup.txt)": [
+"Eksport -> SD (backup.txt)",
+"Export -> SD (backup.txt)"
+],
+"Extended limits (150%)": [
+"Rozszerzone krańce (150%)",
+"Erweiterte Grenzen (150%)"
+],
+"External RF": [
+"Moduł zewn.",
+"Externes HF"
+],
+"External module": [
+"Moduł zewnętrzny",
+"Externes Modul"
+],
+"Extras:": [
+"Dodatki:",
+"Extras:"
+],
+"FINISHED": [
+"KONIEC",
+"BEENDET"
+],
+"Fade in": [
+"Płynne wejście",
+"Einblenden"
+],
+"Fade out": [
+"Płynne wyjście",
+"Ausblenden"
+],
+"Failsafe": [
+"Failsafe",
+"Failsafe"
+],
+"Failsafe checked": [
+"Failsafe sprawdzony",
+"Failsafe geprüft"
+],
+"Fast": [
+"Szybko",
+"Schnell"
+],
+"Feature switches": [
+"Przełączniki funkcji",
+"Funktionsschalter"
+],
+"File": [
+"Plik",
+"Datei"
+],
+"Files": [
+"Pliki",
+"Dateien"
+],
+"Find": [
+"Szukaj",
+"Suchen"
+],
+"Find model": [
+"Szukaj modelu",
+"Modell suchen"
+],
+"Finish": [
+"Zakończ",
+"Fertig"
+],
+"Firmware": [
+"Firmware",
+"Firmware"
+],
+"Firmware update": [
+"Aktualizacja firmware",
+"Firmware-Update"
+],
+"Fixed value": [
+"Stała wartość",
+"Fester Wert"
+],
+"Flap": [
+"Klapy",
+"Klappe"
+],
+"Flap control": [
+"Sterowanie klapami",
+"Klappengeber"
+],
+"Flap switch / slider: flaps DOWN": [
+"Przełącznik / suwak klap: klapy W DÓŁ",
+"Klappenschalter / Schieber: Klappen RUNTER"
+],
+"Flap travel": [
+"Wychylenie klap",
+"Klappenweg"
+],
+"Flight": [
+"Lot",
+"Flug"
+],
+"Flight -": [
+"Lot -",
+"Flug -"
+],
+"Flight controller": [
+"Kontroler lotu",
+"Flugcontroller"
+],
+"Flight log": [
+"Log lotu",
+"Flug-Log"
+],
+"Flight report": [
+"Raport lotu",
+"Flugbericht"
+],
+"Flight timer (countdown)": [
+"Timer lotu (odliczanie)",
+"Flugtimer (Countdown)"
+],
+"Flying": [
+"Lotnicze",
+"Fliegen"
+],
+"Flying wing": [
+"Latające skrzydło",
+"Nurflügel"
+],
+"Forward limit": [
+"Limit naprzód",
+"Vorwärtslimit"
+],
+"Forward limit (scale speed)": [
+"Limit naprzód (prędkość makietowa)",
+"Vorwärtslimit (Modellgeschw.)"
+],
+"Forward maximum": [
+"Maksimum naprzód",
+"Vorwärts-Maximum"
+],
+"Froude (ships) V x sqrt(S)": [
+"Froude (statki) V x sqrt(S)",
+"Froude (Schiffe) V x sqrt(S)"
+],
+"Froude keeps the bow wave realistic for NS / NSS ships": [
+"Froude daje realistyczną falę dziobową w NS / NSS",
+"Froude ergibt eine realistische Bugwelle für NS / NSS"
+],
+"Fuel": [
+"Paliwo",
+"Kraftstoff"
+],
+"Fuel / battery": [
+"Paliwo / akumulator",
+"Kraftstoff / Akku"
+],
+"Fuel alarm": [
+"Alarm paliwa",
+"Kraftstoffalarm"
+],
+"Full": [
+"Pełny",
+"Voll"
+],
+"Func assign": [
+"Funkcje kanałów",
+"Funktionszuordnung"
+],
+"Func. (channel function)": [
+"Funkcja (funkcja kanału)",
+"Funktion (Kanalfunktion)"
+],
+"Func. Rate": [
+"Charakterystyki",
+"Funktions-Rate"
+],
+"Func. Rate(AFR)": [
+"Charakterystyki (AFR)",
+"Funktions-Rate (AFR)"
+],
+"Function": [
+"Funkcja",
+"Funktion"
+],
+"Function             Low / High": [
+"Funkcja             Małe / Duże",
+"Funktion             Klein / Groß"
+],
+"Functions": [
+"Funkcje",
+"Funktionen"
+],
+"Fwd limit": [
+"Limit naprzód",
+"Vorwärtslimit"
+],
+"GPS altitude": [
+"Wysokość GPS",
+"GPS-Höhe"
+],
+"GPS radar": [
+"Radar GPS",
+"GPS-Radar"
+],
+"GPS speed sensor unit": [
+"Jednostka czujnika prędkości GPS",
+"Einheit des GPS-Geschw.-Sensors"
+],
+"GV / DIGI": [
+"GV / DIGI",
+"GV / DIGI"
+],
+"Gear": [
+"Podwozie",
+"Fahrwerk"
+],
+"Gear + doors": [
+"Podwozie + drzwi",
+"Fahrwerk + Klappen"
+],
+"Gear: doors open, gear out after the delay; in: gear first": [
+"Podwozie: drzwi otwierają się, podwozie po opóźnieniu; chowanie: najpierw podwozie",
+"Fahrwerk: Klappen auf, Fahrwerk nach Verzögerung; einfahren: Fahrwerk zuerst"
+],
+"General": [
+"Ogólne",
+"Allgemein"
+],
+"Glider": [
+"Szybowiec",
+"Segler"
+],
+"Glider DLG/F3K": [
+"Szybowiec DLG/F3K",
+"Segler DLG/F3K"
+],
+"Global variables": [
+"Zmienne globalne",
+"Globale Variablen"
+],
+"Governor": [
+"Governor",
+"Drehzahlregler"
+],
+"Governor value per condition": [
+"Wartość governora na warunek",
+"Reglerwert je Flugphase"
+],
+"Group (interlock)": [
+"Grupa (blokada)",
+"Gruppe (Verriegelung)"
+],
+"Group: only one function of a group is on at a time": [
+"Grupa: tylko jedna funkcja z grupy włączona naraz",
+"Gruppe: nur eine Funktion der Gruppe ist an"
+],
+"Gyro gain per condition (+ = heading hold)": [
+"Czułość żyro na warunek (+ = heading hold)",
+"Kreiselempfindlichkeit je Phase (+ = Heading Hold)"
+],
+"Gyroscope": [
+"Żyroskop",
+"Kreisel"
+],
+"HV BEC 7.4 V": [
+"HV BEC 7,4 V",
+"HV BEC 7,4 V"
+],
+"Haptic": [
+"Wibracja",
+"Vibration"
+],
+"Harbour": [
+"Port",
+"Hafen"
+],
+"Hardware switch": [
+"Przełącznik sprzętowy",
+"Hardware-Schalter"
+],
+"Heading": [
+"Kurs",
+"Kurs"
+],
+"Heli throttle / pitch": [
+"Heli gaz / skok",
+"Heli Gas / Pitch"
+],
+"Helicopter": [
+"Helikopter",
+"Hubschrauber"
+],
+"Help / About": [
+"Pomoc / O systemie",
+"Hilfe / Über"
+],
+"High": [
+"Duże",
+"Groß"
+],
+"High wing trainer": [
+"Górnopłat szkolny",
+"Schulterdecker-Trainer"
+],
+"Hold": [
+"Blokada",
+"Hold"
+],
+"Hold (throttle 0)": [
+"Hold (gaz 0)",
+"Hold (Gas 0)"
+],
+"Home set": [
+"Start zapisany",
+"Startpunkt gesetzt"
+],
+"Horn / MultiSwitch": [
+"Syrena / MultiSwitch",
+"Horn / MultiSwitch"
+],
+"Hover adjust": [
+"Regulacja zawisu",
+"Schwebe-Einstellung"
+],
+"Hover pitch (H-1)": [
+"Skok w zawisie (H-1)",
+"Schwebe-Pitch (H-1)"
+],
+"Hover throttle": [
+"Gaz w zawisie",
+"Schwebe-Gas"
+],
+"How to set it (EdgeTX)": [
+"Jak ustawić (EdgeTX)",
+"So einstellen (EdgeTX)"
+],
+"Hull dry": [
+"Kadłub suchy",
+"Rumpf trocken"
+],
+"Hybrid": [
+"Hybryda",
+"Hybrid"
+],
+"Hybrid stick share": [
+"Udział drążka w hybrydzie",
+"Knüppelanteil im Hybrid"
+],
+"Id / instance": [
+"Id / instancja",
+"ID / Instanz"
+],
+"Idle switch": [
+"Przełącznik idle",
+"Idle-Schalter"
+],
+"Idle switch:": [
+"Przełącznik idle:",
+"Idle-Schalter:"
+],
+"Idle up": [
+"Idle up",
+"Idle-Up"
+],
+"Idle up 1 (V)": [
+"Idle up 1 (V)",
+"Idle-Up 1 (V)"
+],
+"Idle up 2 (100%)": [
+"Idle up 2 (100%)",
+"Idle-Up 2 (100%)"
+],
+"Idle up on - pick the switch": [
+"Idle up wł. - wybierz przełącznik",
+"Idle-Up ein - Schalter wählen"
+],
+"If yaw moves both surfaces the same way, reverse one servo": [
+"Jeśli kierunek rusza obie powierzchnie w tę samą stronę, odwróć jedno serwo",
+"Wenn Seite beide Flächen gleich bewegt, ein Servo umkehren"
+],
+"Imperial": [
+"Imperialne",
+"Imperial"
+],
+"Import": [
+"Import",
+"Import"
+],
+"Import <- SD (backup.txt)": [
+"Import <- SD (backup.txt)",
+"Import <- SD (backup.txt)"
+],
+"In speed:": [
+"Prędkość in:",
+"Geschw. ein:"
+],
+"Include trim": [
+"Z trymem",
+"Mit Trimm"
+],
+"Input ": [
+"Wejście ",
+"Eingang "
+],
+"Inputs, mixes, channel order and names": [
+"Wejścia, miksery, kolejność i nazwy kanałów",
+"Eingänge, Mischer, Kanalreihenfolge und Namen"
+],
+"Interface sounds": [
+"Dźwięki interfejsu",
+"Oberflächen-Töne"
+],
+"Internal RF": [
+"Moduł wewn.",
+"Internes HF"
+],
+"Internal module": [
+"Moduł wewnętrzny",
+"Internes Modul"
+],
+"Interval": [
+"Odstęp",
+"Intervall"
+],
+"Jib channel": [
+"Kanał foka",
+"Fock-Kanal"
+],
+"Jib trim": [
+"Trym foka",
+"Fock-Trimm"
+],
+"Keyed function": [
+"Kluczowana funkcja",
+"Getastete Funktion"
+],
+"Knob  S1": [
+"Pokrętło  S1",
+"Drehgeber  S1"
+],
+"Knob S1": [
+"Pokrętło S1",
+"Drehgeber S1"
+],
+"Knob S2": [
+"Pokrętło S2",
+"Drehgeber S2"
+],
+"Knob minimum": [
+"Minimum pokrętła",
+"Drehgeber-Minimum"
+],
+"Knob mode rebuilds the throttle as forward x knob + full reverse": [
+"Tryb pokrętła buduje gaz jako naprzód x pokrętło + pełny wsteczny",
+"Drehgeber-Modus: Gas = vorwärts x Geber + volles Rückwärts"
+],
+"Knob trims throttle / pitch around hover": [
+"Pokrętło trymuje gaz / skok wokół zawisu",
+"Geber trimmt Gas / Pitch um den Schwebepunkt"
+],
+"L = THR + STEER, R = THR - STEER: turns on the spot at neutral": [
+"L = GAZ + SKRĘT, P = GAZ - SKRĘT: obrót w miejscu w neutrum",
+"L = GAS + LENK, R = GAS - LENK: Drehen auf der Stelle im Neutral"
+],
+"Language": [
+"Język",
+"Sprache"
+],
+"Last flight  ": [
+"Ostatni lot  ",
+"Letzter Flug  "
+],
+"Last known position": [
+"Ostatnia znana pozycja",
+"Letzte bekannte Position"
+],
+"Latch (on/off)": [
+"Zatrzask (wł./wył.)",
+"Rastend (ein/aus)"
+],
+"Latitude": [
+"Szerokość",
+"Breite"
+],
+"Law": [
+"Prawo",
+"Gesetz"
+],
+"Left H": [
+"Lewy poziomo",
+"Links H"
+],
+"Left V": [
+"Lewy pionowo",
+"Links V"
+],
+"Left motor channel": [
+"Kanał lewego silnika",
+"Kanal linker Motor"
+],
+"Left strip / PAGE keys: Favourites, Flight, Model, Basic, System.": [
+"Pasek / PAGE: Ulubione, Lot, Model, Podstawowe, System.",
+"Leiste / PAGE: Favoriten, Flug, Modell, Basis, System."
+],
+"Linear": [
+"Liniowy",
+"Linear"
+],
+"Linear (planes / cars) V x S": [
+"Liniowy (samoloty / auta) V x S",
+"Linear (Flugzeuge / Autos) V x S"
+],
+"Lines and handle": [
+"Linki i rączka",
+"Leinen und Griff"
+],
+"Link": [
+"Łącze",
+"Verbindung"
+],
+"Link (wire / BT / module)": [
+"Połączenie (kabel / BT / moduł)",
+"Verbindung (Kabel / BT / Modul)"
+],
+"Listen": [
+"Odsłuchaj",
+"Anhören"
+],
+"Loading... ": [
+"Wczytywanie... ",
+"Lade... "
+],
+"Lock": [
+"Blokada",
+"Sperre"
+],
+"Lock now": [
+"Zablokuj teraz",
+"Jetzt sperren"
+],
+"Locked": [
+"Zablokowane",
+"Gesperrt"
+],
+"Locked - hold the lock to unlock": [
+"Zablokowane - przytrzymaj kłódkę, aby odblokować",
+"Gesperrt - Schloss halten zum Entsperren"
+],
+"Log": [
+"Log",
+"Log"
+],
+"Log file": [
+"Plik logu",
+"Log-Datei"
+],
+"Logbook": [
+"Metryczka",
+"Logbuch"
+],
+"Logic switch": [
+"Przełącznik logiczny",
+"Logikschalter"
+],
+"Logic switches": [
+"Przełączniki logiczne",
+"Logikschalter"
+],
+"Long blast = 4 dots. Pause between blasts = 1 dot.": [
+"Długi = 4 kropki. Przerwa między sygnałami = 1 kropka.",
+"Langer Ton = 4 Punkte. Pause zwischen Tönen = 1 Punkt."
+],
+"Longitude": [
+"Długość",
+"Länge"
+],
+"Low": [
+"Niski",
+"Niedrig"
+],
+"Low THRO": [
+"Niski GAZ",
+"Niedriges GAS"
+],
+"Low rate: switch SB down": [
+"Małe wychylenia: SB w dół",
+"Kleine Rate: SB unten"
+],
+"Low voltage": [
+"Niskie napięcie",
+"Unterspannung"
+],
+"Low voltage (RX)": [
+"Niskie napięcie (RX)",
+"Unterspannung (RX)"
+],
+"Lower the down-going travel for differential": [
+"Zmniejsz wychylenie w dół dla różnicowania",
+"Weg nach unten für Differenzierung verringern"
+],
+"Lua memory": [
+"Pamięć Lua",
+"Lua-Speicher"
+],
+"MDL > Setup > Pre-start": [
+"MDL > Ustawienia > Przed startem",
+"MDL > Setup > Vor dem Start"
+],
+"MDL > Setup > RF": [
+"MDL > Ustawienia > RF",
+"MDL > Setup > HF"
+],
+"MDL > Setup > RF > Range": [
+"MDL > Ustawienia > RF > Zasięg",
+"MDL > Setup > HF > Reichweite"
+],
+"MDL > Setup > Trainer": [
+"MDL > Ustawienia > Trener",
+"MDL > Setup > Trainer"
+],
+"MDL > Telemetry > Discover": [
+"MDL > Telemetria > Wykryj",
+"MDL > Telemetrie > Suchen"
+],
+"MOVE IT": [
+"PRZESTAW",
+"UMSTELLEN"
+],
+"Main sail channel": [
+"Kanał grota",
+"Großsegel-Kanal"
+],
+"Mark the service\\nas done now?": [
+"Oznaczyć serwis\njako wykonany?",
+"Wartung jetzt\nals erledigt markieren?"
+],
+"Master": [
+"Master",
+"Master"
+],
+"Master channel": [
+"Kanał master",
+"Master-Kanal"
+],
+"Master function": [
+"Funkcja master",
+"Master-Funktion"
+],
+"Master switch": [
+"Przełącznik główny",
+"Hauptschalter"
+],
+"Master volume / voice": [
+"Głośność / głos",
+"Lautstärke / Stimme"
+],
+"Max ": [
+"Maks. ",
+"Max. "
+],
+"Max 15 shortcuts": [
+"Maks. 15 skrótów",
+"Max. 15 Verknüpfungen"
+],
+"Max altitude": [
+"Maks. wysokość",
+"Max. Höhe"
+],
+"Max climb": [
+"Maks. wznoszenie",
+"Max. Steigen"
+],
+"Max climb ": [
+"Maks. wznoszenie ",
+"Max. Steigen "
+],
+"Max current": [
+"Maks. prąd",
+"Max. Strom"
+],
+"Max distance": [
+"Maks. odległość",
+"Max. Entfernung"
+],
+"Max speed": [
+"Maks. prędkość",
+"Max. Geschw."
+],
+"Max: ": [
+"Maks.: ",
+"Max.: "
+],
+"Medium": [
+"Średnio",
+"Mittel"
+],
+"Menu": [
+"Menu",
+"Menü"
+],
+"Metric": [
+"Metryczne",
+"Metrisch"
+],
+"Min RX batt": [
+"Min. akum. RX",
+"Min. RX-Akku"
+],
+"Min link": [
+"Min. łącze",
+"Min. Verbindung"
+],
+"Min: ": [
+"Min.: ",
+"Min.: "
+],
+"Missing module: ": [
+"Brak modułu: ",
+"Modul fehlt: "
+],
+"Mix": [
+"Mikser",
+"Mischer"
+],
+"Mix ": [
+"Mikser ",
+"Mischer "
+],
+"Mix conditions": [
+"Warunki miksera",
+"Mischer-Phasen"
+],
+"Mix delay": [
+"Opóźnienie miksera",
+"Mischer-Verzögerung"
+],
+"Mix deleted": [
+"Mikser usunięty",
+"Mischer gelöscht"
+],
+"Mix is active in the ticked conditions": [
+"Mikser aktywny w zaznaczonych warunkach",
+"Mischer ist in den markierten Phasen aktiv"
+],
+"Mix lines": [
+"Linie miksera",
+"Mischerzeilen"
+],
+"Mix rate": [
+"Wartość miksera",
+"Mischer-Rate"
+],
+"Mix removed": [
+"Mikser usunięty",
+"Mischer entfernt"
+],
+"Mixer (all channels)": [
+"Mikser (wszystkie kanały)",
+"Mischer (alle Kanäle)"
+],
+"Mixer (all)": [
+"Mikser (wszystkie)",
+"Mischer (alle)"
+],
+"Mixer assist": [
+"Asystent mikserów",
+"Mischer-Assistent"
+],
+"Mixer assistant": [
+"Asystent mikserów",
+"Mischer-Assistent"
+],
+"Mode": [
+"Tryb",
+"Modus"
+],
+"Mode ": [
+"Tryb ",
+"Modus "
+],
+"Mode switch": [
+"Przełącznik trybu",
+"Modusschalter"
+],
+"Mode: ": [
+"Tryb: ",
+"Modus: "
+],
+"Model": [
+"Model",
+"Modell"
+],
+"Model alarm": [
+"Alarm modelu",
+"Modellalarm"
+],
+"Model auditor": [
+"Audytor modelu",
+"Modellprüfer"
+],
+"Model data will be reset.\\nAre you sure?": [
+"Dane modelu zostaną wyzerowane.\nNa pewno?",
+"Modelldaten werden zurückgesetzt.\nSicher?"
+],
+"Model logbook": [
+"Metryczka modelu",
+"Modell-Logbuch"
+],
+"Model name": [
+"Nazwa modelu",
+"Modellname"
+],
+"Model picture": [
+"Obrazek modelu",
+"Modellbild"
+],
+"Model position": [
+"Pozycja modelu",
+"Modellposition"
+],
+"Model select / copy / new": [
+"Wybór / kopia / nowy model",
+"Modell wählen / kopieren / neu"
+],
+"Model setup": [
+"Ustawienia modelu",
+"Modell-Setup"
+],
+"Model timer": [
+"Timer modelu",
+"Modelltimer"
+],
+"Model type": [
+"Typ modelu",
+"Modelltyp"
+],
+"Model type > Optional": [
+"Typ modelu > Dodatki",
+"Modelltyp > Optionen"
+],
+"Model type > Wing": [
+"Typ modelu > Skrzydło",
+"Modelltyp > Flügel"
+],
+"Model wizard": [
+"Kreator modelu",
+"Modellassistent"
+],
+"Models": [
+"Modele",
+"Modelle"
+],
+"Models themselves are backed up by EdgeTX (MODELS folder)": [
+"Same modele archiwizuje EdgeTX (folder MODELS)",
+"Die Modelle selbst sichert EdgeTX (Ordner MODELS)"
+],
+"Momentary": [
+"Chwilowy",
+"Tastend"
+],
+"Momentary SH engages, pulling the throttle back releases": [
+"Chwilowy SH załącza, cofnięcie gazu rozłącza",
+"Taster SH aktiviert, Gas zurück löst"
+],
+"More": [
+"Więcej",
+"Mehr"
+],
+"Move": [
+"Ruch",
+"Bewegung"
+],
+"Move a control to select it": [
+"Rusz sterem, aby go wybrać",
+"Geber bewegen zum Auswählen"
+],
+"Move setup": [
+"Układ ruchu",
+"Bewegungsart"
+],
+"Move:": [
+"Ruch:",
+"Bewegung:"
+],
+"MultiPos": [
+"MultiPos",
+"MultiPos"
+],
+"MultiSwitch": [
+"MultiSwitch",
+"MultiSwitch"
+],
+"MultiSwitch setup": [
+"Ustawienia MultiSwitch",
+"MultiSwitch-Setup"
+],
+"Multicopter": [
+"Multikopter",
+"Multikopter"
+],
+"Multiply": [
+"Mnożenie",
+"Multiplizieren"
+],
+"NOT SET": [
+"NIE USTAWIONY",
+"NICHT GESETZT"
+],
+"Name": [
+"Nazwa",
+"Name"
+],
+"Name:": [
+"Nazwa:",
+"Name:"
+],
+"Needle": [
+"Iglica",
+"Nadel"
+],
+"Needs 2 aileron servos": [
+"Wymaga 2 serw lotek",
+"Benötigt 2 Querruderservos"
+],
+"Needs a GPS sensor (EdgeTX: MDL > Telemetry > Discover)": [
+"Wymaga czujnika GPS (EdgeTX: MDL > Telemetria > Wykryj)",
+"Benötigt einen GPS-Sensor (EdgeTX: MDL > Telemetrie > Suchen)"
+],
+"Needs home + GPS fix": [
+"Wymaga startu + pozycji GPS",
+"Benötigt Start + GPS-Fix"
+],
+"New PIN": [
+"Nowy PIN",
+"Neue PIN"
+],
+"New model: Basic > Model wizard.  Unofficial, not affiliated with FlySky.": [
+"Nowy model: Podstawowe > Kreator modelu.  Nieoficjalny, niezwiązany z FlySky.",
+"Neues Modell: Basis > Modellassistent.  Inoffiziell, nicht mit FlySky verbunden."
+],
+"New/Copy": [
+"Nowy/Kopia",
+"Neu/Kopie"
+],
+"Next >": [
+"Dalej >",
+"Weiter >"
+],
+"Next: subtrims, end points (Channel route), telemetry.": [
+"Dalej: subtrimy, krańce (Droga kanału), telemetria.",
+"Weiter: Subtrims, Endpunkte (Kanalweg), Telemetrie."
+],
+"Night": [
+"Noc",
+"Nacht"
+],
+"No": [
+"Nie",
+"Nein"
+],
+"No ": [
+"Brak ",
+"Kein "
+],
+"No ATTI channel": [
+"Brak kanału ATTI",
+"Kein ATTI-Kanal"
+],
+"No GPS fix": [
+"Brak pozycji GPS",
+"Kein GPS-Fix"
+],
+"No GPS sensor": [
+"Brak czujnika GPS",
+"Kein GPS-Sensor"
+],
+"No NEED channel": [
+"Brak kanału IGLICA",
+"Kein NADEL-Kanal"
+],
+"No altitude sensor": [
+"Brak czujnika wysokości",
+"Kein Höhensensor"
+],
+"No backup.txt on the SD card": [
+"Brak backup.txt na karcie SD",
+"Keine backup.txt auf der SD-Karte"
+],
+"No data": [
+"Brak danych",
+"Keine Daten"
+],
+"No dual rates yet": [
+"Brak D/R",
+"Noch keine D/R"
+],
+"No flap channel": [
+"Brak kanału klap",
+"Kein Klappenkanal"
+],
+"No flights recorded yet": [
+"Brak zapisanych lotów",
+"Noch keine Flüge"
+],
+"No free curve": [
+"Brak wolnej krzywej",
+"Keine freie Kurve"
+],
+"No free curve slot": [
+"Brak wolnego miejsca na krzywą",
+"Kein freier Kurvenplatz"
+],
+"No free logic switch": [
+"Brak wolnego przeł. logicznego",
+"Kein freier Logikschalter"
+],
+"No free logical switch": [
+"Brak wolnego przełącznika logicznego",
+"Kein freier Logikschalter"
+],
+"No free logical switch / SF": [
+"Brak wolnego przeł. logicznego / SF",
+"Kein freier Logikschalter / SF"
+],
+"No free special function": [
+"Brak wolnej funkcji specjalnej",
+"Keine freie Sonderfunktion"
+],
+"No functions assigned": [
+"Brak przypisanych funkcji",
+"Keine Funktionen zugeordnet"
+],
+"No functions yet - run Basic > Model wizard": [
+"Brak funkcji - uruchom Podstawowe > Kreator modelu",
+"Noch keine Funktionen - Basis > Modellassistent starten"
+],
+"No logs on the SD card": [
+"Brak logów na karcie SD",
+"Keine Logs auf der SD-Karte"
+],
+"No mix on throttle channel CH": [
+"Brak miksera na kanale gazu CH",
+"Kein Mischer auf dem Gaskanal CH"
+],
+"No mixes on this channel": [
+"Brak mikserów na tym kanale",
+"Keine Mischer auf diesem Kanal"
+],
+"No room for a point here": [
+"Brak miejsca na punkt",
+"Kein Platz für einen Punkt"
+],
+"No sensors - EdgeTX: MDL > Telemetry > Discover": [
+"Brak czujników - EdgeTX: MDL > Telemetria > Wykryj",
+"Keine Sensoren - EdgeTX: MDL > Telemetrie > Suchen"
+],
+"No special functions yet": [
+"Brak funkcji specjalnych",
+"Noch keine Sonderfunktionen"
+],
+"No spoiler channel": [
+"Brak kanału spoilera",
+"Kein Spoilerkanal"
+],
+"No switches used yet": [
+"Nie użyto jeszcze przełączników",
+"Noch keine Schalter belegt"
+],
+"No telemetry sensors": [
+"Brak czujników telemetrii",
+"Keine Telemetriesensoren"
+],
+"No timer": [
+"Brak timera",
+"Kein Timer"
+],
+"No values in this column": [
+"Brak wartości w tej kolumnie",
+"Keine Werte in dieser Spalte"
+],
+"No vario sensor (VSpd)": [
+"Brak czujnika wario (VSpd)",
+"Kein Vario-Sensor (VSpd)"
+],
+"No voice alerts yet": [
+"Brak alertów głosowych",
+"Noch keine Ansagen"
+],
+"None": [
+"Brak",
+"Keine"
+],
+"Normal": [
+"Normalny",
+"Normal"
+],
+"Not a helicopter model": [
+"To nie helikopter",
+"Kein Hubschraubermodell"
+],
+"Not checked": [
+"Nie sprawdzany",
+"Nicht geprüft"
+],
+"Not connected": [
+"Niepołączony",
+"Nicht verbunden"
+],
+"Not supported by firmware": [
+"Nieobsługiwane przez firmware",
+"Von der Firmware nicht unterstützt"
+],
+"Notes": [
+"Notatki",
+"Notizen"
+],
+"OFF": [
+"WYŁ.",
+"AUS"
+],
+"OK": [
+"OK",
+"OK"
+],
+"OK - ARM": [
+"OK - UZBRÓJ",
+"OK - SCHARF"
+],
+"ON": [
+"WŁ.",
+"EIN"
+],
+"OVER TARGET": [
+"PRZEKROCZONY CEL",
+"ZIEL ÜBERSCHRITTEN"
+],
+"Off": [
+"Wył.",
+"Aus"
+],
+"Offset": [
+"Przesunięcie",
+"Offset"
+],
+"Offset CH": [
+"Przesunięcie CH",
+"Offset CH"
+],
+"Offset in each condition": [
+"Przesunięcie w każdym warunku",
+"Offset in jeder Phase"
+],
+"Offset:": [
+"Przesunięcie:",
+"Offset:"
+],
+"On": [
+"Wł.",
+"Ein"
+],
+"Once": [
+"Raz",
+"Einmal"
+],
+"Only below throttle": [
+"Tylko poniżej gazu",
+"Nur unter Gas"
+],
+"Open delay": [
+"Opóźnienie otwarcia",
+"Öffnungsverzögerung"
+],
+"Operation": [
+"Operacja",
+"Operation"
+],
+"Optional": [
+"Dodatki",
+"Optionen"
+],
+"Order / conditions": [
+"Kolejność / warunki",
+"Reihenfolge / Phasen"
+],
+"Out speed:": [
+"Prędkość out:",
+"Geschw. aus:"
+],
+"Output": [
+"Wyjście",
+"Ausgang"
+],
+"Output channel": [
+"Kanał wyjścia",
+"Ausgangskanal"
+],
+"Output curve": [
+"Krzywa wyjścia",
+"Ausgangskurve"
+],
+"Output per switch position": [
+"Wyjście na pozycję przełącznika",
+"Ausgang je Schalterstellung"
+],
+"Output value": [
+"Wartość wyjścia",
+"Ausgangswert"
+],
+"Override channel": [
+"Nadpisanie kanału",
+"Kanal überschreiben"
+],
+"Overwrite the PL18 settings\\nwith backup.txt?": [
+"Nadpisać ustawienia PL18\nplikiem backup.txt?",
+"PL18-Einstellungen mit\nbackup.txt überschreiben?"
+],
+"Own": [
+"Własny",
+"Eigen"
+],
+"PIN lock": [
+"Blokada PIN",
+"PIN-Sperre"
+],
+"PL18Gauge: use a full screen layout": [
+"PL18Gauge: użyj układu pełnoekranowego",
+"PL18Gauge: Vollbild-Layout verwenden"
+],
+"PL18Left: use a full screen layout": [
+"PL18Left: użyj układu pełnoekranowego",
+"PL18Left: Vollbild-Layout verwenden"
+],
+"PL18Main: use a full screen layout": [
+"PL18Main: użyj układu pełnoekranowego",
+"PL18Main: Vollbild-Layout verwenden"
+],
+"PL18Timer: use a full screen layout": [
+"PL18Timer: użyj układu pełnoekranowego",
+"PL18Timer: Vollbild-Layout verwenden"
+],
+"PPM centre": [
+"Środek PPM",
+"PPM-Mitte"
+],
+"PPM centre moves the neutral pulse (e.g. 1520 us servos)": [
+"Środek PPM przesuwa impuls neutralny (np. serwa 1520 us)",
+"PPM-Mitte verschiebt den Neutralimpuls (z. B. 1520-us-Servos)"
+],
+"PREPARATION": [
+"PRZYGOTOWANIE",
+"VORBEREITUNG"
+],
+"Pack": [
+"Pakiet",
+"Akku"
+],
+"Pack reset": [
+"Pakiet wyzerowany",
+"Akku zurückgesetzt"
+],
+"Pack settings": [
+"Ustawienia pakietu",
+"Akku-Einstellungen"
+],
+"Pack voltage": [
+"Napięcie pakietu",
+"Akkuspannung"
+],
+"Package": [
+"Pakiet",
+"Paket"
+],
+"Pan (rotation) channel": [
+"Kanał obrotu (pan)",
+"Dreh-Kanal (Pan)"
+],
+"Pan control": [
+"Sterowanie obrotem",
+"Dreh-Geber"
+],
+"Pan range": [
+"Zakres obrotu",
+"Drehbereich"
+],
+"Panel": [
+"Panel",
+"Panel"
+],
+"Parameter": [
+"Parametr",
+"Parameter"
+],
+"Pause": [
+"Pauza",
+"Pause"
+],
+"Pb (lead)": [
+"Pb (ołowiowy)",
+"Pb (Blei)"
+],
+"Per cell": [
+"Na ogniwo",
+"Pro Zelle"
+],
+"Phrase": [
+"Komunikat",
+"Ansage"
+],
+"Pick left and right channels": [
+"Wybierz kanały lewy i prawy",
+"Linken und rechten Kanal wählen"
+],
+"Pick the sail channels in Setup": [
+"Wybierz kanały żagli w Ustawieniach",
+"Segelkanäle im Setup wählen"
+],
+"Pick the sensor": [
+"Wybierz czujnik",
+"Sensor wählen"
+],
+"Pick the switch positions that must be active, e.g. SA up": [
+"Wybierz pozycje przełączników, które muszą być aktywne, np. SA w górze",
+"Schalterstellungen wählen, die aktiv sein müssen, z. B. SA oben"
+],
+"Pick two different channels": [
+"Wybierz dwa różne kanały",
+"Zwei verschiedene Kanäle wählen"
+],
+"Pitch curve": [
+"Krzywa skoku",
+"Pitchkurve"
+],
+"Pitch rate": [
+"Wychylenie skoku",
+"Pitch-Rate"
+],
+"Pitch source": [
+"Źródło skoku",
+"Pitch-Quelle"
+],
+"Play": [
+"Odtwórz",
+"Abspielen"
+],
+"Play sound": [
+"Odtwórz dźwięk",
+"Ton abspielen"
+],
+"Play track": [
+"Odtwórz plik",
+"Datei abspielen"
+],
+"Play value": [
+"Odczytaj wartość",
+"Wert ansagen"
+],
+"Point": [
+"Punkt",
+"Punkt"
+],
+"Polish voice prompts": [
+"Polskie komunikaty głosowe",
+"Polnische Sprachansagen"
+],
+"Polyline": [
+"Łamana",
+"Polylinie"
+],
+"Position ": [
+"Pozycja ",
+"Position "
+],
+"Position 1 (up)": [
+"Pozycja 1 (góra)",
+"Position 1 (oben)"
+],
+"Position 2 (mid)": [
+"Pozycja 2 (środek)",
+"Position 2 (Mitte)"
+],
+"Position 3 (down)": [
+"Pozycja 3 (dół)",
+"Position 3 (unten)"
+],
+"Position switch (6POS)": [
+"Przełącznik pozycyjny (6POS)",
+"Stufenschalter (6POS)"
+],
+"Positions": [
+"Pozycje",
+"Positionen"
+],
+"Power-on checks": [
+"Kontrole przy włączeniu",
+"Einschalt-Prüfungen"
+],
+"Precise": [
+"Precyzyjny",
+"Präzise"
+],
+"Preset": [
+"Preset",
+"Vorgabe"
+],
+"Pro": [
+"Pro",
+"Pro"
+],
+"Pro. Mixes": [
+"Miksery Pro",
+"Pro-Mischer"
+],
+"Prompt height": [
+"Komunikaty wysokości",
+"Höhenansage"
+],
+"Prop / propeller": [
+"Śruba / śmigło",
+"Schraube / Propeller"
+],
+"Prop tight": [
+"Śmigło dokręcone",
+"Propeller fest"
+],
+"Protects the PL18 menus; EdgeTX's own menus are not locked": [
+"Chroni menu PL18; menu EdgeTX nie są blokowane",
+"Schützt die PL18-Menüs; die EdgeTX-Menüs werden nicht gesperrt"
+],
+"Pulse": [
+"Impuls",
+"Puls"
+],
+"Pulses the brake below the brake point": [
+"Pulsuje hamulcem poniżej punktu hamowania",
+"Pulsiert die Bremse unter dem Bremspunkt"
+],
+"Quick add": [
+"Szybkie dodawanie",
+"Schnell hinzufügen"
+],
+"RC plane": [
+"Samolot RC",
+"RC-Flugzeug"
+],
+"RF setting": [
+"Ustawienia RF",
+"HF-Einstellung"
+],
+"RX No. ": [
+"Nr RX ",
+"RX-Nr. "
+],
+"RX batt": [
+"Akum. RX",
+"RX-Akku"
+],
+"RX battery alarm": [
+"Alarm akumulatora RX",
+"RX-Akku-Alarm"
+],
+"RX battery alarm (Polish voice)": [
+"Alarm akumulatora RX (polski głos)",
+"RX-Akku-Alarm (polnische Stimme)"
+],
+"RX voltage[1]/V": [
+"Napięcie RX[1]/V",
+"RX-Spannung[1]/V"
+],
+"Race mode off": [
+"Tryb wyścigowy wył.",
+"Wettbewerbsmodus aus"
+],
+"Race mode: signal alarms off": [
+"Tryb wyścigowy: alarmy sygnału wył.",
+"Wettbewerbsmodus: Signalalarme aus"
+],
+"Race timer": [
+"Stoper zawodniczy",
+"Wettbewerbs-Timer"
+],
+"Race timer settings": [
+"Ustawienia stopera",
+"Timer-Einstellungen"
+],
+"Radar": [
+"Radar",
+"Radar"
+],
+"Radio": [
+"Radio",
+"Sender"
+],
+"Range check": [
+"Test zasięgu",
+"Reichweitentest"
+],
+"Range test": [
+"Test zasięgu",
+"Reichweitentest"
+],
+"Rate": [
+"Wychylenie",
+"Rate"
+],
+"Rate:": [
+"Wychylenie:",
+"Rate:"
+],
+"Rate: ": [
+"Wychylenie: ",
+"Rate: "
+],
+"Rates": [
+"Charakterystyki",
+"Raten"
+],
+"Rates: ": [
+"Charakterystyki: ",
+"Raten: "
+],
+"Reach:": [
+"Zasięg:",
+"Bereich:"
+],
+"Ready to build: ": [
+"Gotowy do budowy: ",
+"Bereit zum Erstellen: "
+],
+"Receiver": [
+"Odbiornik",
+"Empfänger"
+],
+"Receiver bind / failsafe": [
+"Bind odbiornika / failsafe",
+"Empfänger binden / Failsafe"
+],
+"Record to SD card": [
+"Zapis na kartę SD",
+"Auf SD-Karte aufzeichnen"
+],
+"Record while": [
+"Zapisuj gdy",
+"Aufzeichnen wenn"
+],
+"Release": [
+"Rozłączenie",
+"Lösen"
+],
+"Release to": [
+"Powrót do",
+"Zurück auf"
+],
+"Remove": [
+"Usuń",
+"Entfernen"
+],
+"Remove ": [
+"Usuń ",
+"Entfernen "
+],
+"Remove all MultiSwitch\\nmix lines from the model?": [
+"Usunąć wszystkie linie\nMultiSwitch z modelu?",
+"Alle MultiSwitch-Zeilen\naus dem Modell entfernen?"
+],
+"Remove all outputs": [
+"Usuń wszystkie wyjścia",
+"Alle Ausgänge entfernen"
+],
+"Rename": [
+"Zmień nazwę",
+"Umbenennen"
+],
+"Repeat": [
+"Powtórz",
+"Wiederholen"
+],
+"Repeat every": [
+"Powtarzaj co",
+"Wiederholen alle"
+],
+"Replace": [
+"Zastąp",
+"Ersetzen"
+],
+"Replace all mixes\\nof the clone channel?": [
+"Zastąpić wszystkie miksery\nkanału klonu?",
+"Alle Mischer des\nKlonkanals ersetzen?"
+],
+"Replay": [
+"Odtwarzaj",
+"Abspielen"
+],
+"Report": [
+"Raport",
+"Bericht"
+],
+"Reset": [
+"Zeruj",
+"Reset"
+],
+"Reset (new pack)": [
+"Zeruj (nowy pakiet)",
+"Reset (neuer Akku)"
+],
+"Reset Vmax": [
+"Zeruj Vmax",
+"Vmax zurücksetzen"
+],
+"Reset all": [
+"Zeruj wszystko",
+"Alles zurücksetzen"
+],
+"Reset all model data\\nfor ": [
+"Wyzerować wszystkie dane\nmodelu ",
+"Alle Modelldaten\nzurücksetzen für "
+],
+"Reset end points\\nto 100%?": [
+"Przywrócić krańce\ndo 100%?",
+"Endpunkte auf\n100% zurücksetzen?"
+],
+"Reset model timer?": [
+"Wyzerować timer modelu?",
+"Modelltimer zurücksetzen?"
+],
+"Reset value / min / max": [
+"Zeruj wartość / min / maks",
+"Wert / Min / Max zurücksetzen"
+],
+"Restored ": [
+"Przywrócono ",
+"Wiederhergestellt "
+],
+"Return after squall": [
+"Powrót po szkwale",
+"Rückkehr nach Bö"
+],
+"Reverse": [
+"Rewers",
+"Umkehr"
+],
+"Reverse right motor": [
+"Odwróć prawy silnik",
+"Rechten Motor umkehren"
+],
+"Reversed": [
+"Odwrócony",
+"Umgekehrt"
+],
+"Right H": [
+"Prawy poziomo",
+"Rechts H"
+],
+"Right V": [
+"Prawy pionowo",
+"Rechts V"
+],
+"Right motor channel": [
+"Kanał prawego silnika",
+"Kanal rechter Motor"
+],
+"Ring": [
+"Dzwonek",
+"Klingel"
+],
+"Ring limit": [
+"Limit pierścienia",
+"Ring-Grenze"
+],
+"Robot": [
+"Robot",
+"Roboter"
+],
+"Rotary selects, ENTER opens, RTN or < goes back.": [
+"Pokrętło wybiera, ENTER otwiera, RTN lub < wraca.",
+"Drehrad wählt, ENTER öffnet, RTN oder < zurück."
+],
+"Rudd linkage": [
+"Sprzężenie kierunku",
+"Seitenkopplung"
+],
+"Rudd to aileron": [
+"Kierunek do lotek",
+"Seite zu Quer"
+],
+"Rudd to elev": [
+"Kierunek do wysokości",
+"Seite zu Höhe"
+],
+"Rudder": [
+"Ster kierunku",
+"Seitenruder"
+],
+"Rudder + throttle": [
+"Ster + gaz",
+"Ruder + Gas"
+],
+"Rudder free": [
+"Ster chodzi swobodnie",
+"Ruder frei"
+],
+"Rudder in elev servo": [
+"Kierunek w serwie wysokości",
+"Seite im Höhenservo"
+],
+"Rudder stick RIGHT: nose turns RIGHT": [
+"Drążek kierunku W PRAWO: nos W PRAWO",
+"Seitenknüppel RECHTS: Nase dreht RECHTS"
+],
+"Rudder stick RIGHT: rudder RIGHT": [
+"Drążek kierunku W PRAWO: ster W PRAWO",
+"Seitenknüppel RECHTS: Ruder RECHTS"
+],
+"Rudder stick adds / removes power per motor": [
+"Drążek kierunku dodaje / ujmuje moc silnikom",
+"Seitenknüppel gibt / nimmt Leistung je Motor"
+],
+"Ruddervator mix": [
+"Mikser motylka",
+"V-Leitwerk-Mischer"
+],
+"Rule ": [
+"Reguła ",
+"Regel "
+],
+"Rule active": [
+"Reguła aktywna",
+"Regel aktiv"
+],
+"Run": [
+"Bieg",
+"Lauf"
+],
+"Running": [
+"Fordewind",
+"Vor dem Wind"
+],
+"SAFETY check": [
+"Kontrola SAFETY",
+"SICHERHEITS-Check"
+],
+"SAFETY start check": [
+"Kontrola SAFETY przy starcie",
+"SICHERHEITS-Startcheck"
+],
+"SCALE 1:": [
+"SKALA 1:",
+"MASSSTAB 1:"
+],
+"SD logs": [
+"Logi SD",
+"SD-Logs"
+],
+"SYS > Hardware": [
+"SYS > Sprzęt",
+"SYS > Hardware"
+],
+"SYS > Hardware > Calibration": [
+"SYS > Sprzęt > Kalibracja",
+"SYS > Hardware > Kalibrierung"
+],
+"SYS > Radio > Backlight": [
+"SYS > Radio > Podświetlenie",
+"SYS > Sender > Beleuchtung"
+],
+"SYS > Radio > Sound": [
+"SYS > Radio > Dźwięk",
+"SYS > Sender > Ton"
+],
+"SYS > Themes > PL18 Ultra": [
+"SYS > Motywy > PL18 Ultra",
+"SYS > Themen > PL18 Ultra"
+],
+"Safety thong": [
+"Linka bezpieczeństwa",
+"Sicherheitsschlaufe"
+],
+"Sag filter": [
+"Filtr przysiadu",
+"Spannungseinbruch-Filter"
+],
+"Sag filter: alarm only when the voltage stays low for N seconds": [
+"Filtr przysiadu: alarm tylko gdy napięcie jest niskie przez N sekund",
+"Einbruch-Filter: Alarm erst, wenn die Spannung N Sekunden niedrig bleibt"
+],
+"Sail winch": [
+"Winda żaglowa",
+"Segelwinde"
+],
+"Sail winch setup": [
+"Ustawienia windy żaglowej",
+"Segelwinden-Setup"
+],
+"Sailboat NSS": [
+"Żaglówka NSS",
+"Segelboot NSS"
+],
+"Sails and sheets": [
+"Żagle i szoty",
+"Segel und Schoten"
+],
+"Satellites": [
+"Satelity",
+"Satelliten"
+],
+"Sats / fix": [
+"Satelity / fix",
+"Satelliten / Fix"
+],
+"Save here": [
+"Zapisz tutaj",
+"Hier speichern"
+],
+"Saved ": [
+"Zapisano ",
+"Gespeichert "
+],
+"Say value": [
+"Odczytaj wartość",
+"Wert ansagen"
+],
+"Scale": [
+"Skala",
+"Maßstab"
+],
+"Scale speed": [
+"Prędkość makietowa",
+"Modellgeschwindigkeit"
+],
+"Scale speed settings": [
+"Ustawienia prędkości makietowej",
+"Modellgeschw.-Einstellungen"
+],
+"Scale target": [
+"Cel makietowy",
+"Modell-Zielgeschw."
+],
+"Scene S": [
+"Scena S",
+"Szene S"
+],
+"Scenes": [
+"Sceny",
+"Szenen"
+],
+"Screen": [
+"Ekran",
+"Bildschirm"
+],
+"Screen unlocked": [
+"Ekran odblokowany",
+"Bildschirm entsperrt"
+],
+"Selected": [
+"Wybrane",
+"Gewählt"
+],
+"Selector": [
+"Wybierak",
+"Wähler"
+],
+"Sensor": [
+"Czujnik",
+"Sensor"
+],
+"Sensor condition sets the channel": [
+"Stan czujnika ustawia kanał",
+"Sensorzustand setzt den Kanal"
+],
+"Sensor deleted": [
+"Czujnik usunięty",
+"Sensor gelöscht"
+],
+"Sensor reset": [
+"Czujnik wyzerowany",
+"Sensor zurückgesetzt"
+],
+"Sensors": [
+"Czujniki",
+"Sensoren"
+],
+"Separate rates for\\nboth stick sides?": [
+"Osobne wychylenia\ndla obu stron drążka?",
+"Getrennte Raten für\nbeide Knüppelseiten?"
+],
+"Sequencer": [
+"Sekwencer",
+"Sequenzer"
+],
+"Service done": [
+"Serwis wykonany",
+"Wartung erledigt"
+],
+"Service every": [
+"Serwis co",
+"Wartung alle"
+],
+"Servo monitor unit": [
+"Jednostka monitora serw",
+"Servomonitor-Einheit"
+],
+"Servo setup": [
+"Ustawienia serw",
+"Servo-Setup"
+],
+"Servo slow": [
+"Spowolnienie serwa",
+"Servo-Verzögerung"
+],
+"Servo speed": [
+"Prędkość serw",
+"Servogeschwindigkeit"
+],
+"Set PIN": [
+"Ustaw PIN",
+"PIN setzen"
+],
+"Set Type to Asym. first": [
+"Najpierw ustaw typ Asym.",
+"Zuerst Typ Asym. wählen"
+],
+"Set a PIN first": [
+"Najpierw ustaw PIN",
+"Zuerst eine PIN setzen"
+],
+"Set as race mode": [
+"Ustaw tryb wyścigowy",
+"Wettbewerbsmodus setzen"
+],
+"Set by channel": [
+"Według kanału",
+"Nach Kanal"
+],
+"Set by function": [
+"Według funkcji",
+"Nach Funktion"
+],
+"Set from the stick now": [
+"Pobierz z drążka teraz",
+"Jetzt vom Knüppel übernehmen"
+],
+"Set home": [
+"Ustaw start",
+"Start setzen"
+],
+"Set home here?\\nPilot position = model\\nposition now": [
+"Ustawić start tutaj?\nPozycja pilota = pozycja\nmodelu teraz",
+"Startpunkt hier setzen?\nPilotposition = jetzige\nModellposition"
+],
+"Set switch": [
+"Ustaw przełącznik",
+"Schalter setzen"
+],
+"Set the speed for condition change": [
+"Prędkość przy zmianie warunku",
+"Geschwindigkeit beim Phasenwechsel"
+],
+"Set timer": [
+"Ustaw timer",
+"Timer setzen"
+],
+"Sets the throttle and pitch curves (fine tune in the curve pages)": [
+"Ustawia krzywe gazu i skoku (dostrój na stronach krzywych)",
+"Setzt Gas- und Pitchkurve (Feinabstimmung auf den Kurvenseiten)"
+],
+"Settings": [
+"Ustawienia",
+"Einstellungen"
+],
+"Settings files": [
+"Pliki ustawień",
+"Einstellungsdateien"
+],
+"Setup": [
+"Ustawienia",
+"Setup"
+],
+"Shaft grease": [
+"Smarowanie wałów",
+"Wellen geschmiert"
+],
+"Ship NS": [
+"Statek NS",
+"Schiff NS"
+],
+"Short blast (dot)": [
+"Krótki sygnał (kropka)",
+"Kurzer Ton (Punkt)"
+],
+"Show km/h": [
+"Pokaż km/h",
+"km/h zeigen"
+],
+"Show kt": [
+"Pokaż kt",
+"kt zeigen"
+],
+"Signal low": [
+"Słaby sygnał",
+"Schwaches Signal"
+],
+"Signal settings": [
+"Ustawienia sygnałów",
+"Signal-Einstellungen"
+],
+"Signal[1]": [
+"Sygnał[1]",
+"Signal[1]"
+],
+"Signals": [
+"Sygnały",
+"Signale"
+],
+"Silent": [
+"Cisza",
+"Stumm"
+],
+"Since last service": [
+"Od ostatniego serwisu",
+"Seit der letzten Wartung"
+],
+"Siren": [
+"Syrena",
+"Sirene"
+],
+"Skip": [
+"Pomiń",
+"Überspringen"
+],
+"Skip >": [
+"Pomiń >",
+"Überspringen >"
+],
+"Skip the SAFETY check?": [
+"Pominąć kontrolę SAFETY?",
+"SICHERHEITS-Check überspringen?"
+],
+"Slave": [
+"Slave",
+"Slave"
+],
+"Slave (follows master)": [
+"Slave (podąża za master)",
+"Slave (folgt dem Master)"
+],
+"Slave: later changes of the master apply to the clone too": [
+"Slave: późniejsze zmiany mastera działają też na klon",
+"Slave: spätere Änderungen am Master wirken auch auf den Klon"
+],
+"Slider LS": [
+"Suwak LS",
+"Schieber LS"
+],
+"Slider RS": [
+"Suwak RS",
+"Schieber RS"
+],
+"Slow": [
+"Spowolnienie",
+"Langsam"
+],
+"Slow (soft on/off)": [
+"Spowolnienie (miękkie wł./wył.)",
+"Langsam (weich ein/aus)"
+],
+"Slow down": [
+"Spowolnienie w dół",
+"Langsam ab"
+],
+"Slow single channel": [
+"Wolny jeden kanał",
+"Langsamer Einzelkanal"
+],
+"Slow up": [
+"Spowolnienie w górę",
+"Langsam auf"
+],
+"Slow up / down": [
+"Spowolnienie góra / dół",
+"Langsam auf / ab"
+],
+"Smooth change when switching condition (in / out)": [
+"Płynna zmiana przy przełączaniu warunku (wejście / wyjście)",
+"Weicher Übergang beim Phasenwechsel (ein / aus)"
+],
+"Soft: 70 % / expo 35 %, low 50 %": [
+"Miękki: 70 % / expo 35 %, małe 50 %",
+"Weich: 70 % / Expo 35 %, klein 50 %"
+],
+"Some functions are not in this model": [
+"Niektórych funkcji nie ma w tym modelu",
+"Einige Funktionen fehlen in diesem Modell"
+],
+"Sound": [
+"Dźwięk",
+"Ton"
+],
+"Source": [
+"Źródło",
+"Quelle"
+],
+"Speak": [
+"Mów",
+"Ansagen"
+],
+"Special func": [
+"Funkcje specj.",
+"Sonderfkt."
+],
+"Special functions": [
+"Funkcje specjalne",
+"Sonderfunktionen"
+],
+"Speed": [
+"Prędkość",
+"Geschwindigkeit"
+],
+"Speed by channel": [
+"Prędkość wg kanału",
+"Geschw. nach Kanal"
+],
+"Speed by function": [
+"Prędkość wg funkcji",
+"Geschw. nach Funktion"
+],
+"Speed x": [
+"Prędkość x",
+"Tempo x"
+],
+"Spoiler": [
+"Spoiler",
+"Spoiler"
+],
+"Sport": [
+"Sport",
+"Sport"
+],
+"Sprint": [
+"Sprint",
+"Sprint"
+],
+"Squall +": [
+"Szkwał +",
+"Bö +"
+],
+"Squall ease-out": [
+"Luzowanie w szkwale",
+"Bö-Lockern"
+],
+"Squall switch": [
+"Przełącznik szkwału",
+"Bö-Schalter"
+],
+"Squall: set a switch in Setup": [
+"Szkwał: ustaw przełącznik w Ustawieniach",
+"Bö: Schalter im Setup wählen"
+],
+"Start": [
+"Start",
+"Start"
+],
+"Start / pause switch": [
+"Przełącznik start / pauza",
+"Start/Pause-Schalter"
+],
+"Start channel test?\\nAll servos will move!\\nProps off / engine stopped": [
+"Uruchomić test kanałów?\nWszystkie serwa ruszą!\nŚmigła zdjęte / silnik stop",
+"Kanaltest starten?\nAlle Servos bewegen sich!\nPropeller ab / Motor aus"
+],
+"Start switch": [
+"Przełącznik startu",
+"Startschalter"
+],
+"Start time": [
+"Czas startowy",
+"Startzeit"
+],
+"Start time (0 = up)": [
+"Czas startowy (0 = w górę)",
+"Startzeit (0 = aufwärts)"
+],
+"State": [
+"Stan",
+"Zustand"
+],
+"Statistics reset": [
+"Statystyki wyzerowane",
+"Statistik zurückgesetzt"
+],
+"Steering": [
+"Skręt",
+"Lenkung"
+],
+"Steering + throttle": [
+"Skręt + gaz",
+"Lenkung + Gas"
+],
+"Steering RIGHT: left motor faster, boat turns RIGHT": [
+"Skręt W PRAWO: lewy silnik szybciej, łódź skręca W PRAWO",
+"Lenkung RECHTS: linker Motor schneller, Boot dreht RECHTS"
+],
+"Steering RIGHT: wheels turn RIGHT": [
+"Skręt W PRAWO: koła W PRAWO",
+"Lenkung RECHTS: Räder nach RECHTS"
+],
+"Steering axis": [
+"Oś skrętu",
+"Lenkachse"
+],
+"Steering speeds one track up and slows the other": [
+"Skręt przyspiesza jedną gąsienicę i zwalnia drugą",
+"Lenkung beschleunigt eine Kette und bremst die andere"
+],
+"Steering stick RIGHT: rudder RIGHT": [
+"Drążek skrętu W PRAWO: ster W PRAWO",
+"Lenkknüppel RECHTS: Ruder RECHTS"
+],
+"Stick": [
+"Drążek",
+"Knüppel"
+],
+"Stick ": [
+"Drążek ",
+"Knüppel "
+],
+"Stick FORWARD: both tracks forward": [
+"Drążek DO PRZODU: obie gąsienice naprzód",
+"Knüppel VOR: beide Ketten vorwärts"
+],
+"Stick RIGHT: model turns RIGHT": [
+"Drążek W PRAWO: model skręca W PRAWO",
+"Knüppel RECHTS: Modell dreht RECHTS"
+],
+"Stick calibration": [
+"Kalibracja drążków",
+"Knüppelkalibrierung"
+],
+"Stick mode": [
+"Tryb drążków",
+"Knüppelmodus"
+],
+"Stick mode: SYS > Radio setup": [
+"Tryb drążków: SYS > Ustawienia radia",
+"Knüppelmodus: SYS > Sender-Setup"
+],
+"Stick, Knob, TEL ...": [
+"Drążek, pokrętło, TEL ...",
+"Knüppel, Geber, TEL ..."
+],
+"Stick:": [
+"Drążki:",
+"Knüppel:"
+],
+"Sticks": [
+"Drążki",
+"Knüppel"
+],
+"Stop": [
+"Stop",
+"Stopp"
+],
+"Store the current\\nfunctions in scene S": [
+"Zapisać bieżące\nfunkcje w scenie S",
+"Aktuelle Funktionen\nin Szene S speichern"
+],
+"Student radio": [
+"Radio ucznia",
+"Schülersender"
+],
+"Swash plate": [
+"Tarcza sterująca",
+"Taumelscheibe"
+],
+"Swash ring": [
+"Pierścień tarczy",
+"Taumelscheibenring"
+],
+"Swash type": [
+"Typ tarczy",
+"Taumelscheiben-Typ"
+],
+"Swash:": [
+"Tarcza:",
+"Taumelscheibe:"
+],
+"Swashplate": [
+"Tarcza sterująca",
+"Taumelscheibe"
+],
+"Switch": [
+"Przełącznik",
+"Schalter"
+],
+"Switch ": [
+"Przełącznik ",
+"Schalter "
+],
+"Switch 1": [
+"Przełącznik 1",
+"Schalter 1"
+],
+"Switch 2": [
+"Przełącznik 2",
+"Schalter 2"
+],
+"Switch controlled": [
+"Sterowane przełącznikiem",
+"Schaltergesteuert"
+],
+"Switch the receiver on, then MDL > Telemetry > Discover": [
+"Włącz odbiornik, potem MDL > Telemetria > Wykryj",
+"Empfänger einschalten, dann MDL > Telemetrie > Suchen"
+],
+"Switch:": [
+"Przełącznik:",
+"Schalter:"
+],
+"Switches": [
+"Przełączniki",
+"Schalter"
+],
+"Sym.": [
+"Sym.",
+"Sym."
+],
+"Symmetric limits": [
+"Symetryczne krańce",
+"Symmetrische Grenzen"
+],
+"System": [
+"System",
+"System"
+],
+"TX battery": [
+"Akumulator TX",
+"Senderakku"
+],
+"TX voltage[0]/V": [
+"Napięcie TX[0]/V",
+"Senderspannung[0]/V"
+],
+"Tail": [
+"Usterzenie",
+"Leitwerk"
+],
+"Tail:": [
+"Usterzenie:",
+"Leitwerk:"
+],
+"Tailless": [
+"Bez usterzenia",
+"Nurflügel"
+],
+"Tank mixing": [
+"Mikser czołgowy",
+"Kettenmischer"
+],
+"Tap  + Add alert  below, then pick": [
+"Dotknij  + Dodaj alert  poniżej, potem wybierz",
+"Tippe unten auf  + Ansage hinzufügen  und wähle"
+],
+"Tap a function to edit its rate and expo": [
+"Dotknij funkcji, aby zmienić wychylenie i expo",
+"Funktion antippen für Rate und Expo"
+],
+"Tap a scene first": [
+"Najpierw dotknij sceny",
+"Zuerst eine Szene antippen"
+],
+"Tap the name to change it": [
+"Dotknij nazwy, aby ją zmienić",
+"Namen antippen zum Ändern"
+],
+"Tap the toggle on the right to enable": [
+"Dotknij przełącznika po prawej, aby włączyć",
+"Schalter rechts antippen zum Einschalten"
+],
+"Target": [
+"Cel",
+"Ziel"
+],
+"Teacher switch": [
+"Przełącznik nauczyciela",
+"Lehrerschalter"
+],
+"Telemetry": [
+"Telemetria",
+"Telemetrie"
+],
+"Telemetry control": [
+"Sterowanie telemetrią",
+"Telemetrie-Steuerung"
+],
+"Telemetry ctrl": [
+"Ster. telemetrią",
+"Telem.-Steuerung"
+],
+"Telemetry ctrl ": [
+"Ster. telemetrią ",
+"Telem.-Steuerung "
+],
+"Telemetry loss": [
+"Utrata telemetrii",
+"Telemetrieverlust"
+],
+"Temp": [
+"Temp.",
+"Temp."
+],
+"Template": [
+"Szablon",
+"Vorlage"
+],
+"Template: ": [
+"Szablon: ",
+"Vorlage: "
+],
+"Test": [
+"Test",
+"Test"
+],
+"Test leftovers": [
+"Pozostałości testów",
+"Test-Reste"
+],
+"Test sound": [
+"Test dźwięku",
+"Tontest"
+],
+"Test the check now": [
+"Przetestuj kontrolę teraz",
+"Check jetzt testen"
+],
+"Test vibration": [
+"Test wibracji",
+"Vibrationstest"
+],
+"The current model setup is replaced.": [
+"Obecne ustawienia modelu zostaną zastąpione.",
+"Das aktuelle Modell-Setup wird ersetzt."
+],
+"The first active line of a function is used": [
+"Używana jest pierwsza aktywna linia funkcji",
+"Die erste aktive Zeile einer Funktion gilt"
+],
+"The knob sets the GV live (special function Adjust GV)": [
+"Pokrętło ustawia GV na żywo (funkcja specjalna Ustaw GV)",
+"Der Geber setzt die GV live (Sonderfunktion GV einstellen)"
+],
+"The model type will change.\\nModel data will be reset.\\nAre you sure?": [
+"Typ modelu się zmieni.\nDane modelu zostaną wyzerowane.\nNa pewno?",
+"Der Modelltyp ändert sich.\nModelldaten werden zurückgesetzt.\nSicher?"
+],
+"Theme": [
+"Motyw",
+"Thema"
+],
+"Thermal glider": [
+"Szybowiec termiczny",
+"Thermiksegler"
+],
+"Thr. start": [
+"Start gazu",
+"Gas-Start"
+],
+"Threshold": [
+"Próg",
+"Schwelle"
+],
+"Thro mixed": [
+"Gaz miksowany",
+"Gas gemischt"
+],
+"Thro needle": [
+"Iglica gazu",
+"Gas-Nadel"
+],
+"Throttle": [
+"Gaz",
+"Gas"
+],
+"Throttle %": [
+"Gaz %",
+"Gas %"
+],
+"Throttle CENTRE": [
+"Gaz ŚRODEK",
+"Gas MITTE"
+],
+"Throttle FORWARD: model drives forward": [
+"Gaz DO PRZODU: model jedzie naprzód",
+"Gas VOR: Modell fährt vorwärts"
+],
+"Throttle LOW": [
+"Gaz NISKO",
+"Gas UNTEN"
+],
+"Throttle UP: both motors forward": [
+"Gaz W GÓRĘ: oba silniki naprzód",
+"Gas HOCH: beide Motoren vorwärts"
+],
+"Throttle UP: forward / faster": [
+"Gaz W GÓRĘ: naprzód / szybciej",
+"Gas HOCH: vorwärts / schneller"
+],
+"Throttle UP: motor faster (props OFF!)": [
+"Gaz W GÓRĘ: silnik szybciej (bez śmigła!)",
+"Gas HOCH: Motor schneller (Propeller AB!)"
+],
+"Throttle above idle (plane)": [
+"Gaz powyżej biegu jałowego (samolot)",
+"Gas über Leerlauf (Flugzeug)"
+],
+"Throttle channel": [
+"Kanał gazu",
+"Gaskanal"
+],
+"Throttle curve": [
+"Krzywa gazu",
+"Gaskurve"
+],
+"Throttle curve CV": [
+"Krzywa gazu CV",
+"Gaskurve CV"
+],
+"Throttle cut": [
+"Odcięcie gazu",
+"Gas aus"
+],
+"Throttle hold": [
+"Blokada gazu",
+"Gas-Hold"
+],
+"Throttle must be": [
+"Gaz musi być",
+"Gas muss sein"
+],
+"Throttle needle": [
+"Iglica gazu",
+"Gas-Nadel"
+],
+"Throttle off centre (boat)": [
+"Gaz poza środkiem (łódź)",
+"Gas außerhalb der Mitte (Boot)"
+],
+"Throttle stick UP: pitch +, throttle up": [
+"Drążek gazu W GÓRĘ: skok +, gaz w górę",
+"Gasknüppel HOCH: Pitch +, Gas hoch"
+],
+"Throttle weight": [
+"Udział gazu",
+"Gas-Anteil"
+],
+"Thruster channel": [
+"Kanał steru strumieniowego",
+"Bugstrahl-Kanal"
+],
+"Ticked functions appear under the star": [
+"Zaznaczone funkcje są pod gwiazdką",
+"Markierte Funktionen erscheinen unter dem Stern"
+],
+"Tilt (elevation) channel": [
+"Kanał pochylenia (tilt)",
+"Neige-Kanal (Tilt)"
+],
+"Tilt control": [
+"Sterowanie pochyleniem",
+"Neige-Geber"
+],
+"Tilt range": [
+"Zakres pochylenia",
+"Neigebereich"
+],
+"Time": [
+"Czas",
+"Zeit"
+],
+"Time left (ETA)": [
+"Pozostały czas (ETA)",
+"Restzeit (ETA)"
+],
+"Timer": [
+"Timer",
+"Timer"
+],
+"Timer & alarm": [
+"Timer i alarm",
+"Timer & Alarm"
+],
+"Timer display": [
+"Wyświetlanie timera",
+"Timeranzeige"
+],
+"Timer mode": [
+"Tryb timera",
+"Timermodus"
+],
+"Timer set": [
+"Timer ustawiony",
+"Timer gestellt"
+],
+"Timer switch": [
+"Przełącznik timera",
+"Timerschalter"
+],
+"Timers": [
+"Timery",
+"Timer"
+],
+"Tone in the radio": [
+"Ton w radiu",
+"Ton im Sender"
+],
+"Tools": [
+"Narzędzia",
+"Werkzeuge"
+],
+"Total model time": [
+"Łączny czas modelu",
+"Modell-Gesamtzeit"
+],
+"Touch sound": [
+"Dźwięk dotyku",
+"Berührungston"
+],
+"Touch the graph to read values": [
+"Dotknij wykresu, aby odczytać wartości",
+"Diagramm antippen zum Ablesen"
+],
+"Touch vibration": [
+"Wibracja dotyku",
+"Berührungsvibration"
+],
+"Track (file name)": [
+"Plik (nazwa)",
+"Datei (Name)"
+],
+"Track mixing": [
+"Mikser gąsienic",
+"Kettenmischer"
+],
+"Tracked": [
+"Gąsienicowy",
+"Kette"
+],
+"Tracked robot": [
+"Robot gąsienicowy",
+"Kettenroboter"
+],
+"Trainer": [
+"Trener",
+"Lehrer/Schüler"
+],
+"Travel": [
+"Droga",
+"Weg"
+],
+"Trim": [
+"Trym",
+"Trimm"
+],
+"Trim step / trims to subtrim: EdgeTX MDL > Setup > Trims": [
+"Krok trymu / trymy do subtrimu: EdgeTX MDL > Ustawienia > Trymy",
+"Trimmschritt / Trimm in Subtrim: EdgeTX MDL > Setup > Trimmung"
+],
+"Turn it on first: toggle on the right": [
+"Najpierw włącz: przełącznik po prawej",
+"Zuerst einschalten: Schalter rechts"
+],
+"Turn the winch on (toggle on the right)": [
+"Włącz windę (przełącznik po prawej)",
+"Winde einschalten (Schalter rechts)"
+],
+"Turn weight": [
+"Udział skrętu",
+"Lenk-Anteil"
+],
+"Turning to port": [
+"Zmieniam kurs w lewo",
+"Kurs nach Backbord"
+],
+"Turning to starboard": [
+"Zmieniam kurs w prawo",
+"Kurs nach Steuerbord"
+],
+"Two 3-pos switches": [
+"Dwa przełączniki 3-poz.",
+"Zwei 3-Stufen-Schalter"
+],
+"Two-step (A then B)": [
+"Dwa kroki (A potem B)",
+"Zwei Schritte (A dann B)"
+],
+"Type": [
+"Typ",
+"Typ"
+],
+"Type ": [
+"Typ ",
+"Typ "
+],
+"Type:": [
+"Typ:",
+"Typ:"
+],
+"UP End": [
+"Koniec góra",
+"Ende oben"
+],
+"Units": [
+"Jednostki",
+"Einheiten"
+],
+"Up": [
+"W górę",
+"Hoch"
+],
+"Up side rate": [
+"Wychylenie w górę",
+"Rate oben"
+],
+"Use one rate for\\nboth stick sides?": [
+"Jedno wychylenie\ndla obu stron drążka?",
+"Eine Rate für\nbeide Knüppelseiten?"
+],
+"Used": [
+"Zużyte",
+"Verbraucht"
+],
+"Used mAh: Capa sensor, current: Curr sensor": [
+"Zużyte mAh: czujnik Capa, prąd: czujnik Curr",
+"Verbraucht mAh: Sensor Capa, Strom: Sensor Curr"
+],
+"V Tail": [
+"Motylek",
+"V-Leitwerk"
+],
+"V-Tail": [
+"Motylek",
+"V-Leitwerk"
+],
+"V-tail plane": [
+"Samolot z motylkiem",
+"V-Leitwerk-Flugzeug"
+],
+"Value": [
+"Wartość",
+"Wert"
+],
+"Vario": [
+"Wario",
+"Vario"
+],
+"Vario source: MDL > Telemetry > Variometer": [
+"Źródło wario: MDL > Telemetria > Wariometr",
+"Vario-Quelle: MDL > Telemetrie > Variometer"
+],
+"Vario switch": [
+"Przełącznik wario",
+"Vario-Schalter"
+],
+"Vario tone": [
+"Ton wario",
+"Vario-Ton"
+],
+"Vibrate": [
+"Wibracja",
+"Vibration"
+],
+"Vmax real": [
+"Vmax rzeczywista",
+"Vmax real"
+],
+"Vmax scale": [
+"Vmax makietowa",
+"Vmax Modell"
+],
+"Voice": [
+"Głos",
+"Stimme"
+],
+"Voice (PL)": [
+"Głos (PL)",
+"Stimme (PL)"
+],
+"Voice alarm (Polish)": [
+"Alarm głosowy (PL)",
+"Sprachalarm (PL)"
+],
+"Voice alarm over target": [
+"Alarm głosowy powyżej celu",
+"Sprachalarm über dem Ziel"
+],
+"Voice alert": [
+"Alert głosowy",
+"Sprachansage"
+],
+"Voice alerts": [
+"Alerty głosowe",
+"Sprachansagen"
+],
+"Voice test": [
+"Test głosu",
+"Sprachtest"
+],
+"Voice: last 10 s, 1 minute, 30 s; result goes to the history": [
+"Głos: ostatnie 10 s, 1 minuta, 30 s; wynik trafia do historii",
+"Ansage: letzte 10 s, 1 Minute, 30 s; Ergebnis geht in die Historie"
+],
+"Voltage sensor": [
+"Czujnik napięcia",
+"Spannungssensor"
+],
+"Volume": [
+"Głośność",
+"Lautstärke"
+],
+"Volume control": [
+"Sterowanie głośnością",
+"Lautstärkeregler"
+],
+"Volume on knob": [
+"Głośność pokrętłem",
+"Lautstärke per Drehgeber"
+],
+"Waiting": [
+"Czekam",
+"Warte"
+],
+"Waiting for GPS fix...": [
+"Czekam na pozycję GPS...",
+"Warte auf GPS-Fix..."
+],
+"Waiting...": [
+"Czekam...",
+"Warte..."
+],
+"Warn at used": [
+"Ostrzeż przy zużyciu",
+"Warnen bei Verbrauch"
+],
+"Warning / fog / bend": [
+"Ostrzeżenie / mgła / zakole",
+"Warnung / Nebel / Biegung"
+],
+"Warning 1": [
+"Ostrzeżenie 1",
+"Warnung 1"
+],
+"Warning 2": [
+"Ostrzeżenie 2",
+"Warnung 2"
+],
+"Water pump test": [
+"Test pompy wody",
+"Wasserpumpe getestet"
+],
+"Weak signal alarm": [
+"Alarm słabego sygnału",
+"Alarm schwaches Signal"
+],
+"Weight": [
+"Waga",
+"Gewicht"
+],
+"Winch range": [
+"Zakres windy",
+"Windenweg"
+],
+"Winch stick": [
+"Drążek windy",
+"Winden-Knüppel"
+],
+"Wing": [
+"Skrzydło",
+"Flügel"
+],
+"Wing:": [
+"Skrzydło:",
+"Flügel:"
+],
+"Wizard": [
+"Kreator",
+"Assistent"
+],
+"Yes": [
+"Tak",
+"Ja"
+],
+"Zero": [
+"Zero",
+"Null"
+],
+"Zero-turn": [
+"Zero-turn",
+"Zero-Turn"
+],
+"Zero-turn (2 motors)": [
+"Zero-turn (2 silniki)",
+"Zero-Turn (2 Motoren)"
+],
+"a switch and a Polish phrase.": [
+"przełącznik i polski komunikat.",
+"einen Schalter und eine polnische Ansage."
+],
+"all off": [
+"wszystko wył.",
+"alles aus"
+],
+"all present": [
+"wszystkie obecne",
+"alle vorhanden"
+],
+"always 100 %": [
+"zawsze 100 %",
+"immer 100 %"
+],
+"and ends 15 s after the link is lost (receiver off).": [
+"i kończy się 15 s po utracie łącza (odbiornik wył.).",
+"und endet 15 s nach Verbindungsverlust (Empfänger aus)."
+],
+"avg ": [
+"śr. ",
+"Ø "
+],
+"channel test lines still in the model": [
+"linie testu kanałów wciąż w modelu",
+"Kanaltest-Zeilen noch im Modell"
+],
+"check MDL > Setup > failsafe": [
+"sprawdź MDL > Ustawienia > failsafe",
+"MDL > Setup > Failsafe prüfen"
+],
+"e.g. Capa > 1800 mAh used": [
+"np. Capa > 1800 mAh zużyte",
+"z. B. Capa > 1800 mAh verbraucht"
+],
+"flight time": [
+"czas lotu",
+"Flugzeit"
+],
+"max ": [
+"maks ",
+"max "
+],
+"min ": [
+"min ",
+"min "
+],
+"missing ": [
+"brak ",
+"fehlt "
+],
+"module ": [
+"moduł ",
+"Modul "
+],
+"no CH": [
+"bez CH",
+"kein CH"
+],
+"no GPS speed (GSpd)": [
+"brak prędkości GPS (GSpd)",
+"keine GPS-Geschw. (GSpd)"
+],
+"no cut switch on the throttle": [
+"brak odcięcia na gazie",
+"keine Gas-Abschaltung"
+],
+"no pack / RX battery alarm": [
+"brak alarmu pakietu / akum. RX",
+"kein Akku- / RX-Akku-Alarm"
+],
+"no pulses": [
+"brak impulsów",
+"keine Impulse"
+],
+"no sensor": [
+"brak czujnika",
+"kein Sensor"
+],
+"on (failsafe: see MDL)": [
+"wł. (failsafe: zobacz MDL)",
+"ein (Failsafe: siehe MDL)"
+],
+"override on CH": [
+"nadpisanie na CH",
+"Überschreiben auf CH"
+],
+"see SYS > Hardware": [
+"zobacz SYS > Sprzęt",
+"siehe SYS > Hardware"
+],
+"set its trainer to Slave": [
+"ustaw w nim trener na Slave",
+"dort Lehrer/Schüler auf Slave stellen"
+],
+"stick < -15 % / cut": [
+"drążek < -15 % / odcięcie",
+"Knüppel < -15 % / Abschaltung"
+],
+"us (PWM)": [
+"us (PWM)",
+"us (PWM)"
+],
+"will be created for ": [
+"zostaną utworzone dla ",
+"werden erstellt für "
+],
+"within target": [
+"w granicy celu",
+"im Ziel"
+]
+}
