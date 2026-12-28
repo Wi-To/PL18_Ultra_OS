@@ -129,6 +129,12 @@ def T6(w, h):
     check(T + "race: call phase can be switched off", ev('O.race.phase') == "prep")
     L.execute('A.CF.set("rc_call", 1); A.CF.set("rc_autotrans", 1); A.CF.set("rc_autorun", 0); O.raceNext()')
     check(T + "race: run waits for Start when auto start off", ev('O.race.phase') == "run")
+    L.execute('O.raceReset(); O.raceStart()'); d.sim.clock += 2000; L.execute('O.racePause()')
+    lp = ev('(O.raceLeft())')
+    d.sim.clock += 1500
+    check(T + "race: pause keeps the time", abs(lp - 40) < 1.5 and ev('(O.raceLeft())') == lp, lp)
+    L.execute('O.raceStart()'); d.sim.clock += 500
+    check(T + "race: resume continues", abs(ev('(O.raceLeft())') - 35) < 1.5, ev('(O.raceLeft())'))
     L.execute('O.racePause(); O.raceReset()')
     # ---------------- male / female voice
     L.execute('A.CF.gset("vgender", "m"); A.voiceFix()')

@@ -75,7 +75,7 @@ return function(L, U, M, A)
     local running = R.running == true
     U.button(6, 226, 120, 34, running and "Pause" or "Start", "on")
     U.button(132, 226, 92, 34, "Dock", (R.phase == "run") and "on" or "dim")
-    U.button(230, 226, 72, 34, "Next", (R.phase == "call" or R.phase == "prep") and nil or "dim")
+    U.button(230, 226, 72, 34, ">>", (R.phase == "call" or R.phase == "prep") and nil or "dim")
     U.button(308, 226, 66, 34, "Reset")
     U.button(380, 226, 64, 34, "Set")
   end

@@ -204,7 +204,7 @@ SECTIONS = [
 <p>Czas przygotowania (domyślnie 2:00) i czas biegu (domyślnie 7:00) ustawiasz w ustawieniach stopera.</p>
 
 <p>W ustawieniach każdą fazę (wywołanie, przygotowanie, bieg) włączasz lub wyłączasz <b>polem wyboru</b>. Do tego: automatyczne przygotowanie po wywołaniu, automatyczne przejście do biegu, samodzielny start biegu (albo czekanie na Start) i podwójny sygnał co minutę biegu. Ostatnie 5 s każdej fazy: sygnał co sekundę.</p>
-<p><b>Zdarzenia na przełącznikach:</b> start / pauza, dok (3 s), następna faza i reset — każde można przypisać do dowolnego przełącznika lub przycisku aparatury. Na ekranie są też przyciski Start/Pauza, Dok (aktywny tylko w biegu), Dalej, Zeruj.</p>
+<p><b>Zdarzenia na przełącznikach:</b> start / pauza, dok (3 s), następna faza i reset — każde można przypisać do dowolnego przełącznika lub przycisku aparatury. Na ekranie są też przyciski Start/Pauza (pauza zatrzymuje czas, Start wznawia), Dok (aktywny tylko w biegu), <b>&gt;&gt;</b> (następna faza) i Zeruj.</p>
 <h3>Checklista, metryczka, motogodziny</h3>
 <p>4 szablony (np. Statek NS) po 6 pozycji do odhaczenia przed startem. Metryczka modelu z notatkami, <b>motogodzinami</b> (liczone przy gazie poza środkiem — łódź, lub powyżej biegu jałowego — samolot), interwałem serwisu i „Serwis wykonany”.</p>
 """),
@@ -267,7 +267,7 @@ SECTIONS = [
 <tr><td>Winda żaglowa</td><td>Trym foka</td><td>pigułki − / +</td></tr>
 <tr><td>Stoper</td><td>Start / pauza</td><td>Start lub przełącznik start/pauza</td></tr>
 <tr><td>Stoper</td><td>Dok (3 s, koniec biegu)</td><td>przycisk Dok lub przełącznik doku</td></tr>
-<tr><td>Stoper</td><td>Następna faza / reset</td><td>Dalej / Zeruj lub przypisane przełączniki</td></tr>
+<tr><td>Stoper</td><td>Następna faza / reset</td><td>&gt;&gt; / Zeruj lub przypisane przełączniki</td></tr>
 <tr><td>Pakiet</td><td>Nowy akumulator</td><td>Zeruj (nowy pakiet)</td></tr>
 <tr><td>Audytor</td><td>Napraw</td><td>dotknij linii z WARN / ERR</td></tr>
 <tr><td>SAFETY</td><td>Uzbrój</td><td>OK – UZBRÓJ (gdy wszystko zielone)</td></tr>

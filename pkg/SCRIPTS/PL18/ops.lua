@@ -146,7 +146,10 @@ function O.raceStart()
 end
 function O.racePause()
   local R = O.race
-  if R.running and R.phase ~= "dock" then R.running = false; R.left = O.raceLeft(); tone(620, 90) end
+  if R.running and R.phase ~= "dock" then
+    local left = O.raceLeft()          -- measure first: raceLeft() of a stopped clock returns R.left
+    R.left = left; R.running = false; tone(620, 90)
+  end
 end
 function O.raceReset() O.race = { phase = "idle" }; tone(500, 70) end
 -- skip to the next enabled phase (e.g. the competitor is ready before preparation ends)
