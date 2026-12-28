@@ -96,3 +96,5 @@ _R = [("CALL","WYWOŁANIE","AUFRUF"),("PREPARATION","PRZYGOTOWANIE","VORBEREITUN
  ("Race timer settings","Ustawienia stopera","Rennuhr-Einstellungen"),("Custom preparation","Własne przygotowanie","Eigene Vorbereitung"),("Custom run","Własny bieg","Eigener Lauf")]
 for _k,(_e,_p,_d) in enumerate(_R):
     T[9600+_k]=(_p,_d); EXTRA[9600+_k]=_e
+T[9700]=("Czas przygotowania","Vorbereitungszeit"); EXTRA[9700]="Preparation time"
+T[9701]=("Czas biegu","Laufzeit"); EXTRA[9701]="Run time"

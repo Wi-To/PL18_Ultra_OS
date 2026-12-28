@@ -104,19 +104,10 @@ function O.spdReset() O.spd = { vmax = 0, smax = 0 } end
 -- Each phase can be switched off; auto steps: prep after call, run after prep,
 -- run starts by itself (or waits for Start). Last 5 s beep every second,
 -- double beep every full minute of the run, separate signals for end / dock.
-O.RACES = {
-  { "F2-A / F2-B / F2-C", 120, 420 }, { "F4-A / F4-B / F4-C", 120, 420 }, { "F6 / F7", 600, 900 },
-  { "F-DS", 900, 900 }, { "F-S", 300, 600 }, { "NSS", 240, 900 }, { "Custom", 0, 0 },
-}
-O.CUSTOM = #O.RACES
 O.PHASES = { "call", "prep", "run" }
 O.race = { phase = "idle" }
 local function rcfg(k, d) return CF().get(k, d) end
-function O.raceTimes()
-  local k = rcfg("rc_preset", 1)
-  if k == O.CUSTOM or not O.RACES[k] then return rcfg("rc_prep", 120), rcfg("rc_run", 420) end
-  return O.RACES[k][2], O.RACES[k][3]
-end
+function O.raceTimes() return rcfg("rc_prep", 120), rcfg("rc_run", 420) end
 function O.phaseOn(ph)
   if ph == "call" then return rcfg("rc_call", 1) == 1 end
   if ph == "prep" then return rcfg("rc_prepon", 1) == 1 end

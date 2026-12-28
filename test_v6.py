@@ -116,7 +116,7 @@ def T6(w, h):
     L.execute('O = A.OPS')
     check(T + "ops pack chemistry table", ev('O.CHEM and O.CHEM[1] ~= nil') is True)
     # ---------------- race timer (dock clock rules)
-    L.execute('O = A.OPS; A.CF.set("rc_preset", 1); O.raceReset(); O.raceStart()')
+    L.execute('O = A.OPS; O.raceReset(); O.raceStart()')
     check(T + "race: starts with call phase", ev('O.race.phase') == "call" and ev('O.race.running') is True)
     d.sim.clock += 6100; L.execute('O.update()')
     check(T + "race: call -> preparation (auto)", ev('O.race.phase') == "prep" and ev('O.race.running') is True, ev('O.race.phase'))

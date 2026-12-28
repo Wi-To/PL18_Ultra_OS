@@ -201,10 +201,8 @@ SECTIONS = [
 <p>Prędkość GPS przeliczona na skalę modelu 1:10…1:350, metodą <b>Froude</b> (√skali — fizycznie poprawna dla jednostek pływających) lub liniową. Jednostki kt / km/h, Vmax rzeczywista i makietowa, cel makietowy z alarmem głosowym po przekroczeniu.</p>
 <h3>Stoper zawodniczy (zasady zegara pomostowego)</h3>
 <p>Stoper działa według zasad zegara pomostowego z systemu zawodów NS/NSS: <b>Wywołanie 1 min → Przygotowanie → Bieg → Dok</b>. Dok to 3-sekundowe odliczanie z sygnałem co sekundę; po nim bieg jest zaliczony i zakończony, a czas biegu trafia do historii.</p>
-<table><tr><th>Klasa</th><th>Przygotowanie</th><th>Bieg</th></tr>
-<tr><td>F2-A / F2-B / F2-C, F4-A / F4-B / F4-C</td><td>2:00</td><td>7:00</td></tr>
-<tr><td>F6 / F7</td><td>10:00</td><td>15:00</td></tr><tr><td>F-DS</td><td>15:00</td><td>15:00</td></tr>
-<tr><td>F-S</td><td>5:00</td><td>10:00</td></tr><tr><td>NSS (żaglowe)</td><td>4:00</td><td>15:00</td></tr><tr><td>Własna</td><td colspan="2">dowolnie</td></tr></table>
+<p>Czas przygotowania (domyślnie 2:00) i czas biegu (domyślnie 7:00) ustawiasz w ustawieniach stopera.</p>
+
 <p>W ustawieniach każdą fazę (wywołanie, przygotowanie, bieg) włączasz lub wyłączasz <b>polem wyboru</b>. Do tego: automatyczne przygotowanie po wywołaniu, automatyczne przejście do biegu, samodzielny start biegu (albo czekanie na Start) i podwójny sygnał co minutę biegu. Ostatnie 5 s każdej fazy: sygnał co sekundę.</p>
 <p><b>Zdarzenia na przełącznikach:</b> start / pauza, dok (3 s), następna faza i reset — każde można przypisać do dowolnego przełącznika lub przycisku aparatury. Na ekranie są też przyciski Start/Pauza, Dok (aktywny tylko w biegu), Dalej, Zeruj.</p>
 <h3>Checklista, metryczka, motogodziny</h3>

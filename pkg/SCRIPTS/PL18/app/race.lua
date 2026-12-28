@@ -12,15 +12,12 @@ return function(L, U, M, A)
   local SHORT = { call = "Call 1:00", prep = "Preparation", run = "Run", dock = "Dock 3 s" }
 
   local function setupForm()
-    local PR = {}
-    for i, r in ipairs(O.RACES) do PR[i] = (i == O.CUSTOM) and "Custom" or string.format("%s  %s + %s", r[1], mmss(r[2]), mmss(r[3])) end
     local function b(key, def) return { get = function() return CF.get(key, def) == 1 end, set = function(v) CF.set(key, v and 1 or 0) end } end
     local function f(t) return t end
     return U.form({ title = "Race timer settings", fields = function()
       local B = {
-        { t = "choice", label = "Class", list = PR, get = function() return CF.get("rc_preset", 1) end, set = function(v) CF.set("rc_preset", v); O.raceReset() end },
-        { t = "num", label = "Custom preparation", min = 0, max = 1800, step = 15, default = 120, fmt = mmss, get = function() return CF.get("rc_prep", 120) end, set = function(v) CF.set("rc_prep", v) end },
-        { t = "num", label = "Custom run", min = 30, max = 3600, step = 30, default = 420, fmt = mmss, get = function() return CF.get("rc_run", 420) end, set = function(v) CF.set("rc_run", v) end },
+        { t = "num", label = "Preparation time", min = 0, max = 1800, step = 15, default = 120, fmt = mmss, get = function() return CF.get("rc_prep", 120) end, set = function(v) CF.set("rc_prep", v); O.raceReset() end },
+        { t = "num", label = "Run time", min = 30, max = 3600, step = 30, default = 420, fmt = mmss, get = function() return CF.get("rc_run", 420) end, set = function(v) CF.set("rc_run", v); O.raceReset() end },
       }
       local function add(label, key, def) local x = b(key, def); B[#B + 1] = { t = "bool", label = label, get = x.get, set = x.set } end
       add("Phase: call (1 min)", "rc_call", 1)
@@ -43,11 +40,9 @@ return function(L, U, M, A)
     U.header(s, "Race timer")
     local R = O.race
     local left, ph = O.raceLeft()
-    local k = CF.get("rc_preset", 1)
     local prep, run = O.raceTimes()
     local col = (ph == "call" and C.MINT) or (ph == "prep" and C.YELLOW) or (ph == "dock" and C.MINT) or (ph == "done" and C.RED) or C.GREEN
-    local cls = (O.RACES[k] and k ~= O.CUSTOM) and O.RACES[k][1] or "Custom"
-    L.text(8, 28, cls .. "   " .. mmss(prep) .. " + " .. mmss(run), SMLSIZE + C.WHITE)
+    L.text(8, 28, L.tr("Preparation") .. " " .. mmss(prep) .. "   " .. L.tr("Run") .. " " .. mmss(run), SMLSIZE + C.WHITE)
     local state = NAMES[ph] or ""
     if R.phase == "idle" then state = "READY" elseif R.running == false and ph ~= "done" then state = L.tr(state) .. "  (" .. L.tr("PAUSED") .. ")" end
     L.text(444, 28, state, SMLSIZE + col + RIGHT)
