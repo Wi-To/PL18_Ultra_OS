@@ -47,7 +47,7 @@ python3 crawl.py pkg 480x272                  # robot „nowej osoby” klika ka
 python3 i18n/gen.py                           # słowniki pkg/SCRIPTS/PL18/lang/{pl,de}.lua
 python3 docshots.py shots && python3 docs_src/build_manual.py shots docs/index.html
 ```
-Nowe komunikaty głosowe wymagają Piper (`pip install piper-tts`) i głosu `pl-mls_6892-low.onnx` w folderze `voice/`. Istniejące nagrania są w `sndcache/`.
+Nowe komunikaty głosowe wymagają Piper (`pip install piper-tts`) i głosu `pl_PL-gosia-medium.onnx` (+ `.onnx.json`) w folderze `voice/`. Istniejące nagrania są w `sndcache/`.
 
 ## Struktura repozytorium
 | Ścieżka | Zawartość |

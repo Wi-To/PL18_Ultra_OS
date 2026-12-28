@@ -48,7 +48,7 @@ MOCK_RADIO="lang=de" python3 crawl.py pkg 800x480
 python3 i18n/gen.py                           # pkg/SCRIPTS/PL18/lang/{pl,de}.lua
 python3 docshots.py shots && python3 docs_src/build_manual.py shots docs/index.html
 ```
-Making new voice prompts needs Piper (`pip install piper-tts`) and the `pl-mls_6892-low.onnx` voice in `voice/` (or set `PL18_VOICE=...`). Existing prompts are cached in `sndcache/`.
+Making new voice prompts needs Piper (`pip install piper-tts`) and the `pl_PL-gosia-medium.onnx` voice (+ `.onnx.json`) in `voice/` (or set `PL18_VOICE=...`). Existing prompts are cached in `sndcache/`.
 
 ## Repository layout
 | Path | Contents |

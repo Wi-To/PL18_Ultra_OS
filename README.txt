@@ -168,8 +168,9 @@ KREATOR MODELU (Basic > Model wizard)
  i alarm baterii odbiornika > podsumowanie. Kazdy krok prowadzi polski glos.
 
 GLOS I DZWIEKI
- - 77 polskich komunikatow (synteza neuronowa Piper, glos pl-mls_6892-low,
-   dane MLS na licencji CC BY 4.0), 32 kHz mono,
+ - 79 polskich komunikatow (synteza neuronowa Piper, glos pl_PL-gosia-medium,
+   licencja CC0), 32 kHz mono,
+
  - dzwieki interfejsu: klik, okno, potwierdzenie, wl./wyl., blad, start,
  - powitanie po wlaczeniu aparatury, komunikaty: test kanalow, timery,
    kreator, raport lotu, szukanie modelu, zapis pozycji startowej,

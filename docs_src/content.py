@@ -286,7 +286,7 @@ SECTIONS = [
 
 ("license", "Autor, licencje, testy", "", r"""
 <p><b>PL18 Ultra OS v6.0.0</b>. Kod Lua, grafika i instrukcja zostały przygotowane dla RadioMaster TX16S/EdgeTX.</p>
-<ul><li>Głos polski: synteza <b>Piper</b>, głos <i>pl-mls_6892-low</i>, dane Multilingual LibriSpeech (MLS) — licencja <b>CC BY 4.0</b>.</li>
+<ul><li>Głos polski: synteza <b>Piper</b>, głos <i>pl_PL-gosia-medium</i> — licencja <b>CC0</b>.</li>
 <li>Czcionka interfejsu: czcionki EdgeTX (Roboto) z firmware.</li>
 <li>Projekt nieoficjalny; nie jest związany z FlySky, RadioMaster ani EdgeTX.</li></ul>
 <h3>Jak testowano</h3>

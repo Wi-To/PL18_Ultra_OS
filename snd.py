@@ -1,7 +1,7 @@
 """Builds the PL18 Ultra OS sound set.
 
 UI effects are synthesised (numpy), Polish voice prompts are spoken by the
-Piper neural TTS voice pl-mls_6892-low (MLS dataset, CC BY 4.0) and
+Piper neural TTS voice pl_PL-gosia-medium (CC0) and
 converted to 32 kHz / 16-bit / mono WAV, the format EdgeTX plays natively.
 
 Outputs into <pkg>:
@@ -15,7 +15,7 @@ import numpy as np
 
 SR = 32000
 PKG = sys.argv[1] if len(sys.argv) > 1 else "pkg"
-VOICE = os.environ.get("PL18_VOICE", "voice/pl-mls_6892-low.onnx")
+VOICE = os.environ.get("PL18_VOICE", os.path.join(os.path.dirname(os.path.abspath(__file__)), "voice", "pl_PL-gosia-medium.onnx"))
 CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sndcache")
 os.makedirs(CACHE, exist_ok=True)
 
@@ -172,42 +172,19 @@ def fx():
 
 
 def speak(key, text):
-    h = hashlib.md5((text + "v7").encode()).hexdigest()[:10]
+    """Polish prompt with the Piper voice pl_PL-gosia-medium (CC0), trimmed and normalised."""
+    h = hashlib.md5((text + "gosia1").encode()).hexdigest()[:10]
     cached = os.path.join(CACHE, f"{key}_{h}.wav")
     if not os.path.exists(cached):
-        # the stochastic duration predictor of this voice needs its default noise:
-        # synthesise 5 takes, keep the one whose active speech rate is the most natural
-        best = None
-        for k in range(5):
-            raw = os.path.join(CACHE, f"raw_{key}_{k}.wav")
-            subprocess.run([sys.executable, "-m", "piper", "-m", VOICE, "-f", raw, "--length-scale", "1.25",
-                            "--noise-scale", "0.6", "--noise-w-scale", "0.8", "--sentence-silence", "0.15"],
-                           input=text.encode(), check=True, capture_output=True)
-            with wave.open(raw) as w:
-                sr = w.getframerate()
-                x = np.frombuffer(w.readframes(w.getnframes()), "<i2").astype(float) / 32768
-            os.remove(raw)
-            x = x / (np.abs(x).max() + 1e-9)
-            fl = sr // 50
-            db = np.array([20 * np.log10(np.sqrt((x[i:i + fl] ** 2).mean()) + 1e-9) for i in range(0, len(x), fl)])
-            act = np.where(db > -30)[0]
-            if len(act) == 0:
-                continue
-            i0, i1 = max(0, act[0] - 2), min(len(db), act[-1] + 3)      # 40 / 60 ms margins
-            seg = x[i0 * fl:i1 * fl]
-            rate = (i1 - i0) * 20 / len(text)                          # ms per character
-            score = abs(rate - 72)
-            if best is None or score < best[0]:
-                best = (score, seg, sr)
-        _, seg, sr = best
-        tmp = os.path.join(CACHE, f"sel_{key}.wav")
-        with wave.open(tmp, "wb") as w:
-            w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
-            w.writeframes((np.clip(seg, -1, 1) * 32767).astype("<i2").tobytes())
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp, "-af",
-                        "highpass=f=90,loudnorm=I=-16:TP=-1.5:LRA=7,afade=t=in:d=0.01,apad=pad_dur=0.08",
+        raw = os.path.join(CACHE, f"raw_{key}.wav")
+        subprocess.run([sys.executable, "-m", "piper", "-m", VOICE, "-f", raw, "--length-scale", "1.08",
+                        "--sentence-silence", "0.12"], input=text.encode(), check=True, capture_output=True)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af",
+                        "silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
+                        "silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
+                        "highpass=f=100,loudnorm=I=-15:TP=-1.5:LRA=7,afade=t=in:d=0.008,apad=pad_dur=0.08",
                         "-ar", str(SR), "-ac", "1", "-sample_fmt", "s16", cached], check=True)
-        os.remove(tmp)
+        os.remove(raw)
     return cached
 
 

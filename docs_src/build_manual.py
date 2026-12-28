@@ -175,7 +175,7 @@ html = f"""<!DOCTYPE html>
 <p>Dotykowy system w stylu FlySky PL18 Paladin Ultra, z funkcjami PRO dla łodzi, makiet i zawodów NS/NSS.</p>
 <div class="chips"><span>7 typów modeli</span><span>MultiSwitch 16</span><span>Tempomat</span><span>Telemetria i raport lotu</span><span>PL · DE · EN</span><span>polski głos</span></div></div>{HERO}</div>
 {''.join(secs)}
-<footer>PL18 Ultra OS v{VERSION} · projekt nieoficjalny · głos: Piper pl-mls_6892-low (CC BY 4.0)</footer>
+<footer>PL18 Ultra OS v{VERSION} · projekt nieoficjalny · głos: Piper pl_PL-gosia-medium (CC0)</footer>
 </main><div id="lb"><img alt=""></div>
 <script>{JS}</script></body></html>"""
 os.makedirs(os.path.dirname(os.path.abspath(OUT)), exist_ok=True)
