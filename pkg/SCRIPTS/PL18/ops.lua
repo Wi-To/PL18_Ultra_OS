@@ -99,69 +99,138 @@ end
 function O.spdReset() O.spd = { vmax = 0, smax = 0 } end
 
 -- ---------------------------------------------------------------- race timer
-O.RACES = { { "NS", 60, 420 }, { "NSS", 120, 600 }, { "Run", 30, 300 }, { "Sprint", 15, 180 }, { "Custom", 0, 0 } }
+-- Dock clock rules of the NS/NSS competition system (RumbaZSZ "Zegar pomostowy"):
+-- Call 1 min -> Preparation (class) -> Run (class) -> Dock 3 s ends the run.
+-- Each phase can be switched off; auto steps: prep after call, run after prep,
+-- run starts by itself (or waits for Start). Last 5 s beep every second,
+-- double beep every full minute of the run, separate signals for end / dock.
+O.RACES = {
+  { "F2-A / F2-B / F2-C", 120, 420 }, { "F4-A / F4-B / F4-C", 120, 420 }, { "F6 / F7", 600, 900 },
+  { "F-DS", 900, 900 }, { "F-S", 300, 600 }, { "NSS", 240, 900 }, { "Custom", 0, 0 },
+}
+O.CUSTOM = #O.RACES
+O.PHASES = { "call", "prep", "run" }
 O.race = { phase = "idle" }
+local function rcfg(k, d) return CF().get(k, d) end
 function O.raceTimes()
-  local k = CF().get("rc_preset", 1)
-  if k == 5 then return CF().get("rc_prep", 60), CF().get("rc_run", 300) end
+  local k = rcfg("rc_preset", 1)
+  if k == O.CUSTOM or not O.RACES[k] then return rcfg("rc_prep", 120), rcfg("rc_run", 420) end
   return O.RACES[k][2], O.RACES[k][3]
+end
+function O.phaseOn(ph)
+  if ph == "call" then return rcfg("rc_call", 1) == 1 end
+  if ph == "prep" then return rcfg("rc_prepon", 1) == 1 end
+  return rcfg("rc_runon", 1) == 1
+end
+local function phaseLen(ph)
+  local prep, run = O.raceTimes()
+  if ph == "call" then return 60 end
+  if ph == "prep" then return prep end
+  return run
+end
+local function firstPhase(from)
+  local seen = (from == nil)
+  for _, ph in ipairs(O.PHASES) do
+    if seen and O.phaseOn(ph) and phaseLen(ph) > 0 then return ph end
+    if ph == from then seen = true end
+  end
+  return nil
+end
+local function tone(f, d) playTone(f, d, 0) end
+-- set a phase: running now or waiting for Start
+local function enter(ph, run)
+  O.race = { phase = ph, len = phaseLen(ph), left = phaseLen(ph), running = run, t0 = getTime(), spoken = {} }
+  if run then tone(ph == "run" and 1250 or 1050, 120) end
+  if run and ph == "run" then say("start_go") end
 end
 function O.raceStart()
   local R = O.race
-  local now = getTime()
-  if R.phase == "paused" then R.t0 = now - R.elapsed; R.phase = R.was; return end
-  local prep, run = O.raceTimes()
-  O.race = { phase = prep > 0 and "prep" or "run", t0 = now, prep = prep, run = run, spoken = {} }
-  if prep == 0 then say("start_go") end
+  if R.phase == "idle" or R.phase == "done" then
+    local ph = firstPhase(nil)
+    if ph then enter(ph, true) end
+    return
+  end
+  if R.phase == "dock" then return end
+  if not R.running then R.running = true; R.t0 = getTime() - (R.len - R.left) * 100; tone(1050, 90) end
 end
 function O.racePause()
   local R = O.race
-  if R.phase == "prep" or R.phase == "run" then R.elapsed = getTime() - R.t0; R.was = R.phase; R.phase = "paused" end
+  if R.running and R.phase ~= "dock" then R.running = false; R.left = O.raceLeft(); tone(620, 90) end
 end
-function O.raceReset() O.race = { phase = "idle" } end
+function O.raceReset() O.race = { phase = "idle" }; tone(500, 70) end
+-- skip to the next enabled phase (e.g. the competitor is ready before preparation ends)
+function O.raceNext()
+  local R = O.race
+  if R.phase == "idle" or R.phase == "done" or R.phase == "dock" then return end
+  local nxt = firstPhase(R.phase)
+  if nxt then enter(nxt, true) end
+end
+-- dock: only during the run, 3 s count with a beep each second, then the run is over
+function O.raceDock()
+  local R = O.race
+  if R.phase ~= "run" then return false end
+  local used = R.len - O.raceLeft()
+  O.race = { phase = "dock", len = 3, left = 3, running = true, t0 = getTime(), spoken = {}, used = used, beep = 3 }
+  tone(1650, 160)
+  return true
+end
 function O.raceLeft()
   local R = O.race
-  if R.phase == "idle" then local p, r = O.raceTimes(); return p > 0 and p or r, p > 0 and "prep" or "run" end
+  if R.phase == "idle" then local ph = firstPhase(nil); return ph and phaseLen(ph) or 0, ph or "run" end
   if R.phase == "done" then return 0, "done" end
-  local el = ((R.phase == "paused") and R.elapsed or (getTime() - R.t0)) / 100
-  local ph = (R.phase == "paused") and R.was or R.phase
-  if ph == "prep" then return max(0, R.prep - el), "prep" end
-  return max(0, R.run - el), "run"
+  if not R.running then return R.left, R.phase end
+  return max(0, R.len - (getTime() - R.t0) / 100), R.phase
+end
+local function finishRun(dock, used)
+  local R = O.race
+  O.race = { phase = "done", dock = dock, used = used }
+  if dock then tone(1650, 250); tone(1950, 400) else tone(880, 700) end
+  say("time_up"); playHaptic(50, 0)
+  local T = PL18TEL
+  if T and T.saveReport then
+    local dt = getDateTime and getDateTime() or {}
+    T.saveReport({ date = string.format("%02d.%02d %02d:%02d R", dt.day or 0, dt.mon or 0, dt.hour or 0, dt.min or 0),
+      dur = floor(used or 0), alt = T.flight and T.flight.alt, spd = O.spd.vmax > 0 and O.spd.vmax or nil,
+      rx = T.flight and T.flight.rx, rq = T.flight and T.flight.rq, cur = T.flight and T.flight.cur,
+      cap = T.last.capa, dist = T.flight and T.flight.dist, vmax = T.flight and T.flight.vmax })
+  end
+end
+local function edge(key, sw)
+  local v = (sw ~= 0) and getSwitchValue(sw) or false
+  local was = O[key]; O[key] = v
+  return v and not was
 end
 local function raceUpdate(now)
-  local R = O.race
-  local sw = CF().get("rc_sw", 0)
-  if sw ~= 0 then
-    local v = getSwitchValue(sw)
-    if v and not O.raceSw then if R.phase == "idle" or R.phase == "paused" then O.raceStart() else O.racePause() end end
-    O.raceSw = v
+  if edge("raceSw", rcfg("rc_sw", 0)) then
+    local R = O.race
+    if R.running then O.racePause() else O.raceStart() end
   end
-  if R.phase ~= "prep" and R.phase ~= "run" then return end
-  local left, ph = O.raceLeft()
+  if edge("dockSw", rcfg("rc_dsw", 0)) then O.raceDock() end
+  if edge("nextSw", rcfg("rc_nsw", 0)) then O.raceNext() end
+  if edge("resetSw", rcfg("rc_rsw", 0)) then O.raceReset() end
+  local R = O.race
+  if not R.running then return end
+  local left = O.raceLeft()
   local s = math.ceil(left)
   local function once(key, fn) if not R.spoken[key] then R.spoken[key] = true; fn() end end
-  if ph == "prep" then
-    if s <= 10 and s > 0 then once("p" .. s, function() playNumber(s, 0) end) end
-    if left <= 0 then
-      R.phase = "run"; R.t0 = now; R.spoken = {}
-      say("start_go"); playHaptic(30, 0)
-    end
-  else
-    if s == 60 then once("r60", function() say("one_min") end) end
-    if s == 30 then once("r30", function() playDuration(30) end) end
-    if s <= 10 and s > 0 then once("r" .. s, function() playNumber(s, 0) end) end
-    if left <= 0 then
-      R.phase = "done"; say("time_up"); playHaptic(50, 0)
-      local T = PL18TEL
-      if T and T.saveReport then
-        local dt = getDateTime and getDateTime() or {}
-        T.saveReport({ date = string.format("%02d.%02d %02d:%02d R", dt.day or 0, dt.mon or 0, dt.hour or 0, dt.min or 0),
-          dur = R.run, alt = T.flight and T.flight.alt, spd = O.spd.vmax > 0 and O.spd.vmax or nil,
-          rx = T.flight and T.flight.rx, rq = T.flight and T.flight.rq, cur = T.flight and T.flight.cur,
-          cap = T.last.capa, dist = T.flight and T.flight.dist, vmax = T.flight and T.flight.vmax })
-      end
-    end
+  if R.phase == "dock" then
+    if s < R.beep and s > 0 then R.beep = s; tone(1650, 160) end
+    if left <= 0 then finishRun(true, R.used) end
+    return
   end
+  if s <= 5 and s > 0 then once("c" .. s, function() tone(1500, 90) end) end
+  if R.phase == "run" and s > 5 and s % 60 == 0 and rcfg("rc_minbeep", 1) == 1 then
+    once("m" .. s, function() tone(1350, 80); tone(1350, 80) end)
+  end
+  if left > 0 then return end
+  -- phase over
+  if R.phase == "run" then finishRun(false, R.len); return end
+  local nxt = firstPhase(R.phase)
+  if not nxt then O.race = { phase = "done" }; tone(880, 700); return end
+  if nxt == "prep" then enter(nxt, rcfg("rc_autoprep", 1) == 1)
+  elseif rcfg("rc_autotrans", 1) == 1 then enter(nxt, rcfg("rc_autorun", 0) == 1)
+  else enter(nxt, false) end
+  tone(880, 400)
 end
 
 -- ---------------------------------------------------------------- engine hours

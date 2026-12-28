@@ -81,3 +81,18 @@ for _k,(_e,_p,_d) in enumerate(_Y):
 T[9400]=("Głos","Stimme"); EXTRA[9400]="Voice"
 T[9401]=("Damski (Gosia)","Weiblich (Gosia)"); EXTRA[9401]="Female (Gosia)"
 T[9402]=("Męski (Darkman)","Männlich (Darkman)"); EXTRA[9402]="Male (Darkman)"
+_R = [("CALL","WYWOŁANIE","AUFRUF"),("PREPARATION","PRZYGOTOWANIE","VORBEREITUNG"),("RUN","BIEG","LAUF"),("DOCK","DOK","DOCK"),
+ ("FINISHED","KONIEC","ENDE"),("READY","GOTOWY","BEREIT"),("PAUSED","PAUZA","PAUSE"),("Call #:#","Wywołanie #:#","Aufruf #:#"),
+ ("Preparation","Przygotowanie","Vorbereitung"),("Run","Bieg","Lauf"),("Dock # s","Dok # s","Dock # s"),("Dock","Dok","Dock"),
+ ("Next","Dalej","Weiter"),("Set","Ustaw.","Einst."),("Class","Klasa","Klasse"),("Custom","Własny","Eigen"),
+ ("Phase: call (1 min)","Faza: wywołanie (1 min)","Phase: Aufruf (1 min)"),("Phase: preparation","Faza: przygotowanie","Phase: Vorbereitung"),
+ ("Phase: run","Faza: bieg","Phase: Lauf"),("Auto: preparation after call","Auto: przygotowanie po wywołaniu","Auto: Vorbereitung nach Aufruf"),
+ ("Auto: run after preparation","Auto: bieg po przygotowaniu","Auto: Lauf nach Vorbereitung"),("Auto: run starts by itself","Auto: bieg startuje sam","Auto: Lauf startet selbst"),
+ ("Double beep every minute of the run","Podwójny sygnał co minutę biegu","Doppelton jede Laufminute"),
+ ("Switch: start / pause","Przełącznik: start / pauza","Schalter: Start / Pause"),("Switch: dock (3 s)","Przełącznik: dok (3 s)","Schalter: Dock (3 s)"),
+ ("Switch: next phase","Przełącznik: następna faza","Schalter: nächste Phase"),("Switch: reset","Przełącznik: reset","Schalter: Reset"),
+ ("Last 5 s: beep every second. Dock ends the run after 3 s.","Ostatnie 5 s: sygnał co sekundę. Dok kończy bieg po 3 s.","Letzte 5 s: Ton jede Sekunde. Dock beendet den Lauf nach 3 s."),
+ ("Dock OK - run time ","Dok zaliczony - czas biegu ","Dock OK - Laufzeit "),("Run time ","Czas biegu ","Laufzeit "),
+ ("Race timer settings","Ustawienia stopera","Rennuhr-Einstellungen"),("Custom preparation","Własne przygotowanie","Eigene Vorbereitung"),("Custom run","Własny bieg","Eigener Lauf")]
+for _k,(_e,_p,_d) in enumerate(_R):
+    T[9600+_k]=(_p,_d); EXTRA[9600+_k]=_e

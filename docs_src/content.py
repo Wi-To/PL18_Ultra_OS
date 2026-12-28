@@ -199,11 +199,14 @@ SECTIONS = [
 <p>Chemia <b>LiPo / LiFe / Pb / NiMH</b> z napięciami nominalnym, ostrzegawczym, krytycznym i pełnym; liczba ogniw automatycznie lub ręcznie. Procent liczony z pojemności (czujnik Capa) albo z napięcia; średni prąd (wygładzany) i <b>pozostały czas (ETA)</b>. <b>Filtr przysiadu</b>: alarm dopiero, gdy napięcie jest niskie przez N sekund — bez fałszywych alarmów przy pełnym gazie. Głos: „bateria słaba”, „pojemność”. „Zeruj (nowy pakiet)” po wymianie akumulatora.</p>
 <h3>Prędkość makietowa</h3>
 <p>Prędkość GPS przeliczona na skalę modelu 1:10…1:350, metodą <b>Froude</b> (√skali — fizycznie poprawna dla jednostek pływających) lub liniową. Jednostki kt / km/h, Vmax rzeczywista i makietowa, cel makietowy z alarmem głosowym po przekroczeniu.</p>
-<h3>Stoper zawodniczy</h3>
-<table><tr><th>Klasa</th><th>Przygotowanie</th><th>Przejazd</th></tr>
-<tr><td>NS</td><td>1:00</td><td>7:00</td></tr><tr><td>NSS</td><td>2:00</td><td>10:00</td></tr>
-<tr><td>Bieg</td><td>0:30</td><td>5:00</td></tr><tr><td>Sprint</td><td>0:15</td><td>3:00</td></tr><tr><td>Własny</td><td colspan="2">dowolnie</td></tr></table>
-<p>Duże cyfry, odliczanie głosem (1 minuta, 30 s, ostatnie 10 s), przełącznik start / pauza. Wynik trafia do historii raportów.</p>
+<h3>Stoper zawodniczy (zasady zegara pomostowego)</h3>
+<p>Stoper działa według zasad zegara pomostowego z systemu zawodów NS/NSS: <b>Wywołanie 1 min → Przygotowanie → Bieg → Dok</b>. Dok to 3-sekundowe odliczanie z sygnałem co sekundę; po nim bieg jest zaliczony i zakończony, a czas biegu trafia do historii.</p>
+<table><tr><th>Klasa</th><th>Przygotowanie</th><th>Bieg</th></tr>
+<tr><td>F2-A / F2-B / F2-C, F4-A / F4-B / F4-C</td><td>2:00</td><td>7:00</td></tr>
+<tr><td>F6 / F7</td><td>10:00</td><td>15:00</td></tr><tr><td>F-DS</td><td>15:00</td><td>15:00</td></tr>
+<tr><td>F-S</td><td>5:00</td><td>10:00</td></tr><tr><td>NSS (żaglowe)</td><td>4:00</td><td>15:00</td></tr><tr><td>Własna</td><td colspan="2">dowolnie</td></tr></table>
+<p>W ustawieniach każdą fazę (wywołanie, przygotowanie, bieg) włączasz lub wyłączasz <b>polem wyboru</b>. Do tego: automatyczne przygotowanie po wywołaniu, automatyczne przejście do biegu, samodzielny start biegu (albo czekanie na Start) i podwójny sygnał co minutę biegu. Ostatnie 5 s każdej fazy: sygnał co sekundę.</p>
+<p><b>Zdarzenia na przełącznikach:</b> start / pauza, dok (3 s), następna faza i reset — każde można przypisać do dowolnego przełącznika lub przycisku aparatury. Na ekranie są też przyciski Start/Pauza, Dok (aktywny tylko w biegu), Dalej, Zeruj.</p>
 <h3>Checklista, metryczka, motogodziny</h3>
 <p>4 szablony (np. Statek NS) po 6 pozycji do odhaczenia przed startem. Metryczka modelu z notatkami, <b>motogodzinami</b> (liczone przy gazie poza środkiem — łódź, lub powyżej biegu jałowego — samolot), interwałem serwisu i „Serwis wykonany”.</p>
 """),
@@ -265,6 +268,8 @@ SECTIONS = [
 <tr><td>Winda żaglowa</td><td>Kurs</td><td>dotknij kafla kursu</td></tr>
 <tr><td>Winda żaglowa</td><td>Trym foka</td><td>pigułki − / +</td></tr>
 <tr><td>Stoper</td><td>Start / pauza</td><td>Start lub przełącznik start/pauza</td></tr>
+<tr><td>Stoper</td><td>Dok (3 s, koniec biegu)</td><td>przycisk Dok lub przełącznik doku</td></tr>
+<tr><td>Stoper</td><td>Następna faza / reset</td><td>Dalej / Zeruj lub przypisane przełączniki</td></tr>
 <tr><td>Pakiet</td><td>Nowy akumulator</td><td>Zeruj (nowy pakiet)</td></tr>
 <tr><td>Audytor</td><td>Napraw</td><td>dotknij linii z WARN / ERR</td></tr>
 <tr><td>SAFETY</td><td>Uzbrój</td><td>OK – UZBRÓJ (gdy wszystko zielone)</td></tr>
