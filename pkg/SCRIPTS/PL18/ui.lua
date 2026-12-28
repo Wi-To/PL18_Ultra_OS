@@ -445,7 +445,7 @@ return function(L)
       for r = 1, 4 do
         for c = 1, #ROWS[r] do
           local x, y, w, h = keyRect(r, c)
-          local ch = ROWS[r]:sub(c, c)
+          local ch = string.sub(ROWS[r], c, c)
           if st.shift then ch = string.upper(ch) end
           L.rect(x, y, w, h, C.WHITE)
           L.ctext(x, y, w, h, ch, C.BLACK)
@@ -465,14 +465,14 @@ return function(L)
         for c = 1, #ROWS[r] do
           local x, y, w, h = keyRect(r, c)
           if L.hit(ts, x, y, w + 4, h + 4) then
-            local ch = ROWS[r]:sub(c, c)
+            local ch = string.sub(ROWS[r], c, c)
             if st.shift then ch = string.upper(ch); st.shift = false end
             add(st, ch); return true
           end
         end
       end
       if L.hit(ts, 4, 172, 40, 32) then st.shift = not st.shift; return true end
-      if L.hit(ts, 400, 172, 44, 32) then st.text = st.text:sub(1, -2); return true end
+      if L.hit(ts, 400, 172, 44, 32) then st.text = string.sub(st.text, 1, -2); return true end
       if L.hit(ts, 4, 208, 44, 32) then add(st, "."); return true end
       if L.hit(ts, 52, 208, 250, 32) then add(st, " "); return true end
       if L.hit(ts, 306, 208, 40, 32) then add(st, "-"); return true end

@@ -25,7 +25,7 @@ return function(L, U, M, A, mode, nextPage)
         local x, y, w, h = keyRect(k)
         if L.hit(ts, x, y, w, h) then
           st.code = st.code or ""
-          if t == "<" then st.code = st.code:sub(1, -2)
+          if t == "<" then st.code = string.sub(st.code, 1, -2)
           elseif t == "OK" then
             if #st.code == 4 then
               local r = onDone(st.code)

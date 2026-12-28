@@ -34,14 +34,14 @@ return function(L, U, M, A)
     local d = CF.readAll(h); io.close(h)
     local n, name, buf = 0, nil, {}
     local function flush()
-      if name and name:match("^[%w_%-%.]+$") then
+      if name and string.match(name, "^[%w_%-%.]+$") then
         local o = io.open(DIR .. name, "w")
         if o then io.write(o, table.concat(buf, "\n"), "\n"); io.close(o); n = n + 1 end
       end
       name, buf = nil, {}
     end
     for line in string.gmatch(d, "([^\n]*)\n") do
-      local f = line:match("^##FILE (.+)$")
+      local f = string.match(line, "^##FILE (.+)$")
       if f then flush(); name = f
       elseif line == "##END" then flush()
       elseif name then buf[#buf + 1] = line end

@@ -7,14 +7,14 @@ return function(L, U, M, A)
       if not sw or sw == 0 then return end
       local name = isSrc and U.srcName(sw) or U.swName(sw)
       if not name or name == "--" then return end
-      name = name:gsub("^!", "")
+      name = string.gsub(name, "^!", "")
       if not use[name] then use[name] = {}; order[#order + 1] = name end
       local l = use[name]
       if #l < 6 then l[#l + 1] = what end
     end
     local function isCtl(src)
       local n = U.srcName(src) or ""
-      return n:match("^S[A-H]") or n:match("^S%d") or n == "6POS" or n == "LS" or n == "RS"
+      return string.match(n, "^S[A-H]") or string.match(n, "^S%d") or n == "6POS" or n == "LS" or n == "RS"
     end
     for ch = 0, 15 do
       for i = 0, M.mixCount(ch) - 1 do

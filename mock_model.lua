@@ -57,11 +57,11 @@ function getSwitchIndex(n) for i = 1, SWMAX do if SW[i] == n then return i end e
 function getStickMode() return 2 end
 function dir(p)
   local l = { "plane.png", "glider.png", "splash.png" }
-  if p and p:find("^/SCRIPTS/PL18/cfg") then
+  if p and string.find(p, "^/SCRIPTS/PL18/cfg") then
     l = {}
     local t = MOCK_LISTDIR(MOCK_CFGDIR)
     for i = 1, #t do l[i] = t[i] end
-  elseif p and p:find("^/LOGS") then
+  elseif p and string.find(p, "^/LOGS") then
     l = {}
     local t = MOCK_LISTDIR(MOCK_CFGDIR .. "/LOGS")
     for i = 1, #t do l[i] = t[i] end
@@ -85,7 +85,7 @@ model.insertMix = function(ch, i, t)
     if k ~= "carryTrim" and type(v) ~= "string" and math.type(v) ~= "integer" then error("insertMix: non-integer " .. k) end
     m[k] = v
   end
-  if #m.name > 6 then m.name = m.name:sub(1, 6) end
+  if #m.name > 6 then m.name = string.sub(m.name, 1, 6) end
   table.insert(l, i + 1, m)
 end
 model.deleteMix = function(ch, i) table.remove(chlist(D.mixes, ch), i + 1) end
@@ -188,8 +188,8 @@ local rio = io
 io_popen = rio.popen
 io = {
   open = function(p, mode)
-    local fp = MOCK_CFGDIR .. p:gsub("^/SCRIPTS/PL18/cfg", "")
-    return rio.open(fp, (mode or "r"):gsub("b", ""))
+    local fp = MOCK_CFGDIR .. string.gsub(p, "^/SCRIPTS/PL18/cfg", "")
+    return rio.open(fp, string.gsub((mode or "r"), "b", ""))
   end,
   read = function(f, n) return f:read(n) end,
   write = function(f, ...) return f:write(...) end,

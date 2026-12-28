@@ -34,7 +34,7 @@ return function(L, U, M, A)
         local i = first + k
         local v = getOutputValue(i - 1) or 0
         local x = 6 + k * cw
-        local nm = U.chName(i):gsub("^CH%d+ ?", "")
+        local nm = string.gsub(U.chName(i), "^CH%d+ ?", "")
         L.rect(x + 2, 42, cw - 4, 16, C.PANEL2)
         L.ctext(x, 42, cw, 16, nm ~= "" and nm or ("AUX." .. i), SMLSIZE + C.WHITE)
         L.ctext(x, 58, cw, 16, tostring(1500 + floor(v * 500 / 1024)), SMLSIZE + C.WHITE)

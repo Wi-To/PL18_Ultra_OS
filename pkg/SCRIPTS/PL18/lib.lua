@@ -832,7 +832,7 @@ local function digit(ch, x, y, w, h, t, c, filled)
   local H, V = segH, segV
   if filled then H, V = fsegH, fsegV end
   local function seg(k, f, a, b, l)
-    local on = s:find(k) ~= nil
+    local on = string.find(s, k) ~= nil
     if on or filled then f(a, b, l, t, on and c or GHOST) end
   end
   seg("a", H, x + g, y, w - 2 * g)
@@ -854,7 +854,7 @@ function L.sevenSeg(str, bx, by, bw, bh, c, filled)
   -- total width
   local tot = 0
   for i = 1, #str do
-    local ch = str:sub(i, i)
+    local ch = string.sub(str, i, i)
     if ch == ":" or ch == "." then tot = tot + colon else tot = tot + w + gap end
   end
   tot = tot - gap
@@ -862,7 +862,7 @@ function L.sevenSeg(str, bx, by, bw, bh, c, filled)
   local y = by + math.floor((bh - h) / 2)
   local r = math.max(2, math.floor(t / 2.2))
   for i = 1, #str do
-    local ch = str:sub(i, i)
+    local ch = string.sub(str, i, i)
     if ch == ":" then
       local cx = x + math.floor(colon / 2) - math.floor(gap / 3)
       local dr = filled and lcd.drawFilledRectangle or lcd.drawRectangle

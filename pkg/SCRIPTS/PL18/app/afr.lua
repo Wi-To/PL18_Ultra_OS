@@ -15,14 +15,14 @@ return function(L, U, M, A)
       local col, row = math.floor((k - 1) / 6), (k - 1) % 6
       local x, y = 40 + col * 140, 46 + row * 34
       L.rect(x - 30, y, 26, 30, lcd.RGB(20, 34, 36)); L.ctext(x - 30, y, 26, 30, tostring(i + 1), SMLSIZE + C.GREY)
-      U.box(x, y, 130, 30, U.inName(i + 1):gsub("^I%d+ ", ""), false)
+      U.box(x, y, 130, 30, string.gsub(U.inName(i + 1), "^I%d+ ", ""), false)
     end
     if #list == 0 then L.ctext(0, 100, 446, 30, "No functions yet - run Basic > Model wizard", C.GREY) end
   end
   function P.touch(st, ts)
     for k, i in ipairs(inputs()) do
       local col, row = math.floor((k - 1) / 6), (k - 1) % 6
-      if L.hit(ts, 10 + col * 140, 46 + row * 34, 160, 32) then return RE(i, 0, "AFR-" .. U.inName(i + 1):gsub("^I%d+ ", "")) end
+      if L.hit(ts, 10 + col * 140, 46 + row * 34, 160, 32) then return RE(i, 0, "AFR-" .. string.gsub(U.inName(i + 1), "^I%d+ ", "")) end
     end
   end
   return P

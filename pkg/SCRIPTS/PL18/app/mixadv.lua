@@ -40,7 +40,7 @@ return function(L, U, M, A)
         if ct == 3 then if v == 0 then return "---" end; return (v < 0 and "!" or "") .. "CV" .. math.abs(v) end
         return v .. "%"
       end }
-    return U.form({ title = U.chName(ch + 1):sub(1, 12) .. " mix " .. (i + 1), fields = function()
+    return U.form({ title = string.sub(U.chName(ch + 1), 1, 12) .. " mix " .. (i + 1), fields = function()
       return {
         { t = "src", label = "Source", get = function() return g().source end, set = function(v) set({ source = v }) end },
         { t = "num", label = "Weight", min = -500, max = 500, fmt = U.pctFmt, get = function() return g().weight end, set = function(v) set({ weight = v }) end },

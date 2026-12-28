@@ -26,7 +26,7 @@ return function(L, U, M, A)
       local y = 46 + r * 34
       if d then
         L.text(6, y + 6, "DR" .. (st.top + r) .. ":", C.WHITE)
-        U.box(60, y, 130, 30, U.inName(d.i + 1):gsub("^I%d+ ", ""), false)
+        U.box(60, y, 130, 30, string.gsub(U.inName(d.i + 1), "^I%d+ ", ""), false)
         U.box(196, y, 130, 30, U.swName(d.sw), false)
         U.box(332, y, 110, 30, d.w .. "%", false)
       end
@@ -45,7 +45,7 @@ return function(L, U, M, A)
             for l = 0, M.inCount(d.i) - 1 do local e = model.getInput(d.i, l); if e.switch == d.sw then M.inUpdate(d.i, l, { switch = v }) end end
           end)
         end
-        return RE(d.i, d.sw, "DR" .. (st.top + r) .. "-" .. U.inName(d.i + 1):gsub("^I%d+ ", ""))
+        return RE(d.i, d.sw, "DR" .. (st.top + r) .. "-" .. string.gsub(U.inName(d.i + 1), "^I%d+ ", ""))
       end
     end
     if L.hit(ts, 223, U.BAR_Y, 223, 30) then

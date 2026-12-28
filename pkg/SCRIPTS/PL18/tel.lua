@@ -157,7 +157,7 @@ function T.saveReport(f)
   local parts = {}
   for _, k in ipairs(KEYS) do
     local v = f[k]
-    if type(v) == "number" then v = string.format("%.2f", v):gsub("%.?0+$", "") end
+    if type(v) == "number" then v = string.gsub(string.format("%.2f", v), "%.?0+$", "") end
     parts[#parts + 1] = v ~= nil and tostring(v) or ""
   end
   local hist = T.history()

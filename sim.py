@@ -7,7 +7,7 @@ import math, os, sys, json
 from PIL import Image, ImageDraw, ImageFont
 from lupa import lua53
 
-FONT_DIR = os.environ.get("PL18_FONT_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts"))
+FONT_DIR = "/home/claude/ext/edgetx/radio/src/fonts/Roboto"
 # font px per index: STD, BOLD, XXS, XS, L, XL, XXL
 FONT_PX = {
     480: [16, 16, 9, 13, 24, 32, 64],
@@ -61,6 +61,9 @@ class Sim:
         import tempfile
         self.cfgdir = tempfile.mkdtemp(prefix='pl18cfg')
         self.L.globals().MOCK_CFGDIR = self.cfgdir
+        # EdgeTX: no string metatable, so  s:sub()  fails on the radio -> fail here too
+        if not os.environ.get("MOCK_STRMETA"):
+            self.L.execute('debug.setmetatable("", nil)')
         if os.environ.get("MOCK_RADIO"):   # e.g. MOCK_RADIO="lang=pl"
             open(os.path.join(self.cfgdir, "_radio.txt"), "w").write(os.environ["MOCK_RADIO"].replace(";", "\n") + "\n")
         self.L.globals().MOCK_LISTDIR = lambda p: self.L.table_from(sorted(os.listdir(p)) if os.path.isdir(p) else [])

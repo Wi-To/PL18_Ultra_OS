@@ -12,12 +12,12 @@ return function(L, U, M, A)
 
   local function files()
     local list, mine = {}, {}
-    local name = ((model.getInfo() or {}).name or ""):gsub("%s", "")
+    local name = string.gsub(((model.getInfo() or {}).name or ""), "%s", "")
     local ok, it = pcall(dir, "/LOGS")
     if ok and it then
       for f in it do
         if string.sub(f, -4) == ".csv" then
-          if name ~= "" and string.find(f:gsub("%s", ""), name, 1, true) == 1 then mine[#mine + 1] = f else list[#list + 1] = f end
+          if name ~= "" and string.find(string.gsub(f, "%s", ""), name, 1, true) == 1 then mine[#mine + 1] = f else list[#list + 1] = f end
         end
       end
     end
