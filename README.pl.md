@@ -9,7 +9,7 @@
 
 | Ekran główny | Menu PRO |
 |---|---|
-| ![Ekran główny](docs/img/home.png) | ![PRO](docs/img/menu_pro.png) |
+| ![Ekran główny](docs/img/home_v6.png) | ![PRO](docs/img/menu_pro.png) |
 | **MultiSwitch** | **Tempomat** |
 | ![MultiSwitch](docs/img/msw.png) | ![Tempomat](docs/img/drive_cruise.png) |
 

@@ -9,7 +9,7 @@
 
 | Home screen | PRO menu |
 |---|---|
-| ![Home](docs/img/home.png) | ![PRO](docs/img/menu_pro.png) |
+| ![Home](docs/img/home_v6.png) | ![PRO](docs/img/menu_pro.png) |
 | **MultiSwitch** | **Cruise control** |
 | ![MultiSwitch](docs/img/msw.png) | ![Cruise control](docs/img/drive_cruise.png) |
 

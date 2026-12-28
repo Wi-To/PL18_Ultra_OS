@@ -568,7 +568,7 @@ def draw_splash(ctx, w, h, shutdown=False):
 
 ASSETS = [
     # name, w, h, fn, opaque
-    ("plane", 196, 124, draw_plane, True),
+    # old top-view "plane" art replaced by model3d.py (mdl_*)
     ("radio", geom.RADIO_SIZE[0], geom.RADIO_SIZE[1], draw_radio, True),
     ("lock_open", 14, 16, lambda c, w, h: icon_lock(c, w, h, (40, 214, 140), False), False),
     ("lock_closed", 14, 16, lambda c, w, h: icon_lock(c, w, h, RED, True), False),
