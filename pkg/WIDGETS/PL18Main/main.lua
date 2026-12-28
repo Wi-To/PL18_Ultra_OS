@@ -30,8 +30,22 @@ local function create(zone, opts)
     PL18_WELCOMED = true
     if not PL18CFG then PL18CFG = loadScript("/SCRIPTS/PL18/cfg.lua")() end
     if PL18CFG.gget("sfx", "1") == "1" then playFile("/SCRIPTS/PL18/snd/fx_start.wav") end
-    if PL18CFG.gget("voice", "1") == "1" then playFile("/SCRIPTS/PL18/snd/pl/welcome.wav") end
+    if PL18CFG.gget("voice", "1") == "1" then playFile("/SCRIPTS/PL18/snd/" .. ((PL18CFG.gget("vgender", "f") == "m") and "plm/" or "pl/") .. "welcome.wav") end
   end
+  -- point this model's PL18 voice alerts at the chosen voice (female p18*, male m18*)
+  pcall(function()
+    if not PL18CFG then PL18CFG = loadScript("/SCRIPTS/PL18/cfg.lua")() end
+    local want = (PL18CFG.gget("vgender", "f") == "m") and "m18" or "p18"
+    for i = 0, 63 do
+      local cf = model.getCustomFunction(i)
+      if cf and cf.func == 11 and cf.name then
+        local pre = string.sub(cf.name, 1, 3)
+        if (pre == "p18" or pre == "m18") and pre ~= want then
+          cf.name = want .. string.sub(cf.name, 4); model.setCustomFunction(i, cf)
+        end
+      end
+    end
+  end)
   return { zone = zone, opts = opts, press = {}, locked = false, app = nil }
 end
 

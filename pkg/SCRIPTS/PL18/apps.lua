@@ -261,9 +261,13 @@ return function(L)
     lastFx = now
     playFile(A.SND .. "fx_" .. name .. ".wav")
   end
+  -- voice: female (gosia, snd/pl, SOUNDS p18*) or male (darkman, snd/plm, SOUNDS m18*)
+  function A.male() return CF.gget("vgender", "f") == "m" end
+  function A.vdir() return A.SND .. (A.male() and "plm/" or "pl/") end
+  function A.track(name) if A.male() then return (string.gsub(name, "^p18", "m18")) end; return name end
   function A.say(key)
     if CF.gget("voice", "1") ~= "1" then return end
-    playFile(A.SND .. "pl/" .. key .. ".wav")
+    playFile(A.vdir() .. key .. ".wav")
   end
   -- voice alerts on special functions "Play track" (shared with app/voice.lua)
   local VOICES
@@ -282,12 +286,25 @@ return function(L)
   function A.voiceLink(sw, key, rep)
     local v = voices()[key]
     if not v or not sw or sw == 0 then return nil end
-    for _, i in ipairs(A.voiceList()) do if model.getCustomFunction(i).switch == sw and model.getCustomFunction(i).name == v[1] then return i end end
+    local tn = A.track(v[1])
+    for _, i in ipairs(A.voiceList()) do if model.getCustomFunction(i).switch == sw and model.getCustomFunction(i).name == tn then return i end end
     local i = M.cfFree()
     if not i then return nil end
-    model.setCustomFunction(i, { switch = sw, func = 11, name = v[1], value = 0, mode = 0, param = 0, active = 1, repetition = rep or 0 })
+    model.setCustomFunction(i, { switch = sw, func = 11, name = tn, value = 0, mode = 0, param = 0, active = 1, repetition = rep or 0 })
     local l = A.voiceList(); l[#l + 1] = i; A.voiceSave(l)
     return i
+  end
+  -- re-point this model's PL18 voice alerts to the chosen voice (p18xxx <-> m18xxx)
+  function A.voiceFix()
+    local want = A.male() and "m18" or "p18"
+    for _, i in ipairs(A.voiceList()) do
+      local cf = model.getCustomFunction(i)
+      local pre = string.sub(cf.name or "", 1, 3)
+      if (pre == "p18" or pre == "m18") and pre ~= want then
+        cf.name = want .. string.sub(cf.name, 4)
+        model.setCustomFunction(i, cf)
+      end
+    end
   end
   function A.voiceUnlink(sw)
     local keep = {}

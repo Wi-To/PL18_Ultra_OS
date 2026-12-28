@@ -115,6 +115,12 @@ def T6(w, h):
     # ---------------- ops: pack / race
     L.execute('O = A.OPS')
     check(T + "ops pack chemistry table", ev('O.CHEM and O.CHEM[1] ~= nil') is True)
+    # ---------------- male / female voice
+    L.execute('A.CF.gset("vgender", "m"); A.voiceFix()')
+    check(T + "voice: male tracks m18", not ev('(function() for _, f in pairs(MOCKDB.cf) do if f and f.func == 11 and string.sub(f.name or "", 1, 3) == "p18" then return true end end; return false end)()'))
+    check(T + "voice: male folder", ev('A.vdir()').endswith("plm/"))
+    L.execute('A.CF.gset("vgender", "f"); A.voiceFix()')
+    check(T + "voice: female folder", ev('A.vdir()').endswith("/pl/"))
     # ---------------- i18n
     L.execute('PL18LIB.setLang("pl")')
     check(T + "i18n exact", ev('PL18LIB.tr("Cruise control")') == "Tempomat")

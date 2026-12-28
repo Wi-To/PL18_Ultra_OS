@@ -220,6 +220,8 @@ SECTIONS = [
 <p>Ustaw 4-cyfrowy PIN i włącz „Pytaj o PIN przy menu”. Chroni menu PL18 (np. przed dziećmi lub przypadkową zmianą na zawodach). Menu EdgeTX nie są blokowane.</p>
 <h3>Kopia zapasowa</h3>
 <p>Eksport wszystkich plików ustawień PL18 (per model i radio) do jednego pliku <code>/SCRIPTS/PL18/backup.txt</code>; import przywraca je w całości. Same modele archiwizuje EdgeTX (folder MODELS).</p>
+<h3>Głos: damski lub męski</h3>
+<p>System &gt; Dźwięk &gt; <b>Głos</b>: <b>Damski (Gosia)</b> albo <b>Męski (Darkman)</b>. Zmiana działa od razu dla komunikatów PL18 i alertów głosowych bieżącego modelu; pozostałe modele przełączają się same przy wczytaniu. Na karcie SD są oba zestawy: <code>p18*.wav</code> (damski) i <code>m18*.wav</code> (męski).</p>
 <h3>Pozostałe</h3>
 <p>Ogólne, Dźwięk (dźwięki interfejsu, wibracja), Alerty głosowe, Wyświetlacz (podświetlenie na gałce, animacje), Menu własne (wybór 10 ulubionych), Przełączniki, Drążki, Narzędzia (test zasięgu), O programie.</p>
 """),
@@ -286,7 +288,7 @@ SECTIONS = [
 
 ("license", "Autor, licencje, testy", "", r"""
 <p><b>PL18 Ultra OS v6.0.0</b>. Kod Lua, grafika i instrukcja zostały przygotowane dla RadioMaster TX16S/EdgeTX.</p>
-<ul><li>Głos polski: synteza <b>Piper</b>, głos <i>pl_PL-gosia-medium</i> — licencja <b>CC0</b>.</li>
+<ul><li>Głos polski: synteza <b>Piper</b>, głosy <i>pl_PL-gosia-medium</i> (damski) i <i>pl_PL-darkman-medium</i> (męski) — licencja <b>CC0</b>.</li>
 <li>Czcionka interfejsu: czcionki EdgeTX (Roboto) z firmware.</li>
 <li>Projekt nieoficjalny; nie jest związany z FlySky, RadioMaster ani EdgeTX.</li></ul>
 <h3>Jak testowano</h3>

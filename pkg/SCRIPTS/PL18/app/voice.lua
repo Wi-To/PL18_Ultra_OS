@@ -10,13 +10,13 @@ return function(L, U, M, A)
   table.sort(KEYS, function(a, b) return V[a][2] < V[b][2] end)
   local LABELS = {}
   for i, k in ipairs(KEYS) do LABELS[i] = V[k][2] end
-  local function keyOfTrack(t) for _, k in ipairs(KEYS) do if V[k][1] == t then return k end end end
+  local function keyOfTrack(t) t = t and string.gsub(t, "^m18", "p18") or t; for _, k in ipairs(KEYS) do if V[k][1] == t then return k end end end
 
   local list, save = A.voiceList, A.voiceSave
   local function add(sw, key, rep)
     local i = M.cfFree()
     if not i then L.toast("No free special function"); A.sfx("error"); return nil end
-    model.setCustomFunction(i, { switch = sw or 0, func = 11, name = V[key][1], value = 0, mode = 0, param = 0,
+    model.setCustomFunction(i, { switch = sw or 0, func = 11, name = A.track(V[key][1]), value = 0, mode = 0, param = 0,
       active = 1, repetition = rep or 0 })
     local l = list(); l[#l + 1] = i; save(l)
     return i
@@ -48,13 +48,13 @@ return function(L, U, M, A)
       for n, k in ipairs(KEYS) do if V[k][1] == cf.name then cur = n end end
       return {
         { t = "sw", label = "Switch", get = function() return (model.getCustomFunction(i) or {}).switch end, set = function(v) patch({ switch = v }) end },
-        { t = "choice", label = "Phrase", list = LABELS, get = function() return cur end, set = function(v) patch({ name = V[KEYS[v]][1] }) end },
+        { t = "choice", label = "Phrase", list = LABELS, get = function() return cur end, set = function(v) patch({ name = A.track(V[KEYS[v]][1]) }) end },
         { t = "choice", label = "Repeat", list = { "Once", "Every 5 s", "Every 10 s", "Every 30 s", "Every 60 s" },
           get = function() local r = (model.getCustomFunction(i) or {}).repetition or 0
             return ({ [0] = 1, [5] = 2, [10] = 3, [30] = 4, [60] = 5 })[r] or 1 end,
           set = function(v) patch({ repetition = ({ 0, 5, 10, 30, 60 })[v] }) end },
         { t = "act", label = "Listen", btn = "Play", run = function()
-            local k = keyOfTrack((model.getCustomFunction(i) or {}).name); if k then playFile(A.SND .. "pl/" .. k .. ".wav") end; return true end },
+            local k = keyOfTrack((model.getCustomFunction(i) or {}).name); if k then playFile(A.vdir() .. k .. ".wav") end; return true end },
         { t = "act", label = "Delete alert", btn = "Delete", confirm = true, confirmText = "Delete this voice alert?", run = function()
             M.cfClear(i)
             local l = {}; for _, j in ipairs(list()) do if j ~= i then l[#l + 1] = j end end; save(l)

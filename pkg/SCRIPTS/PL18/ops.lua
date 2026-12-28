@@ -14,7 +14,7 @@ local function CF()
   return PL18CFG
 end
 local function say(k)
-  if CF().gget("voice", "1") == "1" then playFile("/SCRIPTS/PL18/snd/pl/" .. k .. ".wav") end
+  if CF().gget("voice", "1") == "1" then playFile("/SCRIPTS/PL18/snd/" .. ((CF().gget("vgender", "f") == "m") and "plm/" or "pl/") .. k .. ".wav") end
 end
 
 -- ---------------------------------------------------------------- battery

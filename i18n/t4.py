@@ -78,3 +78,6 @@ _Y = [("# functions","funkcje: #","Funktionen: #"),("# function","funkcje: #","F
       ("# files","plików: #","Dateien: #")]
 for _k,(_e,_p,_d) in enumerate(_Y):
     T[9300+_k]=(_p,_d); EXTRA[9300+_k]=_e
+T[9400]=("Głos","Stimme"); EXTRA[9400]="Voice"
+T[9401]=("Damski (Gosia)","Weiblich (Gosia)"); EXTRA[9401]="Female (Gosia)"
+T[9402]=("Męski (Darkman)","Männlich (Darkman)"); EXTRA[9402]="Male (Darkman)"

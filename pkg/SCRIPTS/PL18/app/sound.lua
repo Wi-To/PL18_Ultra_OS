@@ -11,9 +11,12 @@ return function(L, U, M, A)
     list[#list + 1] = { t = "bool", label = "Touch sound", get = function() return A.CF.gget("tapsnd", "1") == "1" end, set = function(b) A.CF.gset("tapsnd", b and "1" or "0") end }
     list[#list + 1] = { t = "bool", label = "Interface sounds", get = function() return A.CF.gget("sfx", "1") == "1" end, set = function(b) A.CF.gset("sfx", b and "1" or "0"); if b then A.sfx("on") end end }
     list[#list + 1] = { t = "bool", label = "Polish voice prompts", get = function() return A.CF.gget("voice", "1") == "1" end, set = function(b) A.CF.gset("voice", b and "1" or "0"); if b then A.say("saved") end end }
+    list[#list + 1] = { t = "choice", label = "Voice", list = { "Female (Gosia)", "Male (Darkman)" },
+      get = function() return A.male() and 2 or 1 end,
+      set = function(i) A.CF.gset("vgender", (i == 2) and "m" or "f"); A.voiceFix(); A.say("saved") end }
     list[#list + 1] = { t = "bool", label = "Auto voice for new functions", get = function() return A.CF.gget("vauto", "1") == "1" end, set = function(b) A.CF.gset("vauto", b and "1" or "0") end }
     list[#list + 1] = { t = "link", label = "Voice alerts", value = function() return #A.voiceList() .. " active" end, open = function() return "voice" end }
-    list[#list + 1] = { t = "act", label = "Voice test", btn = "Play", run = function() playFile(A.SND .. "pl/welcome.wav"); return true end }
+    list[#list + 1] = { t = "act", label = "Voice test", btn = "Play", run = function() playFile(A.vdir() .. "welcome.wav"); return true end }
     list[#list + 1] = { t = "act", label = "Test sound", btn = "Play", run = function() playTone(1200, 200, 0); return true end }
     list[#list + 1] = { t = "act", label = "Test vibration", btn = "Vibrate", run = function() playHaptic(60, 0); return true end }
     list[#list + 1] = { t = "info", label = "Master volume / voice", value = function() return "SYS > Radio > Sound" end }
