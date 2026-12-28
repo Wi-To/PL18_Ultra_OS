@@ -33,12 +33,17 @@ return function(L, U, M, A)
     local p = O.pack
     local ch = O.CHEM[CF.get("pk_chem", 1)]
     -- big battery gauge
-    L.rrect(10, 34, 200, 100, 10, C.TILE)
-    L.frame(24, 52, 150, 64, C.WHITE); L.rect(174, 70, 10, 28, C.WHITE)
+    L.card(10, 34, 200, 100, 10, C.CARD, C.EDGE)
+    L.rframe(22, 50, 154, 68, 8, C.GREY, 2); L.rrect(176, 70, 9, 28, 3, C.GREY)
     local pctv = p.pct or 0
-    local col = (p.state == "CRITICAL") and C.RED or ((p.state == "LOW") and C.YELLOW or C.GREEN)
-    if p.v then L.rect(27, 55, floor(144 * pctv / 100), 58, col) end
-    L.ctext(24, 52, 150, 64, p.v and (pctv .. "%") or "--", MIDSIZE + C.WHITE)
+    local col = (p.state == "CRITICAL") and C.RED or ((p.state == "LOW") and C.YELLOW or C.MINT)
+    local fw = floor(146 * math.max(0, math.min(100, pctv)) / 100)
+    if p.v and fw > 0 then
+      L.rrect(26, 54, math.max(fw, 8), 60, 5, col)
+    end
+    local ptxt = p.v and (pctv .. "%") or "--"
+    L.ctext(23, 51, 154, 68, ptxt, MIDSIZE + C.BLACK)               -- shadow keeps it readable on any fill
+    L.ctext(22, 50, 154, 68, ptxt, MIDSIZE + C.WHITE)
     L.ctext(10, 116, 200, 18, ch[1] .. "  " .. (p.cells and (p.cells .. "S" .. (CF.get("pk_cells", 0) == 0 and " auto" or "")) or ""), SMLSIZE + C.GREY)
     local rows = {
       { "Pack voltage", p.v and string.format("%.2f V", p.v) or "--" },
@@ -53,7 +58,7 @@ return function(L, U, M, A)
       L.text(224, y + 4, r[1], SMLSIZE + C.GREY)
       L.text(444, y, r[2], C.WHITE + RIGHT + ((i == 6 and p.state ~= "OK") and 0 or 0))
     end
-    if p.state == "LOW" or p.state == "CRITICAL" then L.rect(224, 184, 220, 4, col) end
+    if p.state == "LOW" or p.state == "CRITICAL" then L.rrect(224, 184, 220, 4, 2, col) end
     L.text(10, 192, string.format("Warn %.2f V/cell, critical %.2f V/cell, sag filter %d s", ch[3], ch[4], CF.get("pk_sag", 3)), SMLSIZE + C.DGREY)
     L.text(10, 208, "Used mAh: Capa sensor, current: Curr sensor", SMLSIZE + C.DGREY)
     U.button(6, 230, 130, 30, "Reset (new pack)")

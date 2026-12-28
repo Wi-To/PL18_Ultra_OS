@@ -136,17 +136,18 @@ return function(L)
 
   -- value box (PL18 slate box, mint when selected / editing)
   function U.box(x, y, w, h, text, sel, outline)
-    L.rect(x, y, w, h, sel and C.MINT or BOX)
-    if outline and not sel then L.frame(x, y, w, h, C.MINT) end
+    if sel then L.card(x, y, w, h, 5, C.MINT, nil, false)
+    else L.card(x, y, w, h, 5, BOX, outline and C.MINT or C.EDGE) end
     L.ctext(x, y, w, h, text, sel and C.BLACK or C.WHITE)
   end
 
   function U.button(x, y, w, h, label, style)
     local bg, fg = BOX, C.WHITE
-    if style == "on" then bg, fg = C.MINT, C.BLACK
-    elseif style == "danger" then bg, fg = C.RED, C.WHITE
-    elseif style == "dim" then bg, fg = C.PANEL, C.DGREY end
-    L.rect(x, y, w, h, bg)
+    local edge, hi = C.EDGE, nil
+    if style == "on" then bg, fg, edge, hi = C.MINT, C.BLACK, nil, false
+    elseif style == "danger" then bg, fg, edge, hi = C.REDBG, C.WHITE, C.RED, false
+    elseif style == "dim" then bg, fg, edge = C.PANEL, C.DGREY, nil end
+    L.card(x, y, w, h, 6, bg, edge, hi)
     L.ctext(x, y, w, h, label, fg)
   end
 
@@ -257,14 +258,13 @@ return function(L)
     return { modal = true, text = text or "Are you sure?", yes = onYes }
   end
   function U.drawModal(m)
-    L.rect(100, 70, 260, 120, C.WHITE)
-    L.frame(100, 70, 260, 120, C.GREY)
+    L.rrect(103, 74, 260, 120, 10, C.BLACK)              -- soft drop shadow
+    L.card(100, 70, 260, 120, 10, C.PANEL2, C.MINT)
+    L.rect(112, 71, 236, 3, C.MINT)
     local lines = {}
     for part in string.gmatch(m.text, "[^\n]+") do lines[#lines + 1] = part end
-    for i, t in ipairs(lines) do L.ctext(100, 76 + (i - 1) * 22, 260, 22, t, C.BLACK) end
-    U.button(130, 146, 80, 32, "Yes"); U.button(250, 146, 80, 32, "No")
-    L.rect(130, 146, 80, 32, lcd.RGB(30, 36, 38)); L.ctext(130, 146, 80, 32, "Yes", C.WHITE)
-    L.rect(250, 146, 80, 32, lcd.RGB(30, 36, 38)); L.ctext(250, 146, 80, 32, "No", C.WHITE)
+    for i, t in ipairs(lines) do L.ctext(100, 78 + (i - 1) * 22, 260, 22, t, C.WHITE) end
+    U.button(130, 146, 80, 32, "Yes", "on"); U.button(250, 146, 80, 32, "No")
   end
   function U.modalHit(m, ts)
     if L.hit(ts, 125, 140, 90, 44) then return "yes" end

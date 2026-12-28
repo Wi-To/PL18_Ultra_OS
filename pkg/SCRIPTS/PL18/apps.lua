@@ -188,7 +188,7 @@ return function(L)
         if L.animOn() then dy = 26 * (1 - L.ease((at - j * 1.5) / 16)) end
         cy = cy + dy
         L.cimg(it[2], cx, cy)
-        local lab, wmax = L.tr(it[3]), X(cx + 40) - X(cx - 40)
+        local lab, wmax = L.tr(it[3]), X(cx + 37) - X(cx - 37)
         local f = L.fit(lab, SMLSIZE, wmax)
         if f ~= SMLSIZE and lcd.sizeText(lab, f) > wmax and string.find(lab, " ") then
           -- two lines, split at the space nearest the middle

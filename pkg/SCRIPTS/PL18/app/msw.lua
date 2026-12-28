@@ -82,7 +82,7 @@ return function(L, U, M, A)
     for i = 1, 4 do
       local x = 6 + (i - 1) * 111
       local on = st.tab == i
-      L.rect(x, 26, 105, 26, on and C.MINT or C.PANEL2)
+      L.card(x, 26, 105, 26, 6, on and C.MINT or C.CARD, (not on) and C.EDGE or nil, (not on) and nil or false)
       L.ctext(x, 26, 105, 26, TABS[i], on and C.BLACK or C.WHITE)
     end
   end
@@ -99,13 +99,14 @@ return function(L, U, M, A)
         if i <= S.n then
           local it, on = S.items[i], S.state[i]
           local x, y, w, h = tileRect(k)
-          L.rrect(x, y, w, h, 8, on and C.MINT or C.TILE)
-          local tc = on and C.BLACK or C.WHITE
-          L.text(x + 6, y + 3, string.format("F%02d", i), SMLSIZE + (on and C.BLACK or C.GREY))
-          if it.sw ~= 0 then L.text(x + w - 6, y + 3, "*", SMLSIZE + tc + RIGHT) end
+          L.card(x, y, w, h, 8, on and C.MINTBG or C.CARD, on and C.MINT or C.EDGE)
+          if on then L.rrect(x + 8, y + h - 7, w - 16, 3, 1, C.MINT); L.circle(x + w - 12, y + 11, 4, C.MINT) end
+          local tc = C.WHITE
+          L.text(x + 6, y + 3, string.format("F%02d", i), SMLSIZE + (on and C.MINT or C.GREY))
+          if it.sw ~= 0 then L.text(x + w - (on and 20 or 6), y + 3, "*", SMLSIZE + C.GREY + RIGHT) end
           L.ctext(x, y + 22, w, 26, it.name, tc)
           local sub = (it.ch > 0 and ("CH" .. it.ch) or "no CH") .. (it.mode == 1 and "  MOM" or "") .. (it.grp > 0 and ("  G" .. it.grp) or "")
-          L.ctext(x, y + 50, w, 18, sub, SMLSIZE + (on and C.BLACK or C.DGREY))
+          L.ctext(x, y + 48, w, 18, sub, SMLSIZE + (on and C.MINT or C.DGREY))
         end
       end
       if S.n > 8 then
@@ -119,13 +120,13 @@ return function(L, U, M, A)
         local sc = S.scenes[k]
         local x, y, w, h = sceneRect(k)
         local act = S.activeScene == k
-        L.rrect(x, y, w, h, 8, act and C.MINT or C.TILE)
-        if st.sel == k then L.frame(x, y, w, h, C.YELLOW) end
-        local tc = act and C.BLACK or C.WHITE
+        L.card(x, y, w, h, 8, act and C.MINTBG or C.CARD, act and C.MINT or C.EDGE)
+        if st.sel == k then L.rframe(x, y, w, h, 8, C.YELLOW, 2) end
+        local tc = C.WHITE
         L.text(x + 6, y + 3, "S" .. k .. (sc.sw ~= 0 and "*" or ""), SMLSIZE + tc)
         L.text(x + w - 6, y + 3, string.format("%.1fs", sc.casc / 10), SMLSIZE + tc + RIGHT)
         L.ctext(x, y + 20, w, 26, sc.name, tc)
-        L.ctext(x, y + 48, w, 18, S.bits(sc.mask) .. " functions", SMLSIZE + (act and C.BLACK or C.DGREY))
+        L.ctext(x, y + 48, w, 18, S.bits(sc.mask) .. " functions", SMLSIZE + (act and C.MINT or C.DGREY))
       end
       if S.q then L.text(8, 228, "Cascade running...", SMLSIZE + C.YELLOW) end
       U.button(170, 226, 130, 30, "Save here")
@@ -135,12 +136,12 @@ return function(L, U, M, A)
         local col, row = (k - 1) % 3, floor((k - 1) / 3)
         local x, y = 6 + col * 148, 60 + row * 70
         local playing = S.sig and S.sig.k == k
-        L.rrect(x, y, 142, 62, 8, playing and C.MINT or C.TILE)
-        L.ctext(x, y + 4, 142, 24, sg[1], playing and C.BLACK or C.WHITE)
-        L.ctext(x, y + 30, 142, 16, sg[2], SMLSIZE + (playing and C.BLACK or C.MINT))
-        L.ctext(x, y + 44, 142, 16, sg[3], SMLSIZE + (playing and C.BLACK or C.DGREY))
+        L.card(x, y, 142, 62, 8, playing and C.MINTBG or C.CARD, playing and C.MINT or C.EDGE)
+        L.ctext(x, y + 4, 142, 24, sg[1], C.WHITE)
+        L.ctext(x, y + 30, 142, 16, sg[2], SMLSIZE + C.MINT)
+        L.ctext(x, y + 44, 142, 16, sg[3], SMLSIZE + (playing and C.WHITE or C.DGREY))
       end
-      L.rrect(302, 130, 142, 62, 8, C.RED)
+      L.card(302, 130, 142, 62, 8, C.REDBG, C.RED, false)
       L.ctext(302, 130, 142, 62, "STOP", C.WHITE)
       local it = S.items[math.min(S.sigf, S.n)]
       L.text(8, 206, string.format("Keys F%02d %s  -  dot %.1f s  -  tone %s", S.sigf, it and it.name or "?", S.dot / 10, S.tone and "on" or "off"), SMLSIZE + C.GREY)

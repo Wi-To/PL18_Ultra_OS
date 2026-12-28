@@ -75,9 +75,11 @@ return function(L, U, M, A)
       local y = 26 + (k - 1) * 26
       local col = (r[1] == "OK") and C.GREEN or ((r[1] == "WARN") and C.YELLOW or C.RED)
       if r[1] == "ERR" then errs = errs + 1 elseif r[1] == "WARN" then warns = warns + 1 end
-      L.rect(6, y + 3, 46, 20, col)
-      L.ctext(6, y + 3, 46, 20, r[1], SMLSIZE + C.BLACK)
-      L.text(60, y + 4, r[2], C.WHITE)
+      local bg = (r[1] == "OK") and C.GRNBG or ((r[1] == "WARN") and C.YELBG or C.REDBG)
+      L.card(6, y + 3, 50, 20, 10, bg, col, false)
+      L.ctext(6, y + 3, 50, 20, r[1], SMLSIZE + ((r[1] == "ERR") and lcd.RGB(255, 140, 140) or col))
+      if k < #st.r then L.line(60, y + 25, 444, y + 25, C.PANEL) end
+      L.text(64, y + 4, r[2], C.WHITE)
       L.text(440, y + 7, r[3], SMLSIZE + C.GREY + RIGHT)
     end
     L.text(8, 240, errs .. " errors, " .. warns .. " warnings - tap a line to fix it", SMLSIZE + (errs > 0 and C.RED or C.GREY))

@@ -3,12 +3,12 @@ return function(L, U, M, A)
   local C, X, Y = L.C, L.X, L.Y
   local floor, max, min = math.floor, math.max, math.min
   local function vbar(x, y, w, h, v)
-    L.frame(x, y, w, h, C.DGREY)
+    L.rrect(x, y, w, h, 3, C.CARD)
     local cy = y + h / 2
-    L.line(x + 1, cy, x + w - 1, cy, C.DGREY)
+    L.line(x + 1, cy, x + w - 1, cy, C.EDGE)
     local len = (h / 2 - 2) * max(-1, min(1, v / 1024))
-    if len > 0 then L.rect(x + 2, cy - len, w - 4, len, C.GREEN)
-    elseif len < 0 then L.rect(x + 2, cy, w - 4, -len, C.GREEN) end
+    if len > 0 then L.rrect(x + 2, cy - len, w - 4, len, 2, C.MINT)
+    elseif len < 0 then L.rrect(x + 2, cy, w - 4, -len, 2, C.MINT) end
   end
   local TABS = { "All CH", "CH1~6", "CH7~12", "CH13~18" }
   local P = {}

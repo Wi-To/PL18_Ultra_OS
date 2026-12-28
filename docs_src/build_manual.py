@@ -69,6 +69,12 @@ def render(body):
     body = re.sub(r"\{\{svg:(\w+)\}\}", lambda m: SVG[m.group(1)], body)
     return body
 
+def hero_img():
+    t = img("home", "")
+    m = re.search(r'src="([^"]+)"', t)
+    return f'<div class="device"><div class="screen"><img alt="Ekran główny PL18 Ultra OS" src="{m.group(1)}"></div><span class="lbl">RadioMaster TX16S</span></div>' if m else ""
+HERO = hero_img()
+
 toc, secs = [], []
 for i, (sid, title, tag, body) in enumerate(SECTIONS, 1):
     t = f' <span class="tag">{tag}</span>' if tag else ""
@@ -112,6 +118,21 @@ mark{background:#ffe066;color:#000;border-radius:3px}
 #searchRes{position:fixed;top:var(--tb);right:18px;width:420px;max-height:60vh;overflow:auto;background:var(--surface);border:1px solid var(--border);border-radius:0 0 12px 12px;box-shadow:var(--shadow);display:none;z-index:30}
 #searchRes a{display:block;padding:8px 12px;color:var(--text);text-decoration:none;border-bottom:1px solid var(--border);font-size:14px}#searchRes a:hover{background:var(--soft)}#searchRes small{color:var(--muted)}
 footer{color:var(--muted);font-size:13px;text-align:center;margin-top:30px}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;align-items:center;background:radial-gradient(120% 140% at 0% 0%,#0f3d31 0%,#08130f 55%,#050c09 100%);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(#1de9b633,transparent 70%)}
+.device{background:linear-gradient(160deg,#2a2f33,#111417);border-radius:22px;padding:16px 16px 26px;box-shadow:0 18px 40px rgba(0,0,0,.55),inset 0 1px 0 #ffffff22;position:relative}
+.device .screen{border-radius:8px;overflow:hidden;border:2px solid #000;box-shadow:0 0 0 1px #ffffff14}
+.device img{display:block;width:100%}
+.device .lbl{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:11px;letter-spacing:2px;color:#8fa6a0;text-transform:uppercase}
+section{border-top:3px solid var(--accent)}
+h2{padding-bottom:10px;border-bottom:1px solid var(--border)}
+.card{border-left:3px solid var(--accent);transition:transform .15s}.card:hover{transform:translateY(-2px)}
+table{border-radius:10px;overflow:hidden;border-style:hidden;box-shadow:0 0 0 1px var(--border)}
+tr:nth-child(even) td{background:var(--alt)}
+section > figure.shot{max-width:640px}
+figure.shot{box-shadow:var(--shadow);transition:transform .15s}figure.shot:hover{transform:scale(1.015)}
+nav a.on{border-left:3px solid var(--accent);padding-left:7px}
+@media(max-width:980px){.hero{grid-template-columns:1fr}}
 @media(max-width:980px){nav{transform:translateX(-100%);transition:.2s;z-index:25}nav.open{transform:none}main{margin-left:0;padding:calc(var(--tb) + 18px) 14px 60px}#menuBtn{display:block}.topbar input{width:140px}.grid2{grid-template-columns:1fr}#searchRes{width:auto;left:10px;right:10px}}
 @media print{.topbar,nav,#searchRes{display:none}main{margin:0;padding:0;max-width:none}section{break-inside:avoid-page;box-shadow:none}.hero{color:#000;background:none;border:2px solid #000}.hero p,.chips span{color:#000}body{background:#fff}details{display:block}details>*{display:block}}
 """
@@ -150,9 +171,9 @@ html = f"""<!DOCTYPE html>
 <div id="searchRes"></div>
 <nav>{''.join(toc)}</nav>
 <main>
-<div class="hero"><h1>PL18 <b>Ultra OS</b> v{VERSION}</h1><p>Instrukcja obsługi — RadioMaster TX16S MK2 / MK3, EdgeTX 2.10–2.12</p>
+<div class="hero"><div class="hero-txt"><h1>PL18 <b>Ultra OS</b> v{VERSION}</h1><p>Instrukcja obsługi — RadioMaster TX16S MK2 / MK3, EdgeTX 2.10–2.12</p>
 <p>Dotykowy system w stylu FlySky PL18 Paladin Ultra, z funkcjami PRO dla łodzi, makiet i zawodów NS/NSS.</p>
-<div class="chips"><span>7 typów modeli</span><span>MultiSwitch 16</span><span>Tempomat</span><span>Telemetria i raport lotu</span><span>PL · DE · EN</span><span>polski głos</span></div></div>
+<div class="chips"><span>7 typów modeli</span><span>MultiSwitch 16</span><span>Tempomat</span><span>Telemetria i raport lotu</span><span>PL · DE · EN</span><span>polski głos</span></div></div>{HERO}</div>
 {''.join(secs)}
 <footer>PL18 Ultra OS v{VERSION} · projekt nieoficjalny · głos: Piper pl-mls_6892-low (CC BY 4.0)</footer>
 </main><div id="lb"><img alt=""></div>

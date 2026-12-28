@@ -353,13 +353,31 @@ def icon_mute(ctx, w, h):
 
 
 # app tiles -------------------------------------------------------------
+TILE_MODE = "full"     # "full" | "glyph" (no background: used for the soft shadow pass)
+
+
 def tile(ctx, w, h):
-    fill_bg(ctx, w, h, BG)
-    rrect(ctx, 1, 1, w - 2, h - 2, 9)
-    g = cairo.LinearGradient(0, 0, 0, h)
-    g.add_color_stop_rgba(0, *rgb((46, 60, 66))[:3], 1)
-    g.add_color_stop_rgba(1, *rgb((30, 41, 45))[:3], 1)
-    ctx.set_source(g); ctx.fill()
+    """PL18 app tile: rounded slate face, soft vertical light, top highlight, hairline edge."""
+    if TILE_MODE != "glyph":
+        fill_bg(ctx, w, h, BG)
+        r = 10
+        rrect(ctx, 1, 1, w - 2, h - 2, r)
+        g = cairo.LinearGradient(0, 1, 0, h - 1)
+        g.add_color_stop_rgba(0.00, *rgb((60, 77, 84))[:3], 1)
+        g.add_color_stop_rgba(0.45, *rgb((41, 54, 59))[:3], 1)
+        g.add_color_stop_rgba(1.00, *rgb((25, 34, 38))[:3], 1)
+        ctx.set_source(g); ctx.fill()
+        # soft mint bloom from the bottom (very subtle, PL18 accent)
+        rg = cairo.RadialGradient(w / 2, h + 6, 2, w / 2, h + 6, h * 0.9)
+        rg.add_color_stop_rgba(0, *rgb(MINT)[:3], 0.10)
+        rg.add_color_stop_rgba(1, *rgb(MINT)[:3], 0.0)
+        rrect(ctx, 1, 1, w - 2, h - 2, r); ctx.set_source(rg); ctx.fill()
+        # hairline edge + top highlight
+        ctx.set_line_width(1.0)
+        rrect(ctx, 1.5, 1.5, w - 3, h - 3, r - 0.5)
+        ctx.set_source_rgba(1, 1, 1, 0.07); ctx.stroke()
+        ctx.move_to(1 + r, 2.2); ctx.line_to(w - 1 - r, 2.2)
+        ctx.set_source_rgba(1, 1, 1, 0.22); ctx.stroke()
     ctx.set_source_rgba(*rgb(WHITE)); ctx.set_line_width(2.2)
 
 
@@ -1332,9 +1350,46 @@ def render_all(out_root):
         d = os.path.join(out_root, key)
         os.makedirs(d, exist_ok=True)
         for name, w, h, fn, opaque in ASSETS:
+            path = os.path.join(d, name + ".png")
+            if name.startswith("app_"):
+                render_tile_icon(path, w, h, s, fn)
+                continue
             surf, ctx = surface(w, h, s)
             fn(ctx, w, h)
-            save(surf, os.path.join(d, name + ".png"), opaque)
+            save(surf, path, opaque)
+
+
+def _rgba(surf):
+    import numpy as np
+    surf.flush()
+    W, H = surf.get_width(), surf.get_height()
+    a = np.frombuffer(bytes(surf.get_data()), np.uint8).reshape(H, surf.get_stride() // 4, 4)[:, :W]
+    b, g, r, al = [a[..., i].astype(np.float32) for i in range(4)]
+    m = np.where(al > 0, 255.0 / np.maximum(al, 1), 0)
+    return Image.fromarray(np.dstack([np.clip(r * m, 0, 255), np.clip(g * m, 0, 255), np.clip(b * m, 0, 255), al]).astype(np.uint8), "RGBA")
+
+
+def render_tile_icon(path, w, h, s, fn):
+    """Tile + glyph with a soft drop shadow under the glyph (two passes)."""
+    global TILE_MODE
+    from PIL import ImageFilter
+    surf, ctx = surface(w, h, s); fn(ctx, w, h); full = _rgba(surf)          # reference (tile + glyph)
+    surf, ctx = surface(w, h, s); tile(ctx, w, h); bg = _rgba(surf)         # tile only
+    TILE_MODE = "glyph"
+    try:
+        surf, ctx = surface(w, h, s); fn(ctx, w, h); glyph = _rgba(surf)
+    finally:
+        TILE_MODE = "full"
+    a = glyph.split()[3]
+    if a.getbbox() is None:                     # icon draws its own background: keep as is
+        full.convert("RGB").save(path); return
+    off = max(1, round(1.2 * s))
+    sh = Image.new("L", a.size, 0); sh.paste(a, (0, off))
+    sh = sh.filter(ImageFilter.GaussianBlur(1.1 * s)).point(lambda v: int(v * 0.6))
+    out = bg.copy()
+    out.paste(Image.new("RGBA", a.size, (0, 0, 0, 255)), (0, 0), sh)
+    out.alpha_composite(glyph)
+    out.convert("RGB").save(path)
 
 
 def render_screen(path, w, h, fn, **kw):

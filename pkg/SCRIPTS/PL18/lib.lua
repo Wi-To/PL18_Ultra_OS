@@ -78,6 +78,13 @@ L.C = {
   BLACK  = RGB(0, 0, 0),
   BOXLN  = RGB(40, 200, 120),
   TILE   = RGB(40, 53, 58),
+  CARD   = RGB(34, 46, 51),   -- card face
+  CARDHI = RGB(58, 74, 80),   -- 1px top highlight
+  CARDLO = RGB(18, 28, 30),   -- 1px bottom shade
+  MINTBG = RGB(10, 64, 51),   -- tinted active face
+  REDBG  = RGB(120, 22, 28),
+  YELBG  = RGB(92, 72, 0),
+  GRNBG  = RGB(10, 76, 40),
 }
 local C = L.C
 
@@ -109,6 +116,20 @@ function L.rrect(x, y, w, h, r, c)
   lcd.drawFilledCircle(px + pw - pr - 1, py + pr, pr, c)
   lcd.drawFilledCircle(px + pr, py + ph - pr - 1, pr, c)
   lcd.drawFilledCircle(px + pw - pr - 1, py + ph - pr - 1, pr, c)
+end
+
+-- PL18 card: rounded face, 1px top highlight, 1px bottom shade, optional edge
+function L.card(x, y, w, h, r, face, edge, hi)
+  r = r or 6
+  L.rrect(x, y, w, h, r, face or C.CARD)
+  local px, py = X(x), Y(y)
+  local pw, ph = X(x + w) - px, Y(y + h) - py
+  local pr = min(S(r), floor(min(pw, ph) / 2))
+  if hi ~= false then
+    lcd.drawLine(px + pr, py + 1, px + pw - pr - 1, py + 1, SOLID, hi or C.CARDHI)
+    lcd.drawLine(px + pr, py + ph - 1, px + pw - pr - 1, py + ph - 1, SOLID, C.CARDLO)
+  end
+  if edge then L.rframe(x, y, w, h, r, edge, 1) end
 end
 
 -- rounded outline (1px, or t px)
@@ -790,21 +811,41 @@ local function segV(x, y, len, t, c)
   lcd.drawLine(x, y + len, x + h, y + len - h, SOLID, c)
 end
 
-local function digit(ch, x, y, w, h, t, c)
+-- filled hexagonal segments (large digits) with dim "ghost" segments behind
+local function fsegH(x, y, len, t, c)
+  local h = math.floor(t / 2)
+  lcd.drawFilledRectangle(x + h, y - h, len - 2 * h + 1, 2 * h + 1, c)
+  lcd.drawFilledTriangle(x, y, x + h, y - h, x + h, y + h, c)
+  lcd.drawFilledTriangle(x + len, y, x + len - h, y - h, x + len - h, y + h, c)
+end
+local function fsegV(x, y, len, t, c)
+  local h = math.floor(t / 2)
+  lcd.drawFilledRectangle(x - h, y + h, 2 * h + 1, len - 2 * h + 1, c)
+  lcd.drawFilledTriangle(x, y, x - h, y + h, x + h, y + h, c)
+  lcd.drawFilledTriangle(x, y + len, x - h, y + len - h, x + h, y + len - h, c)
+end
+local GHOST = lcd.RGB(22, 36, 34)
+local function digit(ch, x, y, w, h, t, c, filled)
   local s = SEG[ch] or ""
   local hh = math.floor(h / 2)
-  local g = 1
-  if s:find("a") then segH(x + g, y, w - 2 * g, t, c) end
-  if s:find("g") then segH(x + g, y + hh, w - 2 * g, t, c) end
-  if s:find("d") then segH(x + g, y + h, w - 2 * g, t, c) end
-  if s:find("f") then segV(x, y + g, hh - 2 * g, t, c) end
-  if s:find("b") then segV(x + w, y + g, hh - 2 * g, t, c) end
-  if s:find("e") then segV(x, y + hh + g, hh - 2 * g, t, c) end
-  if s:find("c") then segV(x + w, y + hh + g, hh - 2 * g, t, c) end
+  local g = filled and math.max(2, math.floor(t / 3)) or 1
+  local H, V = segH, segV
+  if filled then H, V = fsegH, fsegV end
+  local function seg(k, f, a, b, l)
+    local on = s:find(k) ~= nil
+    if on or filled then f(a, b, l, t, on and c or GHOST) end
+  end
+  seg("a", H, x + g, y, w - 2 * g)
+  seg("g", H, x + g, y + hh, w - 2 * g)
+  seg("d", H, x + g, y + h, w - 2 * g)
+  seg("f", V, x, y + g, hh - 2 * g)
+  seg("b", V, x + w, y + g, hh - 2 * g)
+  seg("e", V, x, y + hh + g, hh - 2 * g)
+  seg("c", V, x + w, y + hh + g, hh - 2 * g)
 end
 
 -- draw "mm:ss.t" centred in pixel box
-function L.sevenSeg(str, bx, by, bw, bh, c)
+function L.sevenSeg(str, bx, by, bw, bh, c, filled)
   local h = math.floor(bh * 0.62)
   local w = math.floor(h * 0.52)
   local t = math.max(5, math.floor(h / 6))
@@ -824,15 +865,16 @@ function L.sevenSeg(str, bx, by, bw, bh, c)
     local ch = str:sub(i, i)
     if ch == ":" then
       local cx = x + math.floor(colon / 2) - math.floor(gap / 3)
-      lcd.drawRectangle(cx - r, y + math.floor(h * 0.28) - r, 2 * r, 2 * r, c)
-      lcd.drawRectangle(cx - r, y + math.floor(h * 0.72) - r, 2 * r, 2 * r, c)
+      local dr = filled and lcd.drawFilledRectangle or lcd.drawRectangle
+      dr(cx - r, y + math.floor(h * 0.28) - r, 2 * r, 2 * r, c)
+      dr(cx - r, y + math.floor(h * 0.72) - r, 2 * r, 2 * r, c)
       x = x + colon
     elseif ch == "." then
       local cx = x + math.floor(colon / 2) - math.floor(gap / 3)
       lcd.drawRectangle(cx - r, y + h - 2 * r + math.floor(t / 2), 2 * r, 2 * r, c)
       x = x + colon
     else
-      digit(ch, x, y, w, h, t, c)
+      digit(ch, x, y, w, h, t, c, filled)
       x = x + w + gap
     end
   end

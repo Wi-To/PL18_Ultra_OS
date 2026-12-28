@@ -28,12 +28,14 @@ return function(L, U, M, A)
     local col = (ph == "prep") and C.YELLOW or ((ph == "done") and C.RED or C.GREEN)
     L.text(8, 28, O.RACES[k][1] .. "   " .. mmss(prep) .. " + " .. mmss(run), C.WHITE)
     L.text(444, 30, R.phase == "paused" and "PAUSED" or (R.phase == "idle" and "READY" or labels[ph]), SMLSIZE + col + RIGHT)
-    L.sevenSeg(mmss(left), L.X(20), L.Y(56), L.X(430) - L.X(20), L.Y(170) - L.Y(56), col)
+    L.card(20, 50, 410, 122, 10, lcd.RGB(8, 20, 16), C.EDGE)
+    L.sevenSeg(mmss(left), L.X(20), L.Y(54), L.X(430) - L.X(20), L.Y(168) - L.Y(54), col, true)
     -- progress of the current phase
     local total = (ph == "prep") and prep or run
     local fr = (total > 0) and (1 - left / total) or 0
-    L.rect(20, 180, 410, 8, C.PANEL)
-    L.rect(20, 180, floor(410 * math.max(0, math.min(1, fr))), 8, col)
+    L.rrect(20, 180, 410, 8, 4, C.PANEL)
+    local pw = floor(410 * math.max(0, math.min(1, fr)))
+    if pw > 0 then L.rrect(20, 180, math.max(pw, 8), 8, 4, col) end
     local running = R.phase == "prep" or R.phase == "run"
     U.button(6, 226, 140, 34, running and "Pause" or "Start", "on")
     U.button(152, 226, 100, 34, "Reset")
