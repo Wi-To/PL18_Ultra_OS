@@ -10,18 +10,18 @@ return function(L, U, M, A)
 
   -- templates: model type structure + sensible defaults
   local TPL = {
-    { "Trainer", "ty_airplane", "High wing trainer", { type = 1, wing = 1, tail = 1, thr = 1 }, rates = 1, timer = 6 },
-    { "Aerobatic 3D", "ty_airplane", "2 ailerons, big throws", { type = 1, wing = 2, tail = 1, thr = 1 }, rates = 3, timer = 5 },
-    { "Flying wing", "wing_2", "Elevons (tailless)", { type = 1, wing = 2, tail = 4, thr = 1 }, rates = 2, timer = 6 },
-    { "V-tail plane", "tail_vtail", "Ruddervator mix", { type = 1, wing = 2, tail = 3, thr = 1 }, rates = 2, timer = 6 },
-    { "Thermal glider", "ty_glider", "2 ailerons + 2 flaps", { type = 2, wing = 4, tail = 1, thr = 0 }, rates = 4, timer = 10 },
-    { "Glider DLG/F3K", "ty_glider", "2 ailerons, no motor", { type = 2, wing = 2, tail = 1, thr = 0 }, rates = 2, timer = 10 },
-    { "Helicopter", "ty_heli", "CCPM 120, hold, idle up", { type = 3, swash = 2 }, rates = 2, timer = 5 },
-    { "Boat NS / NSS", "ty_boat", "Rudder + throttle", { type = 6, drive = 1 }, rates = 2, timer = 0 },
-    { "Boat 2 motors", "ty_boat", "Differential thrust", { type = 6, drive = 2 }, rates = 2, timer = 0 },
-    { "Car / crawler", "ty_car", "Steering + throttle", { type = 5, move = 1 }, rates = 2, timer = 0 },
-    { "Multicopter", "ty_multi", "Flight controller", { type = 4 }, rates = 2, timer = 5 },
-    { "Tracked robot", "ty_robot", "Tank mixing", { type = 7, move = 2 }, rates = 2, timer = 0 },
+    { "Trainer", "tpl_trainer", "High wing trainer", { type = 1, wing = 1, tail = 1, thr = 1 }, rates = 1, timer = 6 },
+    { "Aerobatic 3D", "tpl_aero", "2 ailerons, big throws", { type = 1, wing = 2, tail = 1, thr = 1 }, rates = 3, timer = 5 },
+    { "Flying wing", "tpl_wing", "Elevons (tailless)", { type = 1, wing = 2, tail = 4, thr = 1 }, rates = 2, timer = 6 },
+    { "V-tail plane", "tpl_vtail", "Ruddervator mix", { type = 1, wing = 2, tail = 3, thr = 1 }, rates = 2, timer = 6 },
+    { "Thermal glider", "tpl_glider", "2 ailerons + 2 flaps", { type = 2, wing = 4, tail = 1, thr = 0 }, rates = 4, timer = 10 },
+    { "Glider DLG/F3K", "tpl_dlg", "2 ailerons, no motor", { type = 2, wing = 2, tail = 1, thr = 0 }, rates = 2, timer = 10 },
+    { "Helicopter", "tpl_heli", "CCPM 120, hold, idle up", { type = 3, swash = 2 }, rates = 2, timer = 5 },
+    { "Boat NS / NSS", "tpl_boat", "Rudder + throttle", { type = 6, drive = 1 }, rates = 2, timer = 0 },
+    { "Boat 2 motors", "tpl_boat2", "Differential thrust", { type = 6, drive = 2 }, rates = 2, timer = 0 },
+    { "Car / crawler", "tpl_car", "Steering + throttle", { type = 5, move = 1 }, rates = 2, timer = 0 },
+    { "Multicopter", "tpl_multi", "Flight controller", { type = 4 }, rates = 2, timer = 5 },
+    { "Tracked robot", "tpl_robot", "Tank mixing", { type = 7, move = 2 }, rates = 2, timer = 0 },
   }
   local RATES = {
     { "Beginner", "Soft: 70 % / expo 35 %, low 50 %", 70, 35, 50 },
@@ -139,7 +139,7 @@ return function(L, U, M, A)
       local c = (i < st.step) and C.MINTD or ((i == st.step) and C.MINT or C.PANEL2)
       L.rrect(x, 26, 56, 6, 3, c)
     end
-    L.text(8, 34, st.step .. "/" .. #STEPS .. "  " .. STEPS[st.step], SMLSIZE + C.GREY)
+    L.text(8, 34, st.step .. "/" .. #STEPS .. "  " .. L.tr(STEPS[st.step]), SMLSIZE + C.GREY)
   end
   local function nav(st, back, nextLabel)
     if back then U.button(6, 242, 100, 28, "< Back") end
@@ -155,9 +155,10 @@ return function(L, U, M, A)
       for k, t in ipairs(TPL) do
         local col, row = (k - 1) % 4, floor((k - 1) / 4)
         local x, y = 6 + col * 111, 54 + row * 61
-        L.rrect(x, y, 105, 57, 6, (k == st.tpl) and C.MINTD or C.TILE)
-        L.cimg(t[2], x + 52, y + 21)
-        L.ctext(x, y + 40, 105, 16, t[1], SMLSIZE + C.WHITE)
+        local on = k == st.tpl
+        L.card(x, y, 105, 57, 7, on and C.MINTBG or C.CARD, on and C.MINT or C.EDGE)
+        L.cimg(t[2], x + 52, y + 22)
+        L.ctext(x, y + 41, 105, 15, t[1], SMLSIZE + (on and C.MINT or C.WHITE))
       end
       L.text(8, 240, tp[3], SMLSIZE + C.MINT)
       nav(st, false, "Next >")

@@ -92,7 +92,8 @@ class Scene:
 
 
 # ---------------------------------------------------------------- render
-def render(scene, path, s, az=-38, el=22, ground=None):
+def render(scene, path, s, az=-38, el=22, ground=None, w0=None, h0=None):
+    W0_, H0_ = (w0 or W0), (h0 or H0)
     azr, elr = math.radians(az), math.radians(el)
     # camera looks at origin from direction (front-left, above)
     d = np.array([math.cos(elr) * math.cos(azr), math.cos(elr) * math.sin(azr), math.sin(elr)])
@@ -113,10 +114,10 @@ def render(scene, path, s, az=-38, el=22, ground=None):
     sh[:, 0] -= (allp[:, 2] - zg) * 0.35; sh[:, 1] -= (allp[:, 2] - zg) * 0.25
     p2, _ = proj(np.concatenate([allp, sh]))
     mn, mx = p2.min(0), p2.max(0)
-    k = min((W0 - 10) / (mx[0] - mn[0]), (H0 - 8) / (mx[1] - mn[1]))
-    off = np.array([W0 / 2, H0 / 2]) - k * (mn + mx) / 2
+    k = min((W0_ - 4) / (mx[0] - mn[0]), (H0_ - 3) / (mx[1] - mn[1]))
+    off = np.array([W0_ / 2, H0_ / 2]) - k * (mn + mx) / 2
 
-    W, H = round(W0 * s), round(H0 * s)
+    W, H = round(W0_ * s), round(H0_ * s)
 
     def to_px(P):
         q, z = proj(P)
@@ -133,7 +134,7 @@ def render(scene, path, s, az=-38, el=22, ground=None):
         sc.set_source_rgba(0, 0, 0, 1); sc.fill()
     ss.flush()
     sa = np.frombuffer(bytes(ss.get_data()), np.uint8).reshape(H, ss.get_stride() // 4, 4)[:, :W, 3]
-    shadow = Image.fromarray(sa).filter(ImageFilter.GaussianBlur(3.2 * s)).point(lambda v: int(v * 0.5))
+    shadow = Image.fromarray(sa).filter(ImageFilter.GaussianBlur(3.2 * s * min(1.0, H0_ / H0 * 1.6))).point(lambda v: int(v * 0.5))
 
     # model pass, far -> near
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); ctx = cairo.Context(surf)
@@ -179,34 +180,44 @@ def fus_sections(pts):
     return pts
 
 
-def plane():
+def plane(main=WHITE, acc=BLUE, acc2=YEL, low=False, vtail=False, gear=True):
     S = Scene()
+    WHITE_, BLUE_ = main, acc
     def fcol(c):
         if c[0] > 46 and c[0] < 66 and c[2] > 3: return GLASS                     # canopy
-        if abs(c[2] - 0.5) < 1.6 and c[0] < 62: return BLUE                        # side stripe
-        if abs(c[2] - 3.2) < 0.7 and c[0] < 50: return YEL
-        return WHITE
+        if abs(c[2] - 0.5) < 1.6 and c[0] < 62: return BLUE_                        # side stripe
+        if abs(c[2] - 3.2) < 0.7 and c[0] < 50: return acc2
+        return WHITE_
     S.body([(-72, 0, 4, 0.8, 1.2), (-50, 0, 2.5, 3.2, 4.0), (0, 0, 0, 7.5, 8.5), (30, 0, 0, 9.5, 10.5),
-            (52, 0, 1, 10, 11), (66, 0, 0, 9, 9.5), (76, 0, -0.5, 7, 7), (80, 0, -0.5, 4, 4)], WHITE, n=28, colorfn=fcol)
+            (52, 0, 1, 10, 11), (66, 0, 0, 9, 9.5), (76, 0, -0.5, 7, 7), (80, 0, -0.5, 4, 4)], WHITE_, n=28, colorfn=fcol)
     # canopy bubble
     S.body([(38, 0, 7, 1, 1), (46, 0, 9.5, 6.4, 4), (58, 0, 9, 6.6, 3.4), (66, 0, 6.5, 4, 1)], GLASS, n=16, spec=0.9,
            shape=lambda t: (math.cos(t), max(0, math.sin(t)) * 1.0 - 0.15))
-    wc = lambda c: BLUE if abs(c[1]) > 66 else WHITE
-    S.wing(48, -80, 0, 30, 32, 11.5, 4.5, WHITE, colorfn=wc, dihedral=0.04)
-    S.wing(48, 0, 80, 32, 30, 11.5, 4.5, WHITE, colorfn=wc, dihedral=0.04)
-    tc = lambda c: BLUE if abs(c[1]) > 22 else WHITE
-    S.wing(-50, -30, 0, 16, 20, 3, 2, WHITE, colorfn=tc)
-    S.wing(-50, 0, 30, 20, 16, 3, 2, WHITE, colorfn=tc)
-    # fin (vertical)
-    fin = []
-    for zz, xl, c in ((3, -46, 24), (16, -58, 13), (24, -63, 9)):
-        fin.append(np.array([(xl - c * (1 - math.cos(2 * math.pi * j / 12)) / 2, 1.2 * math.sin(2 * math.pi * j / 12), zz) for j in range(12)]))
-    S.loft(fin, BLUE, spec=0.3)
+    wc = lambda c: BLUE_ if abs(c[1]) > 66 else WHITE_
+    wz = -6 if low else 11.5
+    S.wing(48, -80, 0, 30, 32, wz, 4.5, WHITE_, colorfn=wc, dihedral=0.04)
+    S.wing(48, 0, 80, 32, 30, wz, 4.5, WHITE_, colorfn=wc, dihedral=0.04)
+    if vtail:
+        for sgn in (-1, 1):
+            rings = []
+            for f, xl, ch in ((0, -46, 22), (1, -60, 12)):
+                y = sgn * 26 * f; z = 3 + 20 * f
+                rings.append(np.array([(xl - ch * (1 - math.cos(2 * math.pi * j / 12)) / 2, y + 1.0 * math.sin(2 * math.pi * j / 12) * 0.7, z + 1.0 * math.sin(2 * math.pi * j / 12) * 0.7) for j in range(12)]))
+            S.loft(rings, BLUE_)
+    else:
+        tc = lambda c: BLUE_ if abs(c[1]) > 22 else WHITE_
+        S.wing(-50, -30, 0, 16, 20, 3, 2, WHITE_, colorfn=tc)
+        S.wing(-50, 0, 30, 20, 16, 3, 2, WHITE_, colorfn=tc)
+        fin = []
+        for zz, xl, c in ((3, -46, 24), (16, -58, 13), (24, -63, 9)):
+            fin.append(np.array([(xl - c * (1 - math.cos(2 * math.pi * j / 12)) / 2, 1.2 * math.sin(2 * math.pi * j / 12), zz) for j in range(12)]))
+        S.loft(fin, BLUE_, spec=0.3)
     # spinner + prop disc + blades
     S.body([(78, 0, -0.5, 6, 6), (84, 0, -0.5, 4.6, 4.6), (89, 0, -0.5, 0.4, 0.4)], (220, 225, 232), n=16, spec=0.9)
     S.disc((80, 0, -0.5), (1, 0, 0), 30, alpha=0.18)
     S.box(79.5, 80.5, -1.4, 1.4, -28, 27, BLACK, spec=0.2)
     # landing gear
+    if not gear: return S
     for y in (-14, 14):
         S.cyl((40, y * 0.35, -6), (42, y, -22), 0.9, (90, 96, 104))
         S.cyl((42, y - 2.5 * np.sign(y), -22), (42, y + 2.5 * np.sign(y), -22), 6, BLACK, spec=0.2)
@@ -214,16 +225,16 @@ def plane():
     return S
 
 
-def glider():
+def glider(acc=RED, span=100):
     S = Scene()
-    fc = lambda c: GLASS if (c[0] > 28 and c[0] < 62 and c[2] > 2.6) else (RED if c[0] < -70 else WHITE)
+    fc = lambda c: GLASS if (c[0] > 28 and c[0] < 62 and c[2] > 2.6) else (acc if c[0] < -70 else WHITE)
     S.body([(-90, 0, 3, 0.8, 1), (-60, 0, 2, 2.2, 2.6), (0, 0, 0, 5.5, 6.5), (40, 0, 0, 7.5, 8.5), (60, 0, 0, 6.5, 7), (74, 0, -0.5, 2.6, 2.6)],
            WHITE, n=20, colorfn=fc)
     S.body([(28, 0, 4, 1, 1), (40, 0, 7, 5, 3.4), (56, 0, 6, 4.8, 2.6), (64, 0, 3, 2, 0.6)], GLASS, n=14, spec=0.9,
            shape=lambda t: (math.cos(t), max(0, math.sin(t)) - 0.15))
-    wc = lambda c: RED if abs(c[1]) > 90 else WHITE
-    S.wing(30, -100, 0, 10, 20, 6, 2.6, WHITE, colorfn=wc, dihedral=0.07, sweep=0.04, steps=8)
-    S.wing(30, 0, 100, 20, 10, 6, 2.6, WHITE, colorfn=wc, dihedral=0.07, sweep=0.04, steps=8)
+    wc = lambda c: acc if abs(c[1]) > span - 10 else WHITE
+    S.wing(30, -span, 0, 10, 20, 6, 2.6, WHITE, colorfn=wc, dihedral=0.07, sweep=0.04, steps=8)
+    S.wing(30, 0, span, 20, 10, 6, 2.6, WHITE, colorfn=wc, dihedral=0.07, sweep=0.04, steps=8)
     fin = []
     for zz, xl, c in ((2, -74, 18), (22, -84, 12)):
         fin.append(np.array([(xl - c * (1 - math.cos(2 * math.pi * j / 12)) / 2, 1.0 * math.sin(2 * math.pi * j / 12), zz) for j in range(12)]))
@@ -353,6 +364,55 @@ def robot():
     return S
 
 
+def flying_wing():
+    S = Scene()
+    wc = lambda c: BLUE if abs(c[1]) > 62 else (YEL if abs(c[1]) < 4 and c[2] > 3 else WHITE)
+    S.wing(40, -78, 0, 34, 62, 2, 7, WHITE, sweep=0.55, colorfn=wc, steps=8)
+    S.wing(40, 0, 78, 62, 34, 2, 7, WHITE, sweep=0.55, colorfn=wc, steps=8)
+    S.body([(-30, 0, 3, 3, 3), (-10, 0, 4, 8, 6), (20, 0, 4, 9, 7), (40, 0, 3, 7, 5), (50, 0, 2, 2, 2)], WHITE, n=18,
+           colorfn=lambda c: GLASS if (c[0] > 18 and c[2] > 7) else WHITE)
+    for sgn in (-1, 1):
+        rings = [np.array([(-4 - 16 * (1 - math.cos(2 * math.pi * j / 10)) / 2, sgn * 78, 2 + z) for j in range(10)]) for z in (0,)]
+        S.add([(-2, sgn * 78, 1), (-20, sgn * 78, 1), (-24, sgn * 78, 16), (-14, sgn * 78, 16)], BLUE, 1.0, 0.3)
+    S.disc((-32, 0, 3), (1, 0, 0), 22, alpha=0.2)
+    S.box(-32.5, -31.5, -1.2, 1.2, -18, 22, BLACK)
+    return S
+
+
+def speedboat():
+    S = Scene()
+    def hc(c):
+        if c[2] > 4.5: return WHITE
+        if c[2] > 0: return BLUE
+        return RED
+    S.body([(-70, 0, 4, 18, 8), (-30, 0, 3, 20, 10), (20, 0, 3, 18, 10), (55, 0, 4, 11, 9), (80, 0, 6, 1.5, 5)],
+           WHITE, n=24, colorfn=hc, shape=lambda t: (math.cos(t), max(-1.0, min(0.45, math.sin(t)))), spec=0.5)
+    S.body([(-20, 0, 8, 8, 3), (0, 0, 9, 11, 6), (18, 0, 9, 10, 5), (28, 0, 8, 6, 2)], GLASS, n=16, spec=1.0,
+           shape=lambda t: (math.cos(t), max(0, math.sin(t))))
+    for y in (-9, 9):
+        S.box(-80, -68, y - 4, y + 4, 2, 14, DARK)
+        S.box(-82, -80, y - 3, y + 3, -6, 12, (40, 44, 50))
+    S.box(-74, -72, -18, 18, 7, 8, DARK)
+    return S
+
+
+def aerobat():
+    return plane(main=WHITE, acc=RED, acc2=BLUE, low=True)
+
+
+def vtail_plane():
+    return plane(acc=(20, 150, 120), acc2=YEL, vtail=True, gear=False)
+
+
+def dlg():
+    return glider(acc=(240, 120, 0), span=74)
+
+
+TEMPLATES = [("tpl_trainer", plane), ("tpl_aero", aerobat), ("tpl_wing", flying_wing), ("tpl_vtail", vtail_plane),
+             ("tpl_glider", glider), ("tpl_dlg", dlg), ("tpl_heli", heli), ("tpl_boat", boat), ("tpl_boat2", speedboat),
+             ("tpl_car", car), ("tpl_multi", multi), ("tpl_robot", robot)]
+
+
 MODELS = [("mdl_plane", plane), ("mdl_glider", glider), ("mdl_heli", heli), ("mdl_multi", multi),
           ("mdl_car", car), ("mdl_boat", boat), ("mdl_robot", robot)]
 
@@ -361,6 +421,8 @@ def render_all(out_dir, s):
     os.makedirs(out_dir, exist_ok=True)
     for name, fn in MODELS:
         render(fn(), os.path.join(out_dir, name + ".png"), s)
+    for name, fn in TEMPLATES:                     # wizard / model-type thumbnails
+        render(fn(), os.path.join(out_dir, name + ".png"), s, w0=98, h0=40)
 
 
 if __name__ == "__main__":

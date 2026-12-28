@@ -132,7 +132,7 @@ return function(L, U, M, A, mode)
 
   -- ---------------------------------------------------- PL18 pages
   local C, X, Y = L.C, L.X, L.Y
-  local TYPEPIC = { "ty_airplane", "ty_glider", "ty_heli", "ty_multi", "ty_car", "ty_boat", "ty_robot" }
+  local TYPEPIC = { "tpl_trainer", "tpl_glider", "tpl_heli", "tpl_multi", "tpl_car", "tpl_boat", "tpl_robot" }
   local WINGPIC = { "wing_1", "wing_2", "wing_2f1", "wing_2f2" }
   local TAILPIC = { "tail_normal", "tail_ailvator", "tail_vtail", "tail_tailless" }
 
@@ -144,9 +144,10 @@ return function(L, U, M, A, mode)
       U.header(s, title)
       for k, n in ipairs(names) do
         local x, y = pos(k)
-        L.rect(x - 2, y - 2, 104, 84, (k == cur) and C.MINT or C.BG)
-        if pics and pics[k] then L.img(pics[k], x + 10, y + 2) else L.rect(x + 10, y + 2, 80, 52, lcd.RGB(36, 50, 55)) end
-        L.ctext(x, y + 56, 100, 22, n, SMLSIZE + C.WHITE)
+        local on = k == cur
+        L.card(x - 2, y - 2, 104, 84, 8, on and C.MINTBG or C.CARD, on and C.MINT or C.EDGE)
+        if pics and pics[k] then L.cimg(pics[k], x + 50, y + 28) end
+        L.ctext(x, y + 56, 100, 22, n, SMLSIZE + (on and C.MINT or C.WHITE))
       end
     end
     function G.touch(st, ts)
