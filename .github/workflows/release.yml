@@ -1,0 +1,46 @@
+# Builds both SD-card packages and publishes them as a GitHub Release "v<VERSION>"
+# on every push to main (the release for the current version is updated in place).
+name: Build & Release
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: System libraries
+        run: sudo apt-get update && sudo apt-get install -y libcairo2 ffmpeg
+      - name: Python packages
+        run: pip install pillow numpy lupa cairocffi
+      - name: Version
+        id: v
+        run: echo "version=$(python -c "import re;print(re.search(r'VERSION = \"([^\"]+)\"', open('build.py').read()).group(1))")" >> "$GITHUB_OUTPUT"
+      - name: Build packages
+        run: python build.py
+      - name: Tests
+        run: |
+          python test_v4.py | tail -1
+          python test_v6.py | grep passed
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.v.outputs.version }}
+          name: PL18 Ultra OS v${{ steps.v.outputs.version }}
+          make_latest: true
+          files: dist/*.zip
+          body: |
+            **Pobierz paczkę dla swojej aparatury / Download the package for your radio:**
+            - `PL18_Ultra_OS_TX16S_MK3_800x480_v${{ steps.v.outputs.version }}.zip` — TX16S **MK3** (800×480)
+            - `PL18_Ultra_OS_TX16S_MK2_480x272_v${{ steps.v.outputs.version }}.zip` — TX16S **MK2** (480×272)
+
+            Instalacja: rozpakuj i skopiuj zawartość folderu `SD` na kartę SD aparatury. Instrukcja: `INSTRUKCJA_PL18_Ultra_OS.html` w paczce lub https://wi-to.github.io/PL18_Ultra_OS/
+            Installation: unzip and copy the contents of the `SD` folder to the radio's SD card.
+
+            ⚠️ Wersja nie była jeszcze testowana na fizycznej aparaturze — funkcje napędu sprawdź na stole, bez śmigła. / Not yet tested on real hardware — bench-test drive features with the propeller removed.
