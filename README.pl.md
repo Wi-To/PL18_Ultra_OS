@@ -5,7 +5,7 @@
 **PL18 Ultra OS to dotykowy interfejs dla RadioMaster TX16S z EdgeTX 2.10–2.12.** Wyglądem nawiązuje do FlySky PL18 Paladin Ultra. Dodaje funkcje PRO dla łodzi, makiet i zawodów NS/NSS. Interfejs jest dostępny po polsku, angielsku i niemiecku, a komunikaty głosowe są po polsku.
 
 📖 **Instrukcja obsługi:** https://wi-to.github.io/PL18_Ultra_OS/ (`docs/index.html`)
-⬇️ **Pobierz:** [Releases](../../releases) albo folder `release/`. Są dwie paczki: MK2 (480×272) i MK3 (800×480).
+⬇️ **Pobierz:** [Releases](../../releases). Są dwie paczki: MK2 (480×272) i MK3 (800×480).
 
 | Ekran główny | Menu PRO |
 |---|---|
