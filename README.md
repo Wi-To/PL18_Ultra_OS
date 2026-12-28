@@ -1,59 +1,70 @@
-# PL18 Ultra OS — RadioMaster TX16S (EdgeTX)
+**English** | [Polski](README.pl.md)
 
-**Dotykowy „system” dla RadioMaster TX16S z EdgeTX 2.10–2.12**, w stylu FlySky PL18 Paladin Ultra. Ma funkcje PRO dla łodzi, makiet i zawodów NS/NSS. Interfejs jest dostępny po polsku, niemiecku i angielsku, a komunikaty głosowe są polskie.
+# PL18 Ultra OS for RadioMaster TX16S (EdgeTX)
 
-📖 **Instrukcja obsługi:** https://wi-to.github.io/PL18_Ultra_OS/ (plik `docs/index.html`)
-⬇️ **Pobierz:** zakładka [Releases](../../releases). Paczki są dwie: MK2 (480×272) i MK3 (800×480).
+**PL18 Ultra OS is a touch interface for the RadioMaster TX16S running EdgeTX 2.10–2.12.** Its look is inspired by the FlySky PL18 Paladin Ultra. It adds PRO tools for boats, scale models and NS/NSS competitions. The interface is available in English, Polish and German, and the voice prompts are in Polish.
 
-![Ekran główny](docs/img/home.png)
+📖 **User manual (Polish):** https://wi-to.github.io/PL18_Ultra_OS/ (`docs/index.html`)
+⬇️ **Download:** [Releases](../../releases), or the `release/` folder. There are two packages: MK2 (480×272) and MK3 (800×480).
 
-## Najważniejsze funkcje
-- 4 strony główne: sylwetka aparatury na żywo, ekran główny, wskaźniki, timery.
-- Menu w 6 kategoriach (Własne, Lot, **PRO**, Model, Podstawowe, System). Ustawienia zapisują się bezpośrednio do modelu EdgeTX.
-- 7 typów modeli i kreator z 12 szablonami.
-- **PRO:**
-  - MultiSwitch 8–16 (sceny, kaskada, sygnały COLREG/SOS),
-  - Napęd PRO (limit makietowy, **tempomat**, balans 2×ESC, ster strumieniowy, zero-turn),
-  - winda żaglowa z 4 kursami,
-  - stoper NS/NSS, prędkość makietowa, pakiet z ETA,
-  - checklista i motogodziny,
-  - asystent mikserów, audytor.
-- Telemetria: wykresy, radar GPS, wario, log lotu, raport po locie czytany głosem.
-- Kontrola SAFETY przy starcie, PIN, kopia zapasowa ustawień, GV/DIGI, edytor SF, sekwencer, MultiPos.
+| Home screen | PRO menu |
+|---|---|
+| ![Home](docs/img/home.png) | ![PRO](docs/img/menu_pro.png) |
+| **MultiSwitch** | **Cruise control** |
+| ![MultiSwitch](docs/img/msw.png) | ![Cruise control](docs/img/drive_cruise.png) |
 
-## Instalacja (skrót)
-1. Zrób kopię karty SD.
-2. Rozpakuj paczkę dla swojej wersji TX16S. Skopiuj zawartość folderu `SD` do katalogu głównego karty.
-3. Włącz motyw: SYS › Motywy › **PL18 Ultra**.
-4. Utwórz nowy model z szablonu: MDL › Nowy › szablon **PL18 Ultra**.
+The home screen shows a model picture that matches the model type: airplane, glider, helicopter, multirotor, car, boat or robot.
 
-Szczegóły znajdziesz w instrukcji.
+![Model types](docs/img/models.png)
 
-## Budowanie ze źródeł
+## Features
+- **4 home pages:** live radio silhouette, main screen, gauges and timers.
+- **6 menu categories:** Custom, Flight, **PRO**, Model, Basic and System. Settings are written directly into the EdgeTX model, so the model still works without the scripts.
+- **7 model types**, plus a step-by-step wizard with 12 templates.
+- **PRO tools:**
+  - MultiSwitch 8–16 (scenes, cascade, COLREG/SOS signals)
+  - Drive PRO (scale-speed limit, **cruise control**, 2×ESC balance, bow thruster, zero-turn)
+  - Sail winch with 4 courses
+  - NS/NSS race timer, GPS scale speed, battery pack with ETA
+  - Checklist and engine hours
+  - Mixer assistant and model auditor
+- **Telemetry:** graphs, GPS radar, vario, flight log and a spoken flight report.
+- **Safety and tools:** SAFETY check at power-up, PIN lock, single-file settings backup, GV/DIGI knobs, special-function editor, sequencer and MultiPos.
+
+## Installation
+1. Back up your SD card.
+2. Unzip the package for your TX16S version. Copy the contents of its `SD` folder to the root of the card.
+3. Turn on the theme: SYS › Themes › **PL18 Ultra**.
+4. Create a new model from the template: MDL › New › template **PL18 Ultra**.
+5. Choose the language: PL18 Menu › System › **Language** (English / Polski / Deutsch).
+
+## Building from source
 ```bash
-pip install pillow numpy lupa cairocffi   # Python 3.10+
-python3 build.py                          # -> dist/*.zip (grafika, dźwięki z sndcache, testy podglądu)
+pip install pillow numpy lupa cairocffi       # Python 3.10+
+python3 build.py                              # -> dist/*.zip (graphics, sounds from sndcache, preview tests)
 python3 test_v4.py && python3 test_v5.py && python3 test_v6.py && python3 wiztest.py
-python3 crawl.py pkg 480x272              # robot „nowej osoby” klika każdy ekran
+python3 crawl.py pkg 480x272                  # "new user" robot taps every screen
 MOCK_RADIO="lang=de" python3 crawl.py pkg 800x480
-python3 i18n/gen.py                       # słowniki pkg/SCRIPTS/PL18/lang/{pl,de}.lua
+python3 i18n/gen.py                           # pkg/SCRIPTS/PL18/lang/{pl,de}.lua
 python3 docshots.py shots && python3 docs_src/build_manual.py shots docs/index.html
 ```
-Nowe komunikaty głosowe wymagają Piper (`pip install piper-tts`) i modelu `pl-mls_6892-low.onnx` w `voice/` (albo `PL18_VOICE=...`). Istniejące nagrania są w `sndcache/`.
+Making new voice prompts needs Piper (`pip install piper-tts`) and the `pl-mls_6892-low.onnx` voice in `voice/` (or set `PL18_VOICE=...`). Existing prompts are cached in `sndcache/`.
 
-## Struktura
-| Ścieżka | Zawartość |
+## Repository layout
+| Path | Contents |
 |---|---|
-| `pkg/` | źródła karty SD: `WIDGETS/PL18*`, `SCRIPTS/PL18` (lib, ui, apps, app/*.lua, lang/), `SOUNDS` |
-| `build.py`, `assets.py`, `geom.py`, `snd.py` | budowanie paczek, grafiki i dźwięków |
-| `sim.py`, `mock_model.lua`, `test_*.py`, `crawl.py` | symulator EdgeTX Lua (lupa + Pillow) i testy |
-| `i18n/` | tłumaczenia PL/DE i generator słowników |
-| `docs/`, `docs_src/` | instrukcja HTML (GitHub Pages) i jej generator |
+| `pkg/` | SD-card sources: `WIDGETS/PL18*`, `SCRIPTS/PL18` (lib, ui, apps, app/*.lua, lang/), `SOUNDS` |
+| `build.py`, `assets.py`, `model3d.py`, `geom.py`, `snd.py` | packaging, icons, 3D model artwork, sounds |
+| `sim.py`, `mock_model.lua`, `test_*.py`, `crawl.py` | EdgeTX Lua simulator (lupa + Pillow) and tests |
+| `i18n/` | PL/DE translations and dictionary generator |
+| `docs/`, `docs_src/` | HTML manual (GitHub Pages) and its generator |
 
 ## Status
-Wersja **6.0.0**. Wszystkie testy automatyczne przechodzą w symulatorze: 232 + 94 + 122 scenariuszy, 12 szablonów kreatora, robot w 3 językach i 2 rozdzielczościach. **Wersja 6.0 nie była jeszcze testowana na fizycznej aparaturze.** Funkcje napędu sprawdzaj najpierw na stole, bez śmigła.
+Version **6.0.0**. All automated tests pass in the simulator:
+- 232 + 94 + 122 scenarios
+- 12 wizard templates
+- the "new user" robot in 3 languages and 2 resolutions
 
-Licencje: [NOTICE.md](NOTICE.md). Projekt nieoficjalny.
+**This version has not yet been tested on real hardware.** Test drive features on the bench first, with the propeller removed.
 
----
-*EN: Touch UI package for RadioMaster TX16S / EdgeTX inspired by the FlySky PL18 Paladin Ultra. English, Polish and German UI (System › Language). Manual (Polish): see GitHub Pages link above.*
+Licenses and credits: [NOTICE.md](NOTICE.md). Unofficial project, not affiliated with FlySky, RadioMaster or EdgeTX.

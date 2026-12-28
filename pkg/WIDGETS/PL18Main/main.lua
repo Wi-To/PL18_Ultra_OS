@@ -132,7 +132,11 @@ local function drawHome(L, w, s)
   L.rrect(13, 56, 214, 132, 6, C.PANEL)
   local px, py = L.X(17), L.Y(60)
   local ok = L.modelImage(px, py, L.X(223) - px, L.Y(184) - py)
-  if not ok and w.opts.PlaneArt ~= 0 then L.cimg("plane", 120, 122) end
+  if not ok and w.opts.PlaneArt ~= 0 then
+    if not PL18CFG then PL18CFG = loadScript("/SCRIPTS/PL18/cfg.lua")() end
+    local ART = { "mdl_plane", "mdl_glider", "mdl_heli", "mdl_multi", "mdl_car", "mdl_boat", "mdl_robot" }
+    L.cimg(ART[tonumber(PL18CFG.get("type", 1)) or 1] or "mdl_plane", 120, 122)
+  end
 
   drawTimers(L, 235, 56, 231, 70)
   drawSensors(L, s, 235, 131, 231, 57)

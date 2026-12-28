@@ -1357,6 +1357,8 @@ def render_all(out_root):
             surf, ctx = surface(w, h, s)
             fn(ctx, w, h)
             save(surf, path, opaque)
+        import model3d                       # model-type artwork (3/4 perspective) for the home screen
+        model3d.render_all(d, s)
 
 
 def _rgba(surf):
