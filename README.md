@@ -6,6 +6,9 @@
 
 📖 **User manual (Polish):** https://wi-to.github.io/PL18_Ultra_OS/ (`docs/index.html`)
 🎮 **Live preview (TX16S MK2 in the browser):** https://wi-to.github.io/PL18_Ultra_OS/preview/
+
+<p align="center"><a href="https://wi-to.github.io/PL18_Ultra_OS/preview/"><img src="docs/img/preview3d.png" width="560" alt="3D preview of the TX16S MK2 running PL18 Ultra OS — click to open"></a></p>
+
 ⬇️ **Download:** [Releases](../../releases). There are two packages: MK2 (480×272) and MK3 (800×480).
 
 | Home screen | PRO menu |

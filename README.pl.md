@@ -6,6 +6,9 @@
 
 📖 **Instrukcja obsługi:** https://wi-to.github.io/PL18_Ultra_OS/ (`docs/index.html`)
 🎮 **Podgląd na żywo (TX16S MK2 w przeglądarce):** https://wi-to.github.io/PL18_Ultra_OS/preview/
+
+<p align="center"><a href="https://wi-to.github.io/PL18_Ultra_OS/preview/"><img src="docs/img/preview3d_pl.png" width="560" alt="Podgląd 3D TX16S MK2 z PL18 Ultra OS — kliknij, aby otworzyć"></a></p>
+
 ⬇️ **Pobierz:** [Releases](../../releases). Są dwie paczki: MK2 (480×272) i MK3 (800×480).
 
 | Ekran główny | Menu PRO |
