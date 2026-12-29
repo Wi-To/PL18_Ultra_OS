@@ -179,14 +179,15 @@ function sendSticks() {
 sendSticks();
 
 // ---------- camera / view
-let yaw = -0.12, pitch = 0.1, dist = 1, W = 1, H = 1;
+let yaw = -0.12, pitch = 0.1, dist = 1, panX = 0, panY = 0, W = 1, H = 1, camD = 900;
 function resize() { W = host.clientWidth; H = host.clientHeight; renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix(); }
 new ResizeObserver(resize).observe(host); resize();
 function placeCamera() {
   const fitH = 500, fitW = 430;
   const vf = THREE.MathUtils.degToRad(camera.fov) / 2;
   const d = Math.max(fitH / 2 / Math.tan(vf), fitW / 2 / (Math.tan(vf) * camera.aspect)) * 1.05 * dist;
-  camera.position.set(0, 40, d); camera.lookAt(0, 46, 0);
+  camD = d;
+  camera.position.set(panX, 40 + panY, d); camera.lookAt(panX, 46 + panY, 0);
   radio.rotation.set(pitch, yaw, 0);
 }
 
@@ -199,6 +200,7 @@ let drag = null, rollAcc = 0;
 const facePlane = new THREE.Plane(), tmpV = new THREE.Vector3();
 cvs.addEventListener('pointerdown', ev => {
   API.audio(); cvs.setPointerCapture(ev.pointerId);
+  if (ev.button === 1 || (ev.button === 0 && ev.shiftKey) || ev.button === 2) { ev.preventDefault(); drag = { t: 'pan', x: ev.clientX, y: ev.clientY, px: panX, py: panY }; cvs.style.cursor = 'move'; return; }
   const hit = cast(ev)[0];
   if (!hit) { drag = { t: 'orbit', x: ev.clientX, y: ev.clientY, yaw, pitch }; cvs.style.cursor = 'grabbing'; return; }
   const d = hit.object.userData;
@@ -217,6 +219,8 @@ cvs.addEventListener('pointerdown', ev => {
 });
 cvs.addEventListener('pointermove', ev => {
   if (!drag) { const h = cast(ev)[0]; cvs.style.cursor = h ? (h.object.userData.t === 'scr' ? 'pointer' : (['pot', 'slide', 'roll'].includes(h.object.userData.t) ? 'ns-resize' : 'pointer')) : 'grab'; return; }
+  if (drag.t === 'pan') { const k = 2 * camD * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) / H;
+    panX = Math.max(-260, Math.min(260, drag.px - (ev.clientX - drag.x) * k)); panY = Math.max(-300, Math.min(260, drag.py + (ev.clientY - drag.y) * k)); return; }
   if (drag.t === 'orbit') { yaw = Math.max(-0.75, Math.min(0.75, drag.yaw + (ev.clientX - drag.x) * 0.006)); pitch = Math.max(-0.5, Math.min(0.55, drag.pitch + (ev.clientY - drag.y) * 0.005)); }
   else if (drag.t === 'scr') { const h = cast(ev, [screen])[0]; if (h) { const [x, y] = lcdXY(h); API.tMove(x, y); drag.last = [x, y]; } }
   else if (drag.t === 'roll') { const dy = ev.clientY - drag.y; if (Math.abs(dy) >= 12) { drag.moved = true; clearTimeout(drag.timer); API.key(dy > 0 ? 'next' : 'prev'); roller.rotation.x += dy > 0 ? 0.25 : -0.25; drag.y = ev.clientY; } }
@@ -237,8 +241,17 @@ function endDrag(ev) {
 cvs.addEventListener('pointerup', endDrag); cvs.addEventListener('pointercancel', endDrag);
 cvs.addEventListener('wheel', ev => { ev.preventDefault(); const h = cast(ev)[0];
   if (h && h.object.userData.t === 'roll') { rollAcc += ev.deltaY; while (Math.abs(rollAcc) >= 40) { const d = rollAcc > 0 ? 1 : -1; API.key(d > 0 ? 'next' : 'prev'); roller.rotation.x += d * 0.25; rollAcc -= d * 40; } return; }
-  dist = Math.max(0.55, Math.min(1.4, dist * (1 + ev.deltaY * 0.001))); }, { passive: false });
-cvs.addEventListener('dblclick', ev => { if (!cast(ev)[0]) { yaw = -0.12; pitch = 0.1; dist = 1; } });
+  const r = cvs.getBoundingClientRect(), k = 2 * camD * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) / H;
+  const nd = Math.max(0.18, Math.min(1.5, dist * (1 + ev.deltaY * 0.0012))), f = 1 - nd / dist;
+  panX = Math.max(-260, Math.min(260, panX + (ev.clientX - r.left - W / 2) * k * f)); panY = Math.max(-300, Math.min(260, panY - (ev.clientY - r.top - H / 2) * k * f));
+  dist = nd; }, { passive: false });
+cvs.addEventListener('mousedown', ev => { if (ev.button === 1) ev.preventDefault(); });
+cvs.addEventListener('contextmenu', ev => ev.preventDefault());
+// view presets: whole radio / close-up of the screen
+function view(v) { yaw = 0; pitch = 0; if (v === 'screen') { dist = 0.42; panX = -3; panY = -147; } else { yaw = -0.12; pitch = 0.1; dist = 1; panX = 0; panY = 0; } }
+document.getElementById('vScreen')?.addEventListener('click', () => view('screen'));
+document.getElementById('vAll')?.addEventListener('click', () => view('all'));
+cvs.addEventListener('dblclick', ev => { if (!cast(ev)[0]) view('all'); });
 
 document.getElementById('load').remove();
 renderer.setAnimationLoop(() => { placeCamera(); renderer.render(scene, camera); });
