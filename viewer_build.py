@@ -209,7 +209,9 @@ html = r'''<!DOCTYPE html>
 body{margin:0;min-height:100vh;background:radial-gradient(120% 90% at 50% 0%,#1d2a27 0%,#0a100e 70%);color:#dfeee9;font-family:"Segoe UI",system-ui,Arial,sans-serif;display:flex;flex-direction:column;align-items:center}
 h1{font-size:18px;font-weight:600;margin:14px 0 2px;letter-spacing:.3px}h1 b{color:var(--mint)}
 .sub{font-size:12.5px;color:#8fa9a2;margin-bottom:10px;text-align:center;padding:0 10px}
-.radio{position:relative;width:min(98vw,calc(92vh * 420 / 460),980px);aspect-ratio:420/460;margin:4px auto 0;user-select:none;-webkit-user-select:none;touch-action:none}
+.radio{position:relative;width:min(98vw,1100px);height:min(86vh,920px);margin:4px auto 0;user-select:none;-webkit-user-select:none;touch-action:none}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+#load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#8fa9a2;font-size:14px;pointer-events:none}
 .radio svg.shell{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 22px 30px rgba(0,0,0,.6))}
 .ctl{position:absolute;transform:translate(-50%,-50%)}
 .bezel{position:absolute;border-radius:6px;background:#020303;padding:.35%;box-shadow:inset 0 0 0 1px #2c3236,0 0 0 2px #0b0d0e}
@@ -244,14 +246,15 @@ canvas{width:100%;height:100%;display:block;border-radius:3px;cursor:pointer}
 </style></head><body>
 <h1>PL18 <b>Ultra OS</b> — podgląd RadioMaster TX16S MK2</h1>
 <div class="sub">Działa prawdziwy kod PL18 (Lua) w przeglądarce: dotykaj ekranu, używaj przycisków, kółka, przełączników i drążków.</div>
-<div class="radio" id="radio"><svg class="shell" id="shell" viewBox="300 60 420 460"></svg><div class="bezel" id="bezel"><canvas id="lcd" width="960" height="544"></canvas></div></div>
+<div class="radio" id="radio"><canvas id="gl"></canvas><div id="load">Ładowanie modelu 3D…</div></div><canvas id="lcd" width="960" height="544" style="display:none"></canvas>
 <div class="bar">
   <label>Język interfejsu <select id="lang"><option value="pl">Polski</option><option value="en">English</option><option value="de">Deutsch</option></select></label>
   <label>Ekran <select id="scr"><option value="1">1 Aparatura</option><option value="2" selected>2 Główny</option><option value="3">3 Wskaźniki</option><option value="4">4 Timery</option></select></label>
   <button id="reset">Wyczyść ustawienia podglądu</button>
 </div>
-<div class="help"><b>Ekran:</b> dotknij / przeciągnij myszką lub palcem. Przyciski jak w TX16S MKII: po lewej <b>SYS, RTN, PAGE&gt;, PAGE&lt;, TELE</b>, po prawej <b>MDL</b> i <b>kółko</b> (przeciągnij lub kręć kółkiem myszy, kliknięcie = ENTER, przytrzymanie = długi ENTER; klawiatura: strzałki, Enter, Esc, PageUp/PageDown). <b>SA–SH</b> – kliknij, aby przełączyć. <b>S1/S2, LS/RS</b> – przeciągnij. <b>6POS</b> i <b>trymery T1–T6</b> – klikaj. <b>Drążki</b> – przeciągnij (lewy: gaz/ster kierunku, prawy: lotki/wysokość). SYS / MDL / TELE otwierają menu EdgeTX, których podgląd nie zawiera. Komunikaty głosowe są pokazywane jako napisy. Ustawienia zapisują się w tej przeglądarce.</div>
+<div class="help"><b>Model 3D:</b> przeciągnij tło, aby obrócić aparaturę, kółko myszy poza kółkiem menu przybliża. <b>Ekran:</b> dotknij / przeciągnij myszką lub palcem. Przyciski jak w TX16S MKII: po lewej <b>SYS, RTN, PAGE&gt;, PAGE&lt;, TELE</b>, po prawej <b>MDL</b> i <b>kółko</b> (przeciągnij lub kręć kółkiem myszy, kliknięcie = ENTER, przytrzymanie = długi ENTER; klawiatura: strzałki, Enter, Esc, PageUp/PageDown). <b>SA–SH</b> – kliknij, aby przełączyć. <b>S1/S2, LS/RS</b> – przeciągnij. <b>6POS</b> i <b>trymery T1–T6</b> – klikaj. <b>Drążki</b> – przeciągnij (lewy: gaz/ster kierunku, prawy: lotki/wysokość). SYS / MDL / TELE otwierają menu EdgeTX, których podgląd nie zawiera. Komunikaty głosowe są pokazywane jako napisy. Ustawienia zapisują się w tej przeglądarce.</div>
 <div id="toast"></div><div id="err"></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script src="https://cdn.jsdelivr.net/npm/fengari-web@0.1.4/dist/fengari-web.js"></script>
 <script>
 const FILES = __FILES__;
@@ -343,107 +346,24 @@ const Q = []; let tp = null;
 function lcdPos(ev){ const r=cv.getBoundingClientRect(); return [Math.max(0,Math.min(479,Math.round((ev.clientX-r.left)/r.width*480))), Math.max(0,Math.min(271,Math.round((ev.clientY-r.top)/r.height*272)))]; }
 let screen = 2;
 function setScreen(i){ screen = Math.max(1,Math.min(4,i)); callG('__screen',[screen]); document.getElementById('scr').value = String(screen); }
-cv.addEventListener('pointerdown', ev => { cv.setPointerCapture(ev.pointerId); audio(); const [x,y]=lcdPos(ev); tp={sx:x,sy:y,lx:x,ly:y,t:performance.now(),moved:false}; Q.push([0x3001,x,y,x,y,0,0,0]); });
-cv.addEventListener('pointermove', ev => { if (!tp) return; const [x,y]=lcdPos(ev); const dx=x-tp.lx, dy=y-tp.ly; if (!dx && !dy) return; if (Math.abs(x-tp.sx)+Math.abs(y-tp.sy)>6) tp.moved=true; tp.lx=x; tp.ly=y; Q.push([0x3003,x,y,tp.sx,tp.sy,dx,dy,0]); });
-cv.addEventListener('pointerup', ev => { if (!tp) return; const [x,y]=lcdPos(ev); const dx=x-tp.sx, dy=y-tp.sy; let sw=0;
+function tDown(x,y){ audio(); tp={sx:x,sy:y,lx:x,ly:y,t:performance.now(),moved:false}; Q.push([0x3001,x,y,x,y,0,0,0]); }
+function tMove(x,y){ if (!tp) return; const dx=x-tp.lx, dy=y-tp.ly; if (!dx && !dy) return; if (Math.abs(x-tp.sx)+Math.abs(y-tp.sy)>6) tp.moved=true; tp.lx=x; tp.ly=y; Q.push([0x3003,x,y,tp.sx,tp.sy,dx,dy,0]); }
+function tUp(x,y){ if (!tp) return; const dx=x-tp.sx, dy=y-tp.sy; let sw=0;
   if (Math.abs(dx)>60 && Math.abs(dx)>2*Math.abs(dy)) sw = dx<0 ? -1 : 1;
   if (!tp.moved && performance.now()-tp.t < 600) Q.push([0x3004,x,y,tp.sx,tp.sy,0,0,0]);
   Q.push([0x3002,x,y,tp.sx,tp.sy,0,0,sw]);
   if (sw && !busy()) setScreen(screen - sw);
-  tp=null; });
+  tp=null; }
 function busy(){ lua.lua_getglobal(L, to_luastring('__busy')); if (lua.lua_pcall(L,0,1,0)!==0) { lua.lua_pop(L,1); return false; } const b=lua.lua_toboolean(L,-1); lua.lua_pop(L,1); return b; }
 const KEYS = { rtn:0x1001, enter:0x1002, next:0x1003, prev:0x1004, pgr:0x1005, pgl:0x1006, long:0x1007 };
 function key(k){ audio();
   if (k==='sys'||k==='mdl'||k==='tele') { toast(k.toUpperCase()+': menu EdgeTX – poza podglądem PL18'); return; }
   if ((k==='pgr'||k==='pgl') && !busy() ) { setScreen(screen + (k==='pgr'?1:-1)); return; }
   Q.push([KEYS[k],0,0,0,0,0,0,0]); }
-// ---------- radio body (TX16S MKII layout, Quick Start Guide; units = radio 288 x 229)
-const RAD = document.getElementById('radio'), SH = document.getElementById('shell');
-SH.innerHTML = `<defs>
- <linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b4247"/><stop offset=".45" stop-color="#262a2e"/><stop offset="1" stop-color="#16191b"/></linearGradient>
- <linearGradient id="gs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f1112"/><stop offset=".5" stop-color="#2b3035"/><stop offset="1" stop-color="#0f1112"/></linearGradient>
- <pattern id="tx" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="#1a1d20"/><circle cx="1.5" cy="1.5" r=".7" fill="#2b3034"/></pattern>
- <radialGradient id="gw" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#2a2f33"/><stop offset=".8" stop-color="#16191b"/><stop offset="1" stop-color="#0c0d0e"/></radialGradient></defs>
- <line x1="515" y1="62" x2="515" y2="120" stroke="#2f3539" stroke-width="9" stroke-linecap="round"/><line x1="513" y1="64" x2="513" y2="118" stroke="#4b5459" stroke-width="2" stroke-linecap="round"/>
- <rect x="507" y="112" width="16" height="30" rx="3" fill="#1d2023"/>
- <path d="M398 196 L398 140 Q398 124 414 124 L616 124 Q632 124 632 140 L632 196" fill="none" stroke="#24282b" stroke-width="13" stroke-linejoin="round"/>
- <path d="M398 196 L398 140 Q398 124 414 124 L616 124 Q632 124 632 140 L632 196" fill="none" stroke="#3f464b" stroke-width="3" stroke-linejoin="round" transform="translate(0,-4)"/>
- <path d="M340 186 Q332 186 328 194 L318 214 Q316 220 316 230 L316 480 Q316 506 342 506 L680 506 Q706 506 706 480 L706 230 Q706 220 704 214 L694 194 Q690 186 682 186 L600 186 Q596 186 594 180 L590 158 Q588 150 580 150 L450 150 Q442 150 440 158 L436 180 Q434 186 430 186 Z" fill="url(#gb)" stroke="#0b0c0d" stroke-width="1.4"/>
- <path d="M316 300 L316 480 Q316 506 342 506 L352 506 L340 470 L334 300 Z" fill="url(#tx)"/>
- <path d="M706 300 L706 480 Q706 506 680 506 L670 506 L682 470 L688 300 Z" fill="url(#tx)"/>
- <path d="M342 236 Q512 222 680 236" fill="none" stroke="#4a5257" stroke-width=".8" opacity=".6"/>
- <circle cx="398" cy="282" r="54" fill="url(#gw)" stroke="#0a0b0c" stroke-width="1.5"/>
- <circle cx="612" cy="282" r="54" fill="url(#gw)" stroke="#0a0b0c" stroke-width="1.5"/>
- <g stroke="#3a4146" stroke-width=".8" opacity=".8"><line x1="398" y1="234" x2="398" y2="330"/><line x1="350" y1="282" x2="446" y2="282"/><line x1="612" y1="234" x2="612" y2="330"/><line x1="564" y1="282" x2="660" y2="282"/></g>
- <rect x="480" y="236" width="60" height="24" rx="4" fill="url(#tx)" stroke="#0d0f10"/>
- <text x="510" y="253.5" text-anchor="middle" font-family="Arial" font-weight="900" font-style="italic" font-size="15" fill="#c5cfcb">TX16S</text>
- <rect x="478" y="276" width="64" height="20" rx="4" fill="#1b1e21" stroke="#0d0f10"/>
- <text x="510" y="310" text-anchor="middle" font-family="Arial" font-weight="700" font-size="6.5" fill="#8a9893" letter-spacing="1">POWER</text>
- <rect x="490" y="318" width="40" height="40" rx="8" fill="#1d2124" stroke="#0b0c0d"/><circle cx="510" cy="338" r="9" fill="#0d0f10" stroke="#3b4247" stroke-width="2"/>
- <circle cx="436" cy="320" r="2" fill="#1de9b6" opacity=".9"/>
- <rect x="394" y="374" width="232" height="132" rx="8" fill="#121416" stroke="#0a0b0c"/>
- <rect x="342" y="396" width="52" height="102" rx="6" fill="#121416" stroke="#0a0b0c" opacity=".8"/>
- <text x="512" y="517" text-anchor="middle" font-family="Arial" font-weight="700" font-size="7" fill="#5c6a65" letter-spacing="3">RADIOMASTER</text>`;
-const X0 = 300, Y0 = 60, WW = 420, HH = 460;
-const C = (x, y, w, h, el) => { el.style.left = ((x - X0) / WW * 100) + '%'; el.style.top = ((y - Y0) / HH * 100) + '%'; if (w) el.style.width = (w / WW * 100) + '%'; if (h) el.style.height = (h / HH * 100) + '%'; RAD.appendChild(el); return el; };
-const mk = (cls, html) => { const d = document.createElement('div'); d.className = 'ctl ' + cls; if (html) d.innerHTML = html; return d; };
-const bz = document.getElementById('bezel'); bz.style.left = ((400 - X0) / WW * 100) + '%'; bz.style.top = ((380 - Y0) / HH * 100) + '%'; bz.style.width = (218 / WW * 100) + '%'; bz.style.height = (122 / HH * 100) + '%';
-// keys: SYS above the left column, RTN / PAGE> / PAGE< / TELE stacked, MDL top-right, roller beside the screen
-{ const b = C(372, 378, 44, 15, mk('key', 'SYS')); b.dataset.k = 'sys'; b.addEventListener('pointerdown', () => key('sys')); }
-[['RTN','rtn',409],['PAGE>','pgr',433],['PAGE<','pgl',457],['TELE','tele',481]].forEach(([t,k,y]) => { const b = C(368, y, 34, 15, mk('key', t)); b.dataset.k = k; b.addEventListener('pointerdown', () => key(k)); });
-{ const b = C(650, 378, 44, 15, mk('key', 'MDL')); b.dataset.k = 'mdl'; b.addEventListener('pointerdown', () => key('mdl')); }
-const roll = C(643, 441, 26, 74, mk('roller'));
-let rAcc = 0, rDrag = null, rT = 0, rLong = false, rMoved = false, rOff = 0;
-roll.addEventListener('wheel', ev => { ev.preventDefault(); rAcc += ev.deltaY; while (Math.abs(rAcc) >= 40) { const d = rAcc > 0 ? 1 : -1; key(d > 0 ? 'next' : 'prev'); rAcc -= d * 40; rOff += d * 2; roll.style.backgroundPositionY = rOff + 'px'; } }, {passive:false});
-roll.addEventListener('pointerdown', ev => { roll.setPointerCapture(ev.pointerId); rDrag = ev.clientY; rMoved = false; rLong = false; rT = setTimeout(() => { if (!rMoved) { rLong = true; key('long'); } }, 700); });
-roll.addEventListener('pointermove', ev => { if (rDrag === null) return; const d = ev.clientY - rDrag; if (Math.abs(d) >= 12) { rMoved = true; clearTimeout(rT); key(d > 0 ? 'next' : 'prev'); rDrag = ev.clientY; rOff += d > 0 ? 3 : -3; roll.style.backgroundPositionY = rOff + 'px'; } });
-roll.addEventListener('pointerup', () => { clearTimeout(rT); if (!rMoved && !rLong) key('enter'); rDrag = null; });
-roll.title = 'Kółko: przeciągnij / kręć, kliknij = ENTER, przytrzymaj = długi ENTER';
-C(510, 286, 14, 14, mk('pwr', '⏻')).addEventListener('pointerdown', () => toast('Zasilanie – w podglądzie zawsze włączone'));
-// switches (shoulders SF SE / SH SG, front SB SA / SC SD) and their positions
-const SWL = [['SF',334,174,2],['SE',354,178,3],['SB',402,198,3],['SA',372,206,3],['SH',688,174,2],['SG',668,178,3],['SC',612,198,3],['SD',644,206,3]];
-const swIdx = {SA:1,SB:2,SC:3,SD:4,SE:5,SF:6,SG:7,SH:8};
-const swPos = {SA:0,SB:1,SC:2,SD:0,SE:1,SF:2,SG:0,SH:0};
-SWL.forEach(([n,x,y,np]) => { const d = C(x, y, 15, 0, mk('sw', '<div class="lab">'+n+'</div><div class="base"><div class="lever"></div></div>')); const lv = d.querySelector('.lever');
-  const show = () => { const p = swPos[n]; const t = np === 2 ? (p ? 1 : -1) : p - 1; lv.style.top = (t < 0 ? -95 : (t > 0 ? -25 : -60)) + '%'; lv.style.height = (t === 0 ? 110 : 125) + '%'; };
-  d.addEventListener('pointerdown', () => { if (n === 'SH') swPos[n] = 2; else swPos[n] = np === 2 ? (swPos[n] ? 0 : 2) : (swPos[n] + 1) % 3; show(); callG('__switch', [swIdx[n], swPos[n]]); });
-  if (n === 'SH') { const up = () => { swPos[n] = 0; show(); callG('__switch', [swIdx[n], 0]); }; d.addEventListener('pointerup', up); d.addEventListener('pointerleave', () => { if (swPos[n]) up(); }); }
-  show(); callG('__switch', [swIdx[n], swPos[n]]); });
-// S1 / S2 dials
-const pots = {S1:0, S2:0}, sl = {LS:0, RS:0}, trims = [0,0,0,0,0,0];
-[['S1',466,178],['S2',549,178]].forEach(([n,x,y]) => { const p = C(x, y, 28, 0, mk('pot', '<i></i>')); p.style.aspectRatio = '1';
-  let st = null; const draw = () => p.style.transform = 'translate(-50%,-50%) rotate(' + (pots[n] / 1024 * 145) + 'deg)';
-  p.addEventListener('pointerdown', ev => { p.setPointerCapture(ev.pointerId); st = {y:ev.clientY, v:pots[n]}; });
-  p.addEventListener('pointermove', ev => { if (!st) return; pots[n] = Math.max(-1024, Math.min(1024, st.v + (st.y - ev.clientY) * 12)); draw(); sticks(); });
-  p.addEventListener('pointerup', () => st = null); p.title = n + ': przeciągnij w górę / w dół'; draw(); });
-// 6-position buttons
-const six = []; let sixSel = 2;
-for (let i = 0; i < 6; i++) { const b = C(i < 3 ? 456 + i * 19 : 526 + (i - 3) * 19, 216, 14, 7, mk('six')); six.push(b); b.title = '6POS ' + (i + 1);
-  b.addEventListener('pointerdown', () => { sixSel = i; six.forEach((e, j) => e.classList.toggle('on', j === i)); sticks(); }); }
-six[sixSel].classList.add('on');
-// side sliders LS / RS
-[['LS',314,232],['RS',708,232]].forEach(([n,x,y]) => { const s = C(x, y, 6, 40, mk('slide', '<b></b>')); const k = s.querySelector('b'); let st = null;
-  const draw = () => k.style.top = (41 - sl[n] / 1024 * 41) + '%';
-  k.addEventListener('pointerdown', ev => { k.setPointerCapture(ev.pointerId); st = {y:ev.clientY, v:sl[n]}; });
-  k.addEventListener('pointermove', ev => { if (!st) return; sl[n] = Math.max(-1024, Math.min(1024, st.v - (ev.clientY - st.y) * 20)); draw(); sticks(); });
-  k.addEventListener('pointerup', () => st = null); draw(); });
-// trims T1..T6 (rockers; click the end to move)
-[[420,352,'h',3],[468,322,'v',1],[598,352,'h',0],[552,322,'v',2],[468,255,'v',4],[552,255,'v',5]].forEach(([x,y,o,ti]) => {
-  const t = C(x, y, o === 'h' ? 30 : 7, o === 'h' ? 9 : 26, mk('trim')); t.title = 'T' + (ti + 1) + ': kliknij koniec, aby trymować';
-  t.addEventListener('pointerdown', ev => { const r = t.getBoundingClientRect(); const d = o === 'h' ? (ev.clientX > r.left + r.width / 2 ? 1 : -1) : (ev.clientY < r.top + r.height / 2 ? 1 : -1);
-    trims[ti] = Math.max(-1000, Math.min(1000, trims[ti] + d * 16)); beep(trims[ti] === 0 ? 1600 : 900, 25); sticks(); }); });
-// gimbals (mode 2: left = throttle (no spring) + rudder, right = aileron + elevator)
-const stk = {L:{x:0,y:1024}, R:{x:0,y:0}};
-function sticks(){ callG('__sticks',[stk.L.x|0, -stk.R.y|0, -stk.L.y|0, stk.R.x|0, pots.S1|0, pots.S2|0]);
-  callG('__extra',[sl.LS|0, sl.RS|0, (sixSel * 2048 / 5 - 1024)|0, trims[0], trims[1], trims[2], trims[3], trims[4], trims[5]]); }
-[['L',398,282],['R',612,282]].forEach(([s,x,y]) => { const g = C(x, y, 96, 96, mk('gim', '<div class="knob"></div>')); const k = g.querySelector('.knob'); let drag = false;
-  const place = () => k.style.transform = 'translate(' + (stk[s].x / 1024 * 120) + '%,' + (stk[s].y / 1024 * 120) + '%)';
-  k.addEventListener('pointerdown', ev => { drag = true; k.setPointerCapture(ev.pointerId); });
-  k.addEventListener('pointermove', ev => { if (!drag) return; const r = g.getBoundingClientRect(); const nx = (ev.clientX - (r.left + r.width / 2)) / (r.width * .32), ny = (ev.clientY - (r.top + r.height / 2)) / (r.height * .32);
-    stk[s].x = Math.max(-1, Math.min(1, nx)) * 1024; stk[s].y = Math.max(-1, Math.min(1, ny)) * 1024; place(); sticks(); });
-  k.addEventListener('pointerup', () => { drag = false; if (s === 'R') { stk.R.x = 0; stk.R.y = 0; } else { stk.L.x = 0; } place(); sticks(); });
-  k.title = s === 'L' ? 'Lewy drążek: gaz (bez sprężyny) / ster kierunku' : 'Prawy drążek: lotki / wysokość'; place(); });
-sticks();
+// ---------- API for the 3D radio (module script below)
+window.PL18 = { key, tDown, tMove, tUp, toast, beep, audio, lcd: cv, onFrame: null,
+  sw: (i, p) => callG('__switch', [i, p]), sticks: (...a) => callG('__sticks', a.map(v => v | 0)), extra: (...a) => callG('__extra', a.map(v => v | 0)) };
+window.dispatchEvent(new Event('pl18ready'));
 // ---------- controls under the radio
 document.getElementById('lang').addEventListener('change', ev => { let t = VFS['/SCRIPTS/PL18/cfg/_radio.txt'] || ''; t = t.replace(/lang=\w+\n?/,''); VFS['/SCRIPTS/PL18/cfg/_radio.txt'] = t + 'lang=' + ev.target.value + '\n'; try { localStorage.setItem('pl18vfs', JSON.stringify(VFS)); } catch(e) {} location.reload(); });
 document.getElementById('scr').addEventListener('change', ev => setScreen(+ev.target.value));
@@ -457,16 +377,19 @@ function frame(t){
   callG('__tele',[Math.floor(t)]);
   const evs = Q.splice(0, Q.length); if (!evs.length) evs.push([0,0,0,0,0,0,0,0]);
   for (const e of evs) { g.setTransform(S,0,0,S,0,0); const m = callG('__frame', e); if (m && !errShown) { errShown = true; showErr('Błąd skryptu: ' + m); } }
+  if (window.PL18.onFrame) window.PL18.onFrame();
 }
 requestAnimationFrame(frame);
 })();
-</script></body></html>'''
+</script>
+<script type="module">__THREE__</script></body></html>'''
 
 def jsq(s): return json.dumps(s, ensure_ascii=False).replace("</", "<\\/")
 html = (html.replace("__FR__", font_r).replace("__FB__", font_b)
         .replace("__FILES__", jsq(files)).replace("__IMAGES__", json.dumps(images))
         .replace("__VOICE__", jsq(voices)).replace("__PRELUDE__", jsq(PRELUDE))
-        .replace("__MOCK__", jsq(mock)).replace("__RUNTIME__", jsq(RUNTIME)))
+        .replace("__MOCK__", jsq(mock)).replace("__RUNTIME__", jsq(RUNTIME))
+        .replace("__THREE__", open(os.path.join(ROOT, "viewer3d.js"), encoding="utf-8").read()))
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, "w", encoding="utf-8").write(html)
 print(OUT, round(len(html) / 1024), "kB,", len(files), "lua files,", len(images), "images")
